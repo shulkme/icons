@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fold Icons · 图标库</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: white;
+      --ink: #1d1c26;
+      --muted: #71717f;
+      --line: #e6e6ec;
+      --soft: #f6f6fa;
+      --accent: #6743dc;
+      --tint: #f3efff;
+      --dot: #d7cdec;
+      color-scheme: light;
+    }
+    .dark {
+      --bg: #18181d;
+      --ink: #f0eff6;
+      --muted: #acaab8;
+      --line: #35343f;
+      --soft: #24242d;
+      --accent: #b5a1ff;
+      --tint: #30284c;
+      --dot: #514469;
+      color-scheme: dark;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font:
+        14px/1.5 Inter,
+        'Segoe UI',
+        'Microsoft YaHei',
+        sans-serif;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    button:hover {
+      background: var(--soft);
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap {
+      max-width: 1500px;
+      margin: auto;
+      padding: 0 4%;
+    }
+    .row,
+    .bar,
+    .tools,
+    .brand,
+    .search,
+    .choices,
+    .preview,
+    .sizes,
+    .actions,
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .row,
+    .bar,
+    .tools,
+    .sizes {
+      justify-content: space-between;
+    }
+    .bar {
+      height: 76px;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      gap: 10px;
+    }
+    small,
+    kbd,
+    .badge,
+    output {
+      font:
+        12px ui-monospace,
+        Consolas,
+        monospace;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .badge,
+    kbd {
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    main.wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 322px;
+      gap: 3.2%;
+      padding-top: 36px;
+      padding-bottom: 60px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    .search {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 13px;
+      width: 48%;
+      max-width: 420px;
+      color: var(--muted);
+      gap: 9px;
+    }
+    .search:focus-within {
+      border-color: var(--accent);
+    }
+    .search input {
+      outline: none;
+      min-width: 0;
+      width: 100%;
+      color: var(--ink);
+    }
+    .chips {
+      gap: 5px;
+      overflow: auto;
+      margin: 24px 0 20px;
+      padding-bottom: 3px;
+    }
+    .chips button {
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      color: var(--muted);
+    }
+    .chips button.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+      gap: 11px;
+    }
+    .tile {
+      min-width: 0;
+      flex-direction: column;
+      height: 110px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      gap: 15px;
+      padding: 9px;
+      position: relative;
+    }
+    .tile span {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .tile.active {
+      background: var(--tint);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 0.5px var(--accent);
+    }
+    .tile.active span,
+    .tile.active {
+      color: var(--accent);
+    }
+    .tile.active:before {
+      content: '';
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: var(--accent);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    aside,
+    dialog {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    aside {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      box-shadow: 0 4px 16px #26204406;
+    }
+    .preview {
+      margin: 17px 0;
+      justify-content: center;
+      height: 178px;
+      background:
+        radial-gradient(var(--dot) 0.8px, transparent 1px) center/14px 14px,
+        var(--tint);
+      border-radius: 12px;
+      position: relative;
+    }
+    .preview button {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      padding: 6px;
+      color: var(--muted);
+    }
+    .preview button.active {
+      background: var(--bg);
+      color: var(--accent);
+    }
+    .guides #big {
+      outline: 1px solid #9274ff70;
+      background:
+        linear-gradient(#9274ff44 1px, transparent 1px),
+        linear-gradient(90deg, #9274ff44 1px, transparent 1px);
+      background-size: 5px 5px;
+    }
+    #big {
+      display: flex;
+    }
+    .sizes {
+      padding: 0 8px 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .sizes div {
+      display: grid;
+      grid-template-rows: 36px auto;
+      justify-items: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .choices {
+      gap: 6px;
+      margin: 12px 0 18px;
+    }
+    .choices button {
+      flex: 1;
+      background: var(--soft);
+      font-size: 13px;
+      padding: 7px;
+    }
+    .choices button.active {
+      background: var(--tint);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    #colors {
+      display: flex;
+      gap: 12px;
+      margin: 15px 3px 22px;
+    }
+    #colors button,
+    #color {
+      width: 23px;
+      height: 23px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      padding: 0;
+    }
+    #colors button.active {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 3px;
+    }
+    #color {
+      background: conic-gradient(
+        #f57878,
+        #ffda54,
+        #5ddb99,
+        #6096fc,
+        #bb7def,
+        #f57878
+      );
+      cursor: pointer;
+    }
+    #color::-webkit-color-swatch-wrapper {
+      opacity: 0;
+    }
+    .actions {
+      gap: 8px;
+    }
+    .actions button {
+      border: 1px solid var(--line);
+      flex: 1;
+      font-size: 13px;
+      padding: 10px 8px;
+    }
+    .actions .primary {
+      background: #6743dc;
+      color: white;
+      border-color: #6743dc;
+    }
+    .primary:hover {
+      filter: brightness(1.12);
+    }
+    #react {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 20px;
+      border-radius: 10px;
+      z-index: 4;
+    }
+    dialog {
+      width: min(94%, 460px);
+      padding: 26px;
+    }
+    dialog::backdrop {
+      background: #13102255;
+    }
+    dialog p {
+      margin: 14px 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    #empty {
+      padding: 52px 0;
+      text-align: center;
+      color: var(--muted);
+    }
+    [hidden],
+    #dismiss {
+      display: none !important;
+    }
+    @media (max-width: 950px) {
+      main.wrap {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 20px;
+      }
+      #grid {
+        grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      }
+      .search {
+        width: 56%;
+      }
+    }
+    @media (max-width: 760px) {
+      .bar {
+        height: 62px;
+      }
+      .brand {
+        font-size: 18px;
+      }
+      .brand .badge,
+      kbd {
+        display: none;
+      }
+      .tools {
+        gap: 0;
+      }
+      .tools button {
+        font-size: 12px;
+        padding: 8px;
+      }
+      main.wrap {
+        display: block;
+        padding-top: 20px;
+      }
+      .search {
+        width: 100%;
+        max-width: none;
+      }
+      .top {
+        flex-wrap: wrap;
+      }
+      .chips {
+        margin: 14px 0;
+      }
+      #grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        gap: 8px;
+      }
+      .tile {
+        height: 94px;
+      }
+      aside {
+        display: none;
+        position: fixed;
+        inset: auto 0 0;
+        max-height: 90dvh;
+        overflow: auto;
+        box-shadow: 0 0 0 100vh #1114;
+        z-index: 2;
+        border-radius: 20px 20px 0 0;
+      }
+      aside.open {
+        display: block;
+      }
+      #dismiss {
+        display: flex !important;
+      }
+      .preview {
+        height: 142px;
+      }
+      body:has(aside.open) {
+        overflow: hidden;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#6842e7" d="M2 10 16 2 30 10 16 18Z" />
+            <path fill="#9579ff" d="M2 15 16 23 30 15V21L16 29 2 21Z" />
+            <path fill="#5130b6" d="M16 23 30 15V21L16 29Z" /></svg
+          >Fold Icons <span class="badge" id="version"></span>
+        </div>
+        <div class="tools">
+          <button id="standards">设计规范</button
+          ><button id="theme" aria-label="切换主题"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section>
+        <div class="row top">
+          <div class="row">
+            <h1>图标库</h1>
+            <span class="badge" id="count"></span>
+          </div>
+          <label class="search"
+            ><span id="lens" style="display: flex"></span
+            ><input
+              id="q"
+              type="search"
+              placeholder="搜索图标名称或关键词"
+              aria-label="搜索图标"
+            /><kbd>/</kbd></label
+          >
+        </div>
+        <nav class="chips" id="cats" aria-label="图标分类"></nav>
+        <div id="grid"></div>
+        <div id="empty" hidden>
+          没有匹配的图标 <button id="reset">清除筛选</button>
+        </div>
+      </section>
+      <aside id="detail">
+        <div class="row">
+          <h2 id="name"></h2>
+          <div class="row">
+            <span class="badge" id="category"></span
+            ><button id="dismiss" aria-label="收起详情">✕</button>
+          </div>
+        </div>
+        <div class="preview" id="canvas">
+          <div id="big"></div>
+          <button
+            id="guides"
+            title="显示或隐藏 24 × 24 网格"
+            aria-label="切换网格"
+          ></button>
+        </div>
+        <div class="sizes" id="samples"></div>
+        <div class="row">
+          <h3>导出尺寸</h3>
+          <output id="sizeLabel"></output>
+        </div>
+        <div class="choices" id="sizes"></div>
+        <div class="row">
+          <h3>颜色</h3>
+          <output id="colorLabel"></output>
+        </div>
+        <div id="colors"></div>
+        <div class="actions">
+          <button id="copy" class="primary">复制 SVG</button
+          ><button id="save">下载 SVG</button>
+        </div>
+        <button id="react">复制 React 代码</button>
+      </aside>
+    </main>
+    <dialog id="spec">
+      <div class="row">
+        <h2>设计规范</h2>
+        <button onclick="this.closest('dialog').close()" aria-label="关闭">
+          ✕
+        </button>
+      </div>
+      <p>
+        使用 24 × 24 画布。图形中心线保持在 2 至 22 之间，优先落在整数或半格上。
+      </p>
+      <p>
+        统一使用 1.75 单位描边，圆形端点和圆形连接。默认无填充，颜色跟随
+        currentColor。
+      </p>
+      <p>
+        矩形短边达到 10 时圆角半径为 3，较小矩形用 2。曲线需要对照同类图标检查。
+      </p>
+      <p>
+        在 16、20、24 和 32
+        像素下检查重心、留白和辨识度。详情区右上角可切换网格。
+      </p>
+      <p id="pkg"></p>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      const data = {"catalog":[{"name":"bell","component":"Bell","category":"通用","keywords":"铃铛 消息 通知","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M5 10 C5 1 19 1 19 10 V12 L21 17 H3 L5 12 Z M10 20 Q12 22 14 20\"/>\u003c/svg>"},{"name":"bloom","component":"Bloom","category":"通用","keywords":"花朵 灵感 flower","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M12 7 C7 0 0 7 7 12 C0 17 7 24 12 17 C17 24 24 17 17 12 C24 7 17 0 12 7\"/>\u003ccircle cx=\"12\" cy=\"12\" r=\"1.5\"/>\u003c/svg>"},{"name":"clock","component":"Clock","category":"通用","keywords":"时间 时钟 历史","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M12 7 V12 L15 14\"/>\u003c/svg>"},{"name":"compass","component":"Compass","category":"通用","keywords":"指南针 发现","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M16 8 L14 14 L8 16 L10 10 Z\"/>\u003c/svg>"},{"name":"globe","component":"Globe","category":"通用","keywords":"地球 网络 语言","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M3 12 H21 M12 3 C6 7 6 17 12 21 C18 17 18 7 12 3 Z\"/>\u003c/svg>"},{"name":"heart","component":"Heart","category":"通用","keywords":"喜欢 爱心 收藏","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M12 20 C10 19 3 14 3 8.5 C3 3 9 2 12 6 C15 2 21 3 21 8.5 C21 14 14 19 12 20 Z\"/>\u003c/svg>"},{"name":"home","component":"Home","category":"通用","keywords":"首页 房子","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 10 Q3 9 4 8 L10 3.5 Q12 2 14 3.5 L20 8 Q21 9 21 10 V18 Q21 21 18 21 H6 Q3 21 3 18 Z M10 16 H14\"/>\u003c/svg>"},{"name":"moon","component":"Moon","category":"通用","keywords":"月亮 夜间 深色","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M21 14 C18 24 3 23 3 12 Q3 5 10 3 C7 10 14 17 21 14 Z\"/>\u003c/svg>"},{"name":"search","component":"Search","category":"通用","keywords":"搜索 查找","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"10.5\" cy=\"10.5\" r=\"7.5\"/>\u003cpath d=\"M16 16 L21 21\"/>\u003c/svg>"},{"name":"star","component":"Star","category":"通用","keywords":"星标 收藏","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M12 3 L15 9 L21 10 L16.5 14.5 L17.5 21 L12 18 L6.5 21 L7.5 14.5 L3 10 L9 9 Z\"/>\u003c/svg>"},{"name":"sun","component":"Sun","category":"通用","keywords":"太阳 亮色 浅色","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"4\"/>\u003cpath d=\"M12 3 V5 M12 19 V21 M3 12 H5 M19 12 H21 M5.5 5.5 L7 7 M17 17 L18.5 18.5 M5.5 18.5 L7 17 M17 7 L18.5 5.5\"/>\u003c/svg>"},{"name":"user","component":"User","category":"通用","keywords":"人 用户 账户","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"12\" cy=\"7\" r=\"4\"/>\u003cpath d=\"M4 21 C4 12 20 12 20 21\"/>\u003c/svg>"},{"name":"check","component":"Check","category":"操作","keywords":"完成 对勾","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M4 12 L10 18 L20 6\"/>\u003c/svg>"},{"name":"close","component":"Close","category":"操作","keywords":"关闭 取消 x","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M5 5 L19 19 M5 19 L19 5\"/>\u003c/svg>"},{"name":"copy","component":"Copy","category":"操作","keywords":"复制","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"3\"/>\u003cpath d=\"M15 5 Q15 3 12 3 H6 Q3 3 3 6 V12 Q3 15 5 15\"/>\u003c/svg>"},{"name":"edit","component":"Edit","category":"操作","keywords":"编辑 铅笔","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M4 15 L15 4 Q17 2 19 4 L20 5 Q22 7 20 9 L9 20 L3 21 Z M13 6 L18 11\"/>\u003c/svg>"},{"name":"minus","component":"Minus","category":"操作","keywords":"减少 减号","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M4 12 H20\"/>\u003c/svg>"},{"name":"plus","component":"Plus","category":"操作","keywords":"新增 加号","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M4 12 H20 M12 4 V20\"/>\u003c/svg>"},{"name":"sliders","component":"Sliders","category":"操作","keywords":"设置 调节 筛选","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"8\" cy=\"7\" r=\"2.5\"/>\u003ccircle cx=\"16\" cy=\"17\" r=\"2.5\"/>\u003cpath d=\"M3 7 H5.5 M10.5 7 H21 M3 17 H13.5 M18.5 17 H21\"/>\u003c/svg>"},{"name":"trash","component":"Trash","category":"操作","keywords":"删除 回收站","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 6 H21 M9 6 V3 H15 V6 M5 6 L6 18 Q6 21 9 21 H15 Q18 21 18 18 L19 6 M10 10 V16 M14 10 V16\"/>\u003c/svg>"},{"name":"arrow-down","component":"ArrowDown","category":"导航","keywords":"箭头 向下","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M12 4 V20 M5 13 L12 20 L19 13\"/>\u003c/svg>"},{"name":"arrow-left","component":"ArrowLeft","category":"导航","keywords":"箭头 向左","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M4 12 H20 M11 5 L4 12 L11 19\"/>\u003c/svg>"},{"name":"arrow-right","component":"ArrowRight","category":"导航","keywords":"箭头 向右","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M4 12 H20 M13 5 L20 12 L13 19\"/>\u003c/svg>"},{"name":"arrow-up","component":"ArrowUp","category":"导航","keywords":"箭头 向上","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M12 4 V20 M5 11 L12 4 L19 11\"/>\u003c/svg>"},{"name":"external","component":"External","category":"导航","keywords":"外部链接 跳转","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M10 4 H6 Q3 4 3 7 V18 Q3 21 6 21 H17 Q20 21 20 18 V14 M13 3 H21 V11 M21 3 L11 13\"/>\u003c/svg>"},{"name":"grid","component":"Grid","category":"导航","keywords":"网格 应用","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/>\u003crect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/>\u003crect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/>\u003crect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/>\u003c/svg>"},{"name":"menu","component":"Menu","category":"导航","keywords":"菜单 列表","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 5 H21 M3 12 H16 M3 19 H21\"/>\u003c/svg>"},{"name":"panel","component":"Panel","category":"导航","keywords":"侧栏 布局","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/>\u003cpath d=\"M9 3 V21\"/>\u003c/svg>"},{"name":"archive","component":"Archive","category":"文件","keywords":"归档 存储","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"2\"/>\u003cpath d=\"M5 9 V17 Q5 20 8 20 H16 Q19 20 19 17 V9 M10 13 H14\"/>\u003c/svg>"},{"name":"bookmark","component":"Bookmark","category":"文件","keywords":"书签 标记","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M5 21 V6 Q5 3 8 3 H16 Q19 3 19 6 V21 L12 17 Z\"/>\u003c/svg>"},{"name":"download","component":"Download","category":"文件","keywords":"下载 保存","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M12 3 V15 M7 10 L12 15 L17 10 M3 16 V18 Q3 21 6 21 H18 Q21 21 21 18 V16\"/>\u003c/svg>"},{"name":"file","component":"File","category":"文件","keywords":"文档 文本","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M5 6 Q5 3 8 3 H14 L19 8 V18 Q19 21 16 21 H8 Q5 21 5 18 Z M14 3 V8 H19 M9 13 H15 M9 17 H12\"/>\u003c/svg>"},{"name":"folder","component":"Folder","category":"文件","keywords":"文件夹 目录","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 7 Q3 4 6 4 H10 L13 7 H18 Q21 7 21 10 V17 Q21 20 18 20 H6 Q3 20 3 17 Z M3 11 H21\"/>\u003c/svg>"},{"name":"layers","component":"Layers","category":"文件","keywords":"图层 堆叠","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 8 L12 3 L21 8 L12 13 Z M3 12 L12 17 L21 12 M3 16 L12 21 L21 16\"/>\u003c/svg>"},{"name":"tag","component":"Tag","category":"文件","keywords":"标签","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 6 Q3 3 6 3 H12 L21 12 L12 21 L3 12 Z\"/>\u003ccircle cx=\"8\" cy=\"8\" r=\"1.5\"/>\u003c/svg>"},{"name":"upload","component":"Upload","category":"文件","keywords":"上传","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M12 3 V15 M7 8 L12 3 L17 8 M3 16 V18 Q3 21 6 21 H18 Q21 21 21 18 V16\"/>\u003c/svg>"},{"name":"camera","component":"Camera","category":"媒体","keywords":"拍照 相机","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 10 Q3 7 6 7 H8 L10 4 H14 L16 7 H18 Q21 7 21 10 V17 Q21 20 18 20 H6 Q3 20 3 17 Z\"/>\u003ccircle cx=\"12\" cy=\"13\" r=\"3.5\"/>\u003c/svg>"},{"name":"headphones","component":"Headphones","category":"媒体","keywords":"耳机 音频","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 16 V12 C3 0 21 0 21 12 V16\"/>\u003crect x=\"3\" y=\"12\" width=\"5\" height=\"8\" rx=\"2\"/>\u003crect x=\"16\" y=\"12\" width=\"5\" height=\"8\" rx=\"2\"/>\u003c/svg>"},{"name":"image","component":"Image","category":"媒体","keywords":"图片 相册","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/>\u003ccircle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/>\u003cpath d=\"M3 17 L8 13 L12 16 L17 10 L21 14\"/>\u003c/svg>"},{"name":"mic","component":"Mic","category":"媒体","keywords":"麦克风 语音","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"2\"/>\u003cpath d=\"M5 11 C5 20 19 20 19 11 M12 18 V21\"/>\u003c/svg>"},{"name":"music","component":"Music","category":"媒体","keywords":"音乐 音符","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"6\" cy=\"18\" r=\"3\"/>\u003ccircle cx=\"18\" cy=\"16\" r=\"3\"/>\u003cpath d=\"M9 18 V5 L21 3 V16 M9 9 L21 7\"/>\u003c/svg>"},{"name":"pause","component":"Pause","category":"媒体","keywords":"暂停","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M10 9 V15 M14 9 V15\"/>\u003c/svg>"},{"name":"play","component":"Play","category":"媒体","keywords":"播放","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M10 8 L16 12 L10 16 Z\"/>\u003c/svg>"},{"name":"video","component":"Video","category":"媒体","keywords":"视频 录像","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"3\" y=\"5\" width=\"12\" height=\"14\" rx=\"3\"/>\u003cpath d=\"M15 10 L21 6 V18 L15 14\"/>\u003c/svg>"},{"name":"mail","component":"Mail","category":"沟通","keywords":"邮件 信封","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003crect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/>\u003cpath d=\"M4 7 L12 13 L20 7\"/>\u003c/svg>"},{"name":"message","component":"Message","category":"沟通","keywords":"聊天 对话 评论","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 8 Q3 4 7 4 H17 Q21 4 21 8 V14 Q21 18 17 18 H10 L4 21 V17 Q3 16 3 14 Z M8 9 H16 M8 13 H13\"/>\u003c/svg>"},{"name":"send","component":"Send","category":"沟通","keywords":"发送 飞机","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003cpath d=\"M3 10 L21 3 L14 21 L11 13 Z M11 13 L21 3\"/>\u003c/svg>"},{"name":"share","component":"Share","category":"沟通","keywords":"分享 连接","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"24\" height=\"24\">\u003ccircle cx=\"6\" cy=\"12\" r=\"3\"/>\u003ccircle cx=\"18\" cy=\"6\" r=\"3\"/>\u003ccircle cx=\"18\" cy=\"18\" r=\"3\"/>\u003cpath d=\"M9 10.5 L15 7.5 M9 13.5 L15 16.5\"/>\u003c/svg>"}],"version":"0.1.0","pkg":"fold-icons-starter","private":true},
+        all = data.catalog,
+        $ = (id) => document.getElementById(id)
+      const find = (n) => all.find((i) => i.name === n)
+      let selected = find('bloom') || all[0],
+        cat = '',
+        size = 24,
+        color = 'currentColor',
+        timer
+      const svg = (item, n, c = 'currentColor') =>
+        item.svg
+          .replace('width="24" height="24"', `width="${n}" height="${n}"`)
+          .replace('currentColor', c)
+      const icon = (n) => (find(n) ? svg(find(n), 17) : '')
+      const btn = (text, fn, active = false) => {
+        const b = document.createElement('button')
+        b.textContent = text
+        b.onclick = fn
+        b.classList.toggle('active', active)
+        b.setAttribute('aria-pressed', active)
+        return b
+      }
+      $('version').textContent = 'v' + data.version
+      $('pkg').textContent =
+        'React 包名 ' + data.pkg + (data.private ? '（本地开发版）' : '')
+      $('lens').innerHTML = icon('search')
+      $('guides').innerHTML = icon('grid') || '网格'
+      $('standards').insertAdjacentHTML('afterbegin', icon('layers'))
+      $('save').insertAdjacentHTML('afterbegin', icon('download'))
+      $('copy').insertAdjacentHTML('afterbegin', icon('copy'))
+      $('standards').onclick = () => $('spec').showModal()
+      $('guides').onclick = () =>
+        $('guides').classList.toggle(
+          'active',
+          $('canvas').classList.toggle('guides'),
+        )
+      function theme() {
+        const d = document.documentElement.classList.contains('dark')
+        $('theme').innerHTML = icon(d ? 'sun' : 'moon') || '主题'
+      }
+      $('theme').onclick = () => {
+        document.documentElement.classList.toggle('dark')
+        theme()
+      }
+      theme()
+      function grid() {
+        const query = $('q').value.trim().toLowerCase().split(/\s+/)
+        const list = all.filter(
+          (i) =>
+            (!cat || cat === i.category) &&
+            query.every((q) =>
+              [i.name, i.component, i.keywords, i.category]
+                .join(' ')
+                .toLowerCase()
+                .includes(q),
+            ),
+        )
+        $('count').textContent = list.length
+        $('empty').hidden = !!list.length
+        $('detail').hidden = !list.length
+        if (list.length && !list.includes(selected)) selected = list[0]
+        $('cats').replaceChildren(
+          ...['', ...new Set(all.map((i) => i.category))].map((c) =>
+            btn(
+              c || '全部',
+              () => {
+                cat = c
+                grid()
+              },
+              c === cat,
+            ),
+          ),
+        )
+        $('grid').replaceChildren(
+          ...list.map((i) => {
+            const b = btn(
+              '',
+              () => {
+                selected = i
+                for (const tile of $('grid').children) {
+                  tile.classList.toggle('active', tile === b)
+                  tile.setAttribute('aria-pressed', tile === b)
+                }
+                details()
+                if (matchMedia('(max-width:760px)').matches) {
+                  $('detail').classList.add('open')
+                  $('dismiss').focus()
+                }
+              },
+              selected === i,
+            )
+            b.classList.add('tile')
+            b.title = i.keywords
+            b.innerHTML = svg(i, 30) + '<span>' + i.name + '</span>'
+            return b
+          }),
+        )
+        details()
+      }
+      function details() {
+        $('name').textContent = selected.component
+        $('category').textContent = selected.category
+        $('big').innerHTML = svg(selected, 120, color)
+        $('samples').innerHTML = [16, 20, 24, 32]
+          .map(
+            (n) => `<div>${svg(selected, n, color)}<small>${n}px</small></div>`,
+          )
+          .join('')
+        $('sizeLabel').textContent = size + ' px'
+        $('sizes').replaceChildren(
+          ...[16, 20, 24, 32, 48].map((n) =>
+            btn(
+              n,
+              () => {
+                size = n
+                details()
+              },
+              size === n,
+            ),
+          ),
+        )
+        $('colorLabel').textContent = color
+        $('colors').replaceChildren(
+          ...[
+            'currentColor',
+            '#6743dc',
+            '#2877ed',
+            '#099977',
+            '#eb762c',
+            '#e34a72',
+          ].map((c) => {
+            const b = btn(
+              '',
+              () => {
+                color = c
+                details()
+              },
+              color === c,
+            )
+            b.style.background = c
+            b.title = c
+            b.setAttribute('aria-label', c)
+            return b
+          }),
+        )
+        const input = document.createElement('input')
+        input.type = 'color'
+        input.id = 'color'
+        input.title = '自定义颜色'
+        input.setAttribute('aria-label', input.title)
+        input.value = color === 'currentColor' ? '#1d1c26' : color
+        input.onchange = () => {
+          color = input.value
+          details()
+        }
+        $('colors').append(input)
+      }
+      function toast(msg) {
+        $('toast').textContent = msg
+        $('toast').hidden = false
+        clearTimeout(timer)
+        timer = setTimeout(() => ($('toast').hidden = true), 2100)
+      }
+      async function copy(s) {
+        try {
+          await navigator.clipboard.writeText(s)
+        } catch {
+          const t = document.createElement('textarea')
+          t.value = s
+          document.body.append(t)
+          t.select()
+          if (!document.execCommand('copy')) {
+            t.remove()
+            prompt('手动复制', s)
+            return
+          }
+          t.remove()
+        }
+        toast('已复制 ' + selected.component)
+      }
+      $('copy').onclick = () => copy(svg(selected, size, color))
+      $('react').onclick = () =>
+        copy(
+          `import { ${selected.component} } from '${data.pkg}';\n\n<${selected.component} size={${size}} color="${color}" />`,
+        )
+      $('save').onclick = () => {
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(
+          new Blob([svg(selected, size, color)], { type: 'image/svg+xml' }),
+        )
+        a.download = selected.name + '.svg'
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+      }
+      $('dismiss').onclick = () => $('detail').classList.remove('open')
+      $('reset').onclick = () => {
+        cat = ''
+        $('q').value = ''
+        grid()
+      }
+      $('q').oninput = grid
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') $('dismiss').click()
+        if (
+          e.key === '/' &&
+          !$('spec').open &&
+          document.activeElement !== $('q')
+        ) {
+          e.preventDefault()
+          $('q').focus()
+        }
+      })
+      grid()
+    </script>
+  </body>
+</html>
+

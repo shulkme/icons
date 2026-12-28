@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-category="媒体" data-keywords="耳机 音频">
+  <path d="M3 16 V12 C3 0 21 0 21 12 V16"/>
+  <rect x="3" y="12" width="5" height="8" rx="2"/>
+  <rect x="16" y="12" width="5" height="8" rx="2"/>
+</svg>

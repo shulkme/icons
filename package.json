@@ -1,0 +1,54 @@
+{
+  "name": "fold-icons-starter",
+  "version": "0.1.0",
+  "description": "Fold Icons | Original outline SVG icons and typed React components",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./svg/*": "./dist/svg/*",
+    "./catalog.json": "./dist/catalog.json"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "add": "node scripts/add.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "npm run build && node --test scripts/test.mjs",
+    "prepack": "npm test",
+    "prepublishOnly": "node scripts/release.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@xmldom/xmldom": "^0.9.12",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svg-path-parser": "^1.1.0",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shulkme/icons.git"
+  }
+}
