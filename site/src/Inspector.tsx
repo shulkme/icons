@@ -13,6 +13,7 @@ import catalog from '../../dist/catalog.json'
 import { name as pkg } from '../../package.json'
 import { useStored, usePixelGrid } from './ui'
 type Props = {
+  t: (english: string, chinese: string) => string
   item: (typeof catalog)[number]
   Glyph: typeof GridIcon
   variant: IconVariant
@@ -33,6 +34,7 @@ const palette = [
   '#40d7b1',
 ]
 export function Inspector({
+  t,
   item,
   Glyph,
   variant,
@@ -76,11 +78,11 @@ export function Inspector({
       const ok = document.execCommand('copy')
       el.remove()
       if (!ok) {
-        prompt('请手动复制', s)
+        prompt(t('Copy manually', '请手动复制'), s)
         return
       }
     }
-    notify('已复制 ' + item.component)
+    notify(t('Copied ', '已复制 ') + item.component)
   }
   function save() {
     const a = document.createElement('a')
@@ -95,7 +97,7 @@ export function Inspector({
         <div className="flex gap-2 items-center min-w-0">
           <h2 className="font-medium text-base truncate">{item.component}</h2>
           <button
-            title="复制组件名"
+            title={t('Copy component name', '复制组件名')}
             onClick={() => copy(item.component)}
             className="text-muted hover:text-accent"
           >
@@ -103,7 +105,7 @@ export function Inspector({
           </button>
         </div>
         <button
-          aria-label="收藏"
+          aria-label={t('Favorite', '收藏')}
           aria-pressed={fav}
           className="hover:text-accent aria-pressed:text-accent"
           onClick={toggleFavorite}
@@ -121,13 +123,13 @@ export function Inspector({
           type="button"
           className="absolute left-3 bottom-3 z-10 text-xs border px-2 py-1 text-muted aria-pressed:text-accent"
           aria-pressed={overlay}
-          title="青色为线框，橙色为填充"
+          title={t('Cyan outline and orange fill', '青色为线框，橙色为填充')}
           onClick={() => setOverlay(!overlay)}
         >
-          叠加
+          {t('Overlay', '叠加')}
         </button>
         <button
-          title="辅助网格"
+          title={t('Show guides', '辅助网格')}
           className="absolute right-4 top-4 text-muted aria-pressed:text-accent"
           aria-pressed={guides}
           onClick={() => setGuides(!guides)}
@@ -157,12 +159,12 @@ export function Inspector({
       <div className="flex justify-between text-[11px] text-muted px-4 pt-2">
         <span>
           {overlay
-            ? '青色线框 · 橙色填充'
+            ? t('Cyan outline · Orange fill', '青色线框 · 橙色填充')
             : item.svg === item.filledSvg
-              ? '两版相同'
-              : '尺寸'}
+              ? t('Same in both', '两版相同')
+              : t('Sizes', '尺寸')}
         </span>
-        <span>下排为实际线宽 (px)</span>
+        <span>{t('Stroke below (px)', '下排为实际线宽 (px)')}</span>
       </div>
       <div
         ref={pixels}
@@ -173,7 +175,9 @@ export function Inspector({
             key={n}
             className="flex items-center flex-col gap-2"
             aria-pressed={size === n}
-            title={'实际描边 ' + actual(n).toFixed(2) + ' px'}
+            title={
+              t('Stroke width ', '实际描边 ') + actual(n).toFixed(2) + ' px'
+            }
             onClick={() => setSize(n)}
           >
             <span className="icon-frame">
@@ -201,7 +205,7 @@ export function Inspector({
       <div className="flex flex-col gap-5 p-5">
         <div>
           <label className="flex justify-between mb-3">
-            导出尺寸
+            {t('Export size', '导出尺寸')}
             <span className="font-mono text-muted text-xs">{size} px</span>
           </label>
           <div className="flex">
@@ -219,7 +223,8 @@ export function Inspector({
         </div>
         <div>
           <div className="flex justify-between mb-3">
-            颜色<span className="font-mono text-muted text-xs">{color}</span>
+            {t('Color', '颜色')}
+            <span className="font-mono text-muted text-xs">{color}</span>
           </div>
           <div className="flex justify-between">
             {palette.map((c) => (
@@ -240,7 +245,7 @@ export function Inspector({
               <input
                 type="color"
                 className="absolute inset-0 size-full opacity-0 cursor-pointer"
-                aria-label="自定义颜色"
+                aria-label={t('Custom color', '自定义颜色')}
                 value={color === 'currentColor' ? '#ffffff' : color}
                 onChange={(e) => setColor(e.target.value)}
               />
@@ -270,14 +275,16 @@ export function Inspector({
             onClick={() => copy(format === 'React' ? code : svg)}
           >
             <CopyIcon size={16} />
-            复制 {format === 'React' ? 'React 代码' : 'SVG'}
+            {format === 'React'
+              ? t('Copy React code', '复制 React 代码')
+              : t('Copy SVG', '复制 SVG')}
           </button>
           <button
             className="action px-3 border hover:bg-white/10"
             onClick={save}
           >
             <DownloadIcon size={16} />
-            下载 SVG
+            {t('Download SVG', '下载 SVG')}
           </button>
         </div>
       </div>

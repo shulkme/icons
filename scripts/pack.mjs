@@ -9,6 +9,9 @@ const root = JSON.parse(fs.readFileSync('package.json', 'utf8'))
 assert.equal(root.name, '@shulk/icons')
 const catalog = JSON.parse(fs.readFileSync('dist/catalog.json', 'utf8'))
 const files = [
+  'README.md',
+  'README.zh-CN.md',
+  'LICENSE',
   'dist/index.js',
   'dist/index.d.ts',
   'dist/runtime.js',
@@ -60,7 +63,7 @@ if (!manifest.version) {
   process.exit(0)
 }
 
-// Use a clean package root so npm cannot auto-include repository documentation.
+// Stage only the public package files, including the README and license.
 const stage = fs.mkdtempSync('dist/npm-')
 try {
   for (const file of files) {

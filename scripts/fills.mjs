@@ -116,7 +116,7 @@ paint('folders scan-mouse-pointer', [0])
 paint('images', [0], [2, 3])
 paint('incognito', [1, 2, 3])
 paint('quote', [0, 1])
-paint('book', [0], [3])
+paint('book', [0])
 paint('book-open', [0, 1], [], '', {
   holes: 'M11 2 H13 V23 H11 Z',
   split: true,

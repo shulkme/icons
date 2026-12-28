@@ -2,6 +2,7 @@ import { Slider } from '@base-ui/react/slider'
 import { Switch } from '@base-ui/react/switch'
 import { ExternalIcon } from '../../dist'
 import { version } from '../../package.json'
+import type { Language } from './language'
 import { useEffect, useState, useLayoutEffect, useRef } from 'react'
 
 // Measure the unshifted wrapper so repeated resizes never accumulate offsets.
@@ -55,7 +56,13 @@ export function useStored<T>(key: string, initial: T) {
   return [value, setValue] as const
 }
 
-export function Header() {
+export function Header({
+  language,
+  setLanguage,
+}: {
+  language: Language
+  setLanguage: (language: Language) => void
+}) {
   const [release, setRelease] = useState(version)
   useEffect(() => {
     // Pages can deploy before npm finishes publishing the same commit.
@@ -82,27 +89,27 @@ export function Header() {
   }, [])
   return (
     <header className="flex items-center justify-between border-b px-4 md:px-6">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 max-[360px]:gap-1.5">
         <svg
           width="34"
           height="30"
           viewBox="0 0 34 30"
           aria-hidden
-          className="text-accent"
+          className="text-accent max-[360px]:w-6"
         >
           <path
             fill="currentColor"
             d="M0 23 9 3h6L6 23zm9 4L20 3h6L15 27zm10 0 9-20h6l-9 20Z"
           />
         </svg>
-        <h1 className="text-xl font-semibold tracking-[-.045em]">
+        <h1 className="text-xl font-semibold tracking-[-.045em] max-[360px]:text-base">
           shulk<span className="text-accent">/</span>icons
         </h1>
         <span className="hidden sm:inline-block border px-1.5 py-0.5 font-mono text-xs text-muted">
           v{release}
         </span>
       </div>
-      <nav className="flex items-center gap-3 sm:gap-5 md:gap-8 text-[13px]">
+      <nav className="flex items-center gap-3 sm:gap-5 md:gap-8 text-[13px] max-[400px]:[&_svg]:hidden">
         <a
           className="flex items-center gap-2 hover:text-accent"
           href="https://www.npmjs.com/package/@shulk/icons"
@@ -119,6 +126,31 @@ export function Header() {
         >
           GitHub <ExternalIcon size={15} />
         </a>
+        <div
+          role="group"
+          aria-label={language === 'en' ? 'Language' : '语言'}
+          className="flex items-center text-muted"
+        >
+          <button
+            type="button"
+            lang="en"
+            aria-pressed={language === 'en'}
+            className="py-2 pr-1 hover:text-white aria-pressed:text-accent"
+            onClick={() => setLanguage('en')}
+          >
+            EN
+          </button>
+          <span aria-hidden="true">/</span>
+          <button
+            type="button"
+            lang="zh-CN"
+            aria-pressed={language === 'zh-CN'}
+            className="py-2 pl-1 hover:text-white aria-pressed:text-accent"
+            onClick={() => setLanguage('zh-CN')}
+          >
+            中文
+          </button>
+        </div>
       </nav>
     </header>
   )

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Dialog } from '@base-ui/react/dialog'
 import { ScrollArea } from '@base-ui/react/scroll-area'
 import { Header, Range, Toggle, useStored, usePixelGrid } from './ui'
+import { categoryNames, translator, type Language } from './language'
 import * as library from '../../dist'
 import {
   IconProvider,
@@ -46,6 +47,13 @@ const categories = [...new Set([...Object.keys(symbols), ...present])].filter(
 )
 
 function App() {
+  const [language, setLanguage] = useStored<Language>('language', 'en')
+  const t = translator(language)
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title =
+      'shulk/icons · ' + translator(language)('Icon library', '图标库')
+  }, [language])
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('全部图标')
   const [variant, setVariant] = useStored<IconVariant>('variant', 'outline')
@@ -109,7 +117,13 @@ function App() {
         .toLowerCase()
         .split(/\s+/)
         .every((q) =>
-          [i.component, i.name, i.category, i.keywords]
+          [
+            i.component,
+            i.name,
+            i.category,
+            categoryNames[i.category],
+            i.keywords,
+          ]
             .join(' ')
             .toLowerCase()
             .includes(q),
@@ -123,7 +137,11 @@ function App() {
         ? favorites.filter((n) => n !== current.name)
         : [...favorites, current.name],
     )
-    notify(fav ? '已取消收藏' : '已加入收藏')
+    notify(
+      fav
+        ? t('Removed from favorites', '已取消收藏')
+        : t('Added to favorites', '已加入收藏'),
+    )
     if (fav && category === '我的收藏' && list.length === 1) setPanel('')
   }
   function reset() {
@@ -141,7 +159,7 @@ function App() {
       }}
     >
       <Symbol size={17} />
-      {c}
+      {t(categoryNames[c] ?? c, c)}
       <span className="ml-auto font-mono text-xs">{count}</span>
     </button>
   )
@@ -152,9 +170,13 @@ function App() {
         {group('我的收藏', HeartIcon, favorites.length)}
       </div>
       <div className="side-section">
-        <h3>图标分类</h3>
+        <h3>{t('Categories', '图标分类')}</h3>
         <ScrollArea.Root className="category-scroll">
-          <ScrollArea.Viewport className="category-list" role="group" aria-label="图标分类">
+          <ScrollArea.Viewport
+            className="category-list"
+            role="group"
+            aria-label={t('Categories', '图标分类')}
+          >
             <ScrollArea.Content>
               {categories.map((c) =>
                 group(
@@ -171,7 +193,7 @@ function App() {
         </ScrollArea.Root>
       </div>
       <div className="side-section">
-        <h3>图标变体</h3>
+        <h3>{t('Variant', '图标变体')}</h3>
         <div className="flex">
           {(['outline', 'filled'] as const).map((v) => (
             <button
@@ -188,7 +210,7 @@ function App() {
       </div>
       <div className="side-section grid gap-4">
         <div className="flex justify-between items-baseline">
-          <h3 className="mb-0!">显示设置</h3>
+          <h3 className="mb-0!">{t('Display', '显示设置')}</h3>
           <button
             className="text-xs text-muted hover:text-accent"
             onClick={() => {
@@ -200,11 +222,11 @@ function App() {
               setMinimum(1.5)
             }}
           >
-            重置
+            {t('Reset', '重置')}
           </button>
         </div>
         <Range
-          label="图标大小"
+          label={t('Icon size', '图标大小')}
           value={scale}
           set={setScale}
           min={16}
@@ -212,12 +234,16 @@ function App() {
           step={2}
           unit=" px"
         />
-        <div className="flex" role="group" aria-label="描边模式">
+        <div
+          className="flex"
+          role="group"
+          aria-label={t('Stroke mode', '描边模式')}
+        >
           {(
             [
-              ['adaptive', '自适应'],
-              ['relative', '比例'],
-              ['absolute', '固定'],
+              ['adaptive', t('Adaptive', '自适应')],
+              ['relative', t('Scaled', '比例')],
+              ['absolute', t('Fixed', '固定')],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -231,7 +257,11 @@ function App() {
           ))}
         </div>
         <Range
-          label={absolute ? '描边粗细 (px)' : '描边粗细'}
+          label={
+            absolute
+              ? t('Stroke width (px)', '描边粗细 (px)')
+              : t('Stroke width', '描边粗细')
+          }
           value={weight}
           set={absolute ? setFixedWeight : setBaseWeight}
           min={1}
@@ -240,7 +270,7 @@ function App() {
         />
         {strokeMode === 'adaptive' && (
           <Range
-            label="最小线宽"
+            label={t('Min. stroke', '最小线宽')}
             value={minimum}
             set={setMinimum}
             min={0.75}
@@ -249,12 +279,17 @@ function App() {
             unit=" px"
           />
         )}
-        <Toggle label="显示名称" value={labels} set={setLabels} />
+        <Toggle
+          label={t('Show names', '显示名称')}
+          value={labels}
+          set={setLabels}
+        />
       </div>
     </div>
   )
   const inspector = current ? (
     <Inspector
+      t={t}
       item={current}
       Glyph={icons[current.component]}
       variant={variant}
@@ -266,18 +301,18 @@ function App() {
       notify={notify}
     />
   ) : (
-    <div className="empty">暂无可预览的图标</div>
+    <div className="empty">{t('No icon to preview', '暂无可预览的图标')}</div>
   )
   return (
     <>
-      <Header />
+      <Header language={language} setLanguage={setLanguage} />
       <main>
         <aside className="desktop border-r">{filters}</aside>
         <section className="flex min-w-0 flex-col min-h-0">
           <div className="toolbar flex items-center gap-3 border-b px-4 md:px-6">
             <button
               className="mobile"
-              aria-label="打开筛选"
+              aria-label={t('Open filters', '打开筛选')}
               onClick={() => setPanel('filter')}
             >
               <SlidersIcon size={20} />
@@ -286,14 +321,20 @@ function App() {
             <input
               id="q"
               ref={search}
-              placeholder="搜索图标名称或关键词"
+              placeholder={t(
+                'Search by name or keyword',
+                '搜索图标名称或关键词',
+              )}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              aria-label="搜索图标"
+              aria-label={t('Search icons', '搜索图标')}
               className="grow min-w-0 text-sm outline-none!"
             />
             {query ? (
-              <button onClick={() => setQuery('')} aria-label="清除搜索">
+              <button
+                onClick={() => setQuery('')}
+                aria-label={t('Clear search', '清除搜索')}
+              >
                 <CloseIcon size={16} />
               </button>
             ) : (
@@ -302,7 +343,7 @@ function App() {
               </kbd>
             )}
             <span className="text-muted whitespace-nowrap border-l pl-4 text-xs">
-              {list.length} 个图标
+              {list.length} {t(list.length === 1 ? 'icon' : 'icons', '个图标')}
             </span>
           </div>
           <div ref={grid} className="overflow-y-auto grow">
@@ -375,10 +416,10 @@ function App() {
             ) : (
               <div className="empty">
                 {category === '我的收藏' && !favorites.length
-                  ? '还没有收藏的图标'
-                  : '没有匹配的图标'}
+                  ? t('No favorites yet', '还没有收藏的图标')
+                  : t('No matching icons', '没有匹配的图标')}
                 <button className="text-accent" onClick={reset}>
-                  查看全部图标
+                  {t('View all icons', '查看全部图标')}
                 </button>
               </div>
             )}
@@ -399,9 +440,11 @@ function App() {
           >
             <div className="px-5 h-13 border-b flex items-center justify-between">
               <Dialog.Title>
-                {panel === 'filter' ? '筛选与显示' : '图标预览'}
+                {panel === 'filter'
+                  ? t('Filters and display', '筛选与显示')
+                  : t('Icon preview', '图标预览')}
               </Dialog.Title>
-              <Dialog.Close aria-label="关闭">
+              <Dialog.Close aria-label={t('Close', '关闭')}>
                 <CloseIcon size={20} />
               </Dialog.Close>
             </div>
