@@ -245,7 +245,10 @@ aside {
 .mobile {
   display: none;
 }
-@media (max-height: 800px) {
+@media (max-height: 960px) {
+  .filters .side-section.grid {
+    gap: 10px;
+  }
   .side-section {
     padding-block: 14px;
   }
@@ -256,7 +259,7 @@ aside {
     height: 54px;
   }
   .stage {
-    height: 188px;
+    height: clamp(160px, 22dvh, 214px);
     --cell: 6px;
   }
 }

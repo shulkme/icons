@@ -18,7 +18,7 @@ import {
   CheckIcon,
   StarIcon,
 } from '../../dist'
-import type { IconVariant } from '../../dist'
+import type { IconVariant, StrokeMode } from '../../dist'
 import catalog from '../../dist/catalog.json'
 import { Inspector } from './Inspector'
 import './style.css'
@@ -39,8 +39,12 @@ function App() {
   const [category, setCategory] = useState('全部图标')
   const [variant, setVariant] = useStored<IconVariant>('variant', 'outline')
   const [scale, setScale] = useStored('scale', 32)
-  const [weight, setWeight] = useStored('weight', 2)
-  const [absolute, setAbsolute] = useStored('absoluteStrokeWidth', false)
+  const [strokeMode, setMode] = useStored<StrokeMode>('strokeMode', 'adaptive')
+  const [baseWeight, setBaseWeight] = useStored('baseWeight', 2)
+  const [fixedWeight, setFixedWeight] = useStored('fixedWeight', 1.5)
+  const [minimum, setMinimum] = useStored('minStrokeWidth', 1.5)
+  const absolute = strokeMode === 'absolute'
+  const weight = absolute ? fixedWeight : baseWeight
   const [labels, setLabels] = useStored('labels', true)
   const [favorites, setFavorites] = useStored<string[]>('favorites', [])
   const [selected, setSelected] = useState('bloom')
@@ -167,8 +171,10 @@ function App() {
             onClick={() => {
               setScale(32)
               setLabels(true)
-              setWeight(2)
-              setAbsolute(false)
+              setBaseWeight(2)
+              setFixedWeight(1.5)
+              setMode('adaptive')
+              setMinimum(1.5)
             }}
           >
             重置
@@ -185,15 +191,43 @@ function App() {
         />
         {variant === 'outline' && (
           <>
+            <div className="flex" role="group" aria-label="描边模式">
+              {(
+                [
+                  ['adaptive', '自适应'],
+                  ['relative', '比例'],
+                  ['absolute', '固定'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  className="segment flex-1"
+                  aria-pressed={strokeMode === key}
+                  onClick={() => setMode(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <Range
               label={absolute ? '描边粗细 (px)' : '描边粗细'}
               value={weight}
-              set={setWeight}
+              set={absolute ? setFixedWeight : setBaseWeight}
               min={1}
               max={3}
               step={0.25}
             />
-            <Toggle label="固定描边宽度" value={absolute} set={setAbsolute} />
+            {strokeMode === 'adaptive' && (
+              <Range
+                label="最小线宽"
+                value={minimum}
+                set={setMinimum}
+                min={0.75}
+                max={2.5}
+                step={0.25}
+                unit=" px"
+              />
+            )}
           </>
         )}
         <Toggle label="显示名称" value={labels} set={setLabels} />
@@ -206,7 +240,8 @@ function App() {
       Glyph={icons[current.component]}
       variant={variant}
       weight={weight}
-      absolute={absolute}
+      strokeMode={strokeMode}
+      minimum={minimum}
       fav={fav}
       toggleFavorite={toggleFavorite}
       notify={notify}
@@ -257,7 +292,8 @@ function App() {
                 <IconProvider
                   size={scale}
                   strokeWidth={weight}
-                  absoluteStrokeWidth={absolute}
+                  strokeMode={strokeMode}
+                  minStrokeWidth={minimum}
                   variant={variant}
                 >
                   {list.map((i) => {

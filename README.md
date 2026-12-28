@@ -51,7 +51,11 @@ export function Back() {
 | size | number 或 string | 24 | 同时控制宽高，支持 1em |
 | color | string | currentColor | 跟随文字颜色，也支持 CSS 颜色值 |
 | strokeWidth | number 或 string | 2 | 仅线框版使用，基于 24 单位画布 |
-| absoluteStrokeWidth | boolean | false | 开启后使用 SVG non-scaling-stroke，线宽不随图标尺寸缩放 |
+| strokeMode | StrokeMode | adaptive | adaptive 自适应、relative 等比、absolute 固定 |
+| minStrokeWidth | number | 1.5 | 自适应模式的最小线宽，单位为 CSS px |
+| absoluteStrokeWidth | boolean | 未设置 | 兼容旧版。true 为固定，false 为等比，同层 strokeMode 优先 |
+
+默认自适应线宽为 `max(minStrokeWidth, size * strokeWidth / 24)`。例如 `<IconProvider strokeMode="adaptive" strokeWidth={2} minStrokeWidth={1.5}>` 下的 16、24、48px 图标实际描边分别为 1.5、2、4px。使用数值或 px 尺寸和数值线宽时生效。对于 1em、百分比等不能直接换算的尺寸，回退到等比缩放。若 CSS 额外改变图标大小，计算仍以传入的 size 为准。
 
 例如 `<SearchIcon size={16} strokeWidth={1.5} absoluteStrokeWidth />` 在 16px 下保持 1.5 CSS 像素的描边。该属性也可传给 IconProvider，子组件可用 `absoluteStrokeWidth={false}` 恢复比例缩放。实心版不使用描边。
 

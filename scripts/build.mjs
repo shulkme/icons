@@ -67,7 +67,8 @@ write(
   'dist/index.d.ts',
   `import type {ComponentPropsWithoutRef,ReactElement,ReactNode} from 'react'
 export type IconVariant='outline'|'filled'
-export type IconDefaults={size?: number|string;color?: string;strokeWidth?: number|string;absoluteStrokeWidth?:boolean;variant?:IconVariant}
+export type StrokeMode='adaptive'|'relative'|'absolute'
+export type IconDefaults={size?: number|string;color?: string;strokeWidth?: number|string;strokeMode?:StrokeMode;minStrokeWidth?:number;absoluteStrokeWidth?:boolean;variant?:IconVariant}
 export type IconProps=ComponentPropsWithoutRef<'svg'> & IconDefaults
 export type IconProviderProps=IconDefaults & {children?:ReactNode}
 export declare function IconProvider(props:IconProviderProps):ReactElement

@@ -113,8 +113,9 @@ export function Header() {
               <h3 className="my-2 font-semibold">设计规范</h3>
               <p className="leading-6 text-muted">
                 24 × 24 画布，中心线位于 2 至 22 之间。默认描边
-                2，端点和连接均为圆形。矩形短边达到 10 时使用半径
-                3，其余矩形使用半径 2。
+                2，默认自适应模式下线宽不低于
+                1.5px。比例模式按尺寸缩放，固定模式保持指定线宽。端点和连接均为圆形。矩形短边达到
+                10 时使用半径 3，其余矩形使用半径 2。
               </p>
             </Dialog.Popup>
           </Dialog.Portal>

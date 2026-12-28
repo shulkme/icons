@@ -133,6 +133,34 @@ test('固定描边逐个图形生效，可继承、关闭，实心图标不受�
   assert(!render({ variant: 'filled' }).includes('vector-effect'))
   assert(!renderToStaticMarkup(h(icons.SearchIcon)).includes('vector-effect'))
 })
+test('自适应描边使用最小线宽，并可通过 Provider 或单个图标切换模式', () => {
+  const h = createElement
+  const render = (size, props = {}, provider = {}) =>
+    renderToStaticMarkup(
+      h(icons.IconProvider, provider, h(icons.SearchIcon, { size, ...props })),
+    )
+  for (const [size, expected] of [
+    [12, 3],
+    [16, 2.25],
+    ['16px', 2.25],
+    [18, 2],
+    [24, 2],
+    [48, 2],
+  ]) {
+    assert(render(size).includes('stroke-width="' + expected + '"'))
+  }
+  assert.match(render(16, {}, { minStrokeWidth: 2 }), /stroke-width="3"/)
+  assert.match(
+    render(16, { strokeMode: 'relative' }, { minStrokeWidth: 2 }),
+    /stroke-width="2"/,
+  )
+  assert.match(
+    render(16, { strokeMode: 'adaptive' }, { absoluteStrokeWidth: true }),
+    /stroke-width="2.25"/,
+  )
+  assert.match(render(48, {}, { strokeMode: 'absolute' }), /non-scaling-stroke/)
+  assert.match(render('1em'), /stroke-width="2"/)
+})
 test('拒绝不符合标准的图标', () => {
   const source = read('icons/' + items[0].name + '.svg')
   for (const bad of [

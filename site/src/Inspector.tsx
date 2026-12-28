@@ -6,7 +6,9 @@ import {
   HeartIcon,
   PlusIcon,
   type IconVariant,
+  type StrokeMode,
 } from '../../dist'
+import { strokeUnits } from '../../dist/runtime.js'
 import catalog from '../../dist/catalog.json'
 import { name as pkg } from '../../package.json'
 import { useStored, usePixelGrid } from './ui'
@@ -15,7 +17,8 @@ type Props = {
   Glyph: typeof GridIcon
   variant: IconVariant
   weight: number
-  absolute: boolean
+  strokeMode: StrokeMode
+  minimum: number
   fav: boolean
   toggleFavorite: () => void
   notify: (message: string) => void
@@ -34,7 +37,8 @@ export function Inspector({
   Glyph,
   variant,
   weight,
-  absolute,
+  strokeMode,
+  minimum,
   fav,
   toggleFavorite,
   notify,
@@ -45,16 +49,22 @@ export function Inspector({
   const [format, setFormat] = useState('React')
   const filled = variant === 'filled'
   const pixels = usePixelGrid()
-  const fixed = absolute && !filled
+  const fixed = strokeMode === 'absolute' && !filled
+  const units = (n: number) => strokeUnits(n, weight, strokeMode, minimum)
+  const actual = (n: number) => (fixed ? weight : (units(n) * n) / 24)
   const svg = (filled ? item.filledSvg : item.svg)
     .replace('currentColor', color)
-    .replace('stroke-width="2"', `stroke-width="${weight}"`)
+    .replace('stroke-width="2"', `stroke-width="${units(size)}"`)
     .replace(
       /<(path|rect|circle) /g,
       fixed ? '<$1 vector-effect="non-scaling-stroke" ' : '$&',
     )
     .replace('width="24" height="24"', `width="${size}" height="${size}"`)
-  const code = `import { ${item.component} } from '${pkg}'\n\n<${item.component} variant="${variant}" size={${size}}${filled ? '' : ` strokeWidth={${weight}}`}${fixed ? ' absoluteStrokeWidth' : ''} color="${color}" />`
+  const strokeProps = filled
+    ? ''
+    : ` strokeWidth={${weight}} strokeMode="${strokeMode}"` +
+      (strokeMode === 'adaptive' ? ` minStrokeWidth={${minimum}}` : '')
+  const code = `import { ${item.component} } from '${pkg}'\n\n<${item.component} variant="${variant}" size={${size}}${strokeProps} color="${color}" />`
   async function copy(s: string) {
     try {
       await navigator.clipboard.writeText(s)
@@ -119,26 +129,29 @@ export function Inspector({
           <Glyph
             size="100%"
             variant={variant}
-            strokeWidth={fixed ? (weight * 24) / size : weight}
+            strokeMode="relative"
+            strokeWidth={fixed ? (weight * 24) / size : units(size)}
             color={color}
           />
         </div>
       </div>
+      {!filled && (
+        <div className="flex justify-between text-[11px] text-muted px-4 pt-2">
+          <span>尺寸</span>
+          <span>下排为实际线宽 (px)</span>
+        </div>
+      )}
       <div
         ref={pixels}
-        className="samples flex items-end justify-evenly border-b py-4"
+        className="samples flex items-end justify-evenly border-b py-2"
       >
-        {[16, 20, 24, 32].map((n) => (
+        {[16, 20, 24, 32, 48].map((n) => (
           <button
             key={n}
             className="flex items-center flex-col gap-2"
             aria-pressed={size === n}
             title={
-              filled
-                ? n + 'px'
-                : '实际描边 ' +
-                  (fixed ? weight : (weight * n) / 24).toFixed(2) +
-                  ' px'
+              filled ? n + 'px' : '实际描边 ' + actual(n).toFixed(2) + ' px'
             }
             onClick={() => setSize(n)}
           >
@@ -149,7 +162,8 @@ export function Inspector({
                 variant={variant}
                 strokeWidth={weight}
                 className="snap-icon"
-                absoluteStrokeWidth={fixed}
+                strokeMode={strokeMode}
+                minStrokeWidth={minimum}
               />
             </span>
             <span
@@ -157,6 +171,11 @@ export function Inspector({
             >
               {n}px
             </span>
+            {!filled && (
+              <span className="text-muted font-mono text-[11px]">
+                {actual(n).toFixed(2)}
+              </span>
+            )}
           </button>
         ))}
       </div>

@@ -2,6 +2,8 @@
 
 ## 0.1.0
 
+- 默认使用自适应描边，线宽下限为 1.5px。支持比例和固定模式，保留 absoluteStrokeWidth 兼容入口。
+
 - 默认线宽从 1.75 调整为 2。图标和 IconProvider 支持 absoluteStrokeWidth，预览网格与多尺寸样本按设备像素对齐。
 
 - 为 48 枚图标提供 outline 与 filled 两种变体。IconProvider 支持嵌套继承和组件级属性覆盖。
