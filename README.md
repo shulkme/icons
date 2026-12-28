@@ -1,6 +1,6 @@
 # shulk/icons
 
-原创单色线性图标库。一个 SVG 文件对应一个图标。构建后提供独立 SVG、React ESM 组件、TypeScript 声明、JSON 目录和可离线浏览的网页。npm 包名为 `@shulk/icons`。
+面向 React 18+ 的原创线性图标库。首期只发布 `@shulk/icons`，包含 ESM 组件和 TypeScript 声明。SVG 源文件、JSON 目录和预览网站保留在项目中。
 
 ## 开发
 
@@ -36,12 +36,16 @@ export function Back() {
 
 React 18+ 项目按名称导入。默认 size 为 24，颜色继承文字颜色，描边宽度为 1.75。图标默认作为装饰隐藏于辅助技术，独立表达含义时传入 role="img" 和 aria-label。保持默认描边可保证全产品一致。
 
-非 React 项目无需安装 React，使用 @shulk/icons/svg/bloom.svg 或读取 @shulk/icons/catalog.json。通过 img 加载外部 SVG 时不会继承页面文字颜色，需要动态换色时使用内联 SVG。
+## Tree shaking
+
+每个图标都是独立的 ESM 模块。包入口使用静态具名导出，并声明 `sideEffects: false`。在支持 tree shaking 的生产构建中，直接按名称导入即可移除未使用的图标。避免用 `import * as icons` 再用运行时字符串访问 `icons[name]`。如需动态切换，显式导入候选图标并组成小型映射。
+
+`npm test` 会用 esbuild 验证使用零个、一个和两个图标时实际保留的模块。安装包包含所有 React 组件，应用构建体积取决于实际引用。独立 SVG 可在预览页下载。
 
 ## 首次发布
 
 1. 确认账号具有 `@shulk` 作用域的发布权限。选定授权方式，在 package.json 设置 license，准备发布时移除 private 字段并执行 npm install --package-lock-only。
-2. 执行 npm login 和 npm whoami 确认账号，执行 npm test 与 npm pack --dry-run 检查清单。发布包只包含 dist、README、CHANGELOG、package.json 和未来添加的许可证等 npm 默认文件。
+2. 执行 npm login 和 npm whoami 确认账号，执行 npm test 与 npm pack --dry-run 检查清单。发布包只包含 React 组件、入口、类型声明、README、CHANGELOG、package.json 和未来添加的许可证等 npm 默认文件。
 3. 首次公开发布执行 npm publish --access public。私有分发请按账号和组织配置选择访问权限。仓库不含凭据。
 
 ## 后续更新

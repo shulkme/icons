@@ -1,13 +1,15 @@
 {
   "name": "@shulk/icons",
   "version": "0.1.0",
-  "description": "shulk/icons | Original outline SVG icons and typed React components",
+  "description": "shulk/icons | Tree-shakable React icons with TypeScript declarations",
   "type": "module",
   "private": true,
   "sideEffects": false,
   "files": [
-    "dist",
-    "CHANGELOG.md"
+    "dist/react",
+    "CHANGELOG.md",
+    "dist/index.js",
+    "dist/index.d.ts"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,17 +17,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    },
-    "./svg/*": "./dist/svg/*",
-    "./catalog.json": "./dist/catalog.json"
+    }
   },
   "peerDependencies": {
     "react": ">=18"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    }
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -42,6 +37,7 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@xmldom/xmldom": "^0.9.12",
+    "esbuild": "^0.28.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svg-path-parser": "^1.1.0",

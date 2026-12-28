@@ -5,8 +5,36 @@ import * as icons from '../dist/index.js'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { inspect } from './design.mjs'
+import { build } from 'esbuild'
 const read = (f) => fs.readFileSync(f, 'utf8')
 const items = JSON.parse(read('dist/catalog.json'))
+test('Tree shaking 仅保留使用的 React 图标', async () => {
+  const pkg = JSON.parse(read('package.json'))
+  assert.equal(pkg.sideEffects, false)
+  for (const used of [[], ['Search'], ['Search', 'Heart']]) {
+    const result = await build({
+      stdin: {
+        contents: `import { Search, Heart, Bloom } from '@shulk/icons'
+          export default [${used.join(',')}] `,
+        resolveDir: process.cwd(),
+      },
+      bundle: true,
+      format: 'esm',
+      minify: true,
+      external: ['react'],
+      metafile: true,
+      write: false,
+    })
+    const output = Object.values(result.metafile.outputs)[0]
+    const retained = Object.entries(output.inputs)
+      .filter(([, input]) => input.bytesInOutput > 0)
+      .map(([file]) => file.replaceAll('\\', '/'))
+      .filter((file) => file.includes('dist/react/'))
+      .map((file) => file.split('/').pop())
+    assert.deepEqual(retained.sort(), used.map((n) => n.toLowerCase() + '.js').sort())
+    console.log(`保留 ${retained.length} 个图标，构建结果 ${output.bytes} 字节（不含 React）`)
+  }
+})
 test('SVG、目录与 React 组件一致', () => {
   assert.equal(Object.keys(icons).length, items.length)
   for (const i of items) {
