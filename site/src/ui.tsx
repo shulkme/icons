@@ -3,7 +3,40 @@ import { Slider } from '@base-ui/react/slider'
 import { Switch } from '@base-ui/react/switch'
 import { CloseIcon, ExternalIcon, FileIcon } from '../../dist'
 import { version } from '../../package.json'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useLayoutEffect, useRef } from 'react'
+
+// Measure the unshifted wrapper so repeated resizes never accumulate offsets.
+export function usePixelGrid() {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const root = ref.current
+    if (!root) return
+    function align() {
+      const ratio = window.devicePixelRatio || 1
+      const delta = (v: number) => Math.round(v * ratio) / ratio - v
+      const updates = Array.from(
+        root!.querySelectorAll<SVGSVGElement>('.snap-icon'),
+        (svg) => {
+          const { x, y } = svg.parentElement!.getBoundingClientRect()
+          return { svg, left: delta(x), top: delta(y) }
+        },
+      )
+      for (const { svg, left, top } of updates) {
+        svg.style.left = left + 'px'
+        svg.style.top = top + 'px'
+      }
+    }
+    align()
+    const observer = new ResizeObserver(align)
+    observer.observe(root)
+    window.addEventListener('resize', align)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', align)
+    }
+  })
+  return ref
+}
 
 export function useStored<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
@@ -72,7 +105,7 @@ export function Header() {
                 本地开发时安装打包生成的 .tgz 文件。正式发布后使用 npm install
                 @shulk/icons。
               </p>
-              <pre className="bg-black p-3 my-3 text-accent text-xs overflow-auto">{`import { IconProvider, SearchIcon } from '@shulk/icons'\n\n<IconProvider size={24} color="currentColor"\n  variant="outline" strokeWidth={1.75}>\n  <SearchIcon />\n  <SearchIcon variant="filled" />\n</IconProvider>`}</pre>
+              <pre className="bg-black p-3 my-3 text-accent text-xs overflow-auto">{`import { IconProvider, SearchIcon } from '@shulk/icons'\n\n<IconProvider size={24} color="currentColor"\n  variant="outline" strokeWidth={2}>\n  <SearchIcon />\n  <SearchIcon variant="filled" />\n</IconProvider>`}</pre>
               <p className="text-muted">
                 IconProvider
                 设置默认值。子级继承未指定的属性，单个组件可按需覆盖。
@@ -80,7 +113,7 @@ export function Header() {
               <h3 className="my-2 font-semibold">设计规范</h3>
               <p className="leading-6 text-muted">
                 24 × 24 画布，中心线位于 2 至 22 之间。默认描边
-                1.75，端点和连接均为圆形。矩形短边达到 10 时使用半径
+                2，端点和连接均为圆形。矩形短边达到 10 时使用半径
                 3，其余矩形使用半径 2。
               </p>
             </Dialog.Popup>

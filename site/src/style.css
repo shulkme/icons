@@ -151,11 +151,19 @@ aside {
     box-shadow 0.16s,
     background 0.16s;
 }
-.tile > svg:not(.absolute),
-.tile > span {
+.snap-icon {
+  position: relative;
+  display: block;
+}
+.icon-frame {
+  display: block;
+  flex: none;
+}
+.tile .snap-icon,
+.tile > span:not(.icon-frame) {
   transition: transform 0.16s;
 }
-.tile span {
+.tile span:not(.icon-frame) {
   color: #959595;
 }
 .tile[aria-pressed='true'] {
@@ -168,9 +176,9 @@ aside {
   color: inherit;
 }
 @media (hover: hover) {
-  .tile:hover > svg:not(.absolute),
-  .tile:hover > span {
-    transform: translateY(-3px) scale(1.035);
+  .tile:hover .snap-icon,
+  .tile:hover > span:not(.icon-frame) {
+    transform: translateY(-3px);
   }
   .tile:hover:not([aria-pressed='true']) {
     background: #202020;
@@ -277,8 +285,8 @@ aside {
   * {
     transition: none !important;
   }
-  .tile:hover > svg:not(.absolute),
-  .tile:hover > span {
+  .tile:hover .snap-icon,
+  .tile:hover > span:not(.icon-frame) {
     transform: none;
   }
 }

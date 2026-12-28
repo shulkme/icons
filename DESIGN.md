@@ -4,7 +4,7 @@
 | --- | --- |
 | 画布 | 24 × 24，中心 (12,12) |
 | 安全区 | 描边中心线在 2 至 22 内，常规外轮廓优先 3 至 21 |
-| 线框 outline | 1.75 单位，端点和拐角均为 round，fill 为 none |
+| 线框 outline | 2 单位，端点和拐角均为 round，fill 为 none |
 | 实心 filled | 使用独立闭合轮廓，fill 为 currentColor，fill-rule 为 evenodd，无描边 |
 | 色彩 | currentColor，不在单个图形上定义颜色 |
 | 矩形 | 短边至少 4，短边小于 10 时 rx=2，其余 rx=3 |

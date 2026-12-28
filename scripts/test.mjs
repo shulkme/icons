@@ -79,7 +79,7 @@ test('SVG、目录与 React 组件一致', () => {
       createElement(icons[i.component], { size: 20, 'aria-label': 'test' }),
     )
     assert.match(html, /width="20"/)
-    assert.match(html, /stroke-width="1.75"/)
+    assert.match(html, /stroke-width="2"/)
     assert(!html.includes('aria-hidden'))
     assert.match(
       renderToStaticMarkup(createElement(icons[i.component])),
@@ -114,6 +114,25 @@ test('嵌套 IconProvider 继承未指定的属性，组件属性优先', () => 
   assert(!local.includes('variant='))
   assert.match(renderToStaticMarkup(h(icons.SearchIcon)), /width="24"/)
 })
+test('固定描边逐个图形生效，可继承、关闭，实心图标不受影响', () => {
+  const h = createElement
+  const render = (props) =>
+    renderToStaticMarkup(
+      h(
+        icons.IconProvider,
+        { absoluteStrokeWidth: true, strokeWidth: 1.5 },
+        h(icons.IconProvider, { size: '1em' }, h(icons.SearchIcon, props)),
+      ),
+    )
+  assert.equal(
+    render({}).match(/vector-effect="non-scaling-stroke"/g).length,
+    2,
+  )
+  assert.match(render({}), /stroke-width="1.5"/)
+  assert(!render({ absoluteStrokeWidth: false }).includes('vector-effect'))
+  assert(!render({ variant: 'filled' }).includes('vector-effect'))
+  assert(!renderToStaticMarkup(h(icons.SearchIcon)).includes('vector-effect'))
+})
 test('拒绝不符合标准的图标', () => {
   const source = read('icons/' + items[0].name + '.svg')
   for (const bad of [
@@ -127,5 +146,7 @@ test('拒绝不符合标准的图标', () => {
       inspect('bad', source.replace('</svg>', bad + '</svg>')),
     )
   }
-  assert.throws(() => inspect('bad', source.replace('1.75', '2')))
+  assert.throws(() =>
+    inspect('bad', source.replace('stroke-width="2"', 'stroke-width="1.75"')),
+  )
 })

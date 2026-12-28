@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Dialog } from '@base-ui/react/dialog'
-import { Header, Range, Toggle, useStored } from './ui'
+import { Header, Range, Toggle, useStored, usePixelGrid } from './ui'
 import * as library from '../../dist'
 import {
   IconProvider,
@@ -39,13 +39,15 @@ function App() {
   const [category, setCategory] = useState('全部图标')
   const [variant, setVariant] = useStored<IconVariant>('variant', 'outline')
   const [scale, setScale] = useStored('scale', 32)
-  const [weight, setWeight] = useStored('weight', 1.75)
+  const [weight, setWeight] = useStored('weight', 2)
+  const [absolute, setAbsolute] = useStored('absoluteStrokeWidth', false)
   const [labels, setLabels] = useStored('labels', true)
   const [favorites, setFavorites] = useStored<string[]>('favorites', [])
   const [selected, setSelected] = useState('bloom')
   const [panel, setPanel] = useState('')
   const search = useRef<HTMLInputElement>(null)
   const grid = useRef<HTMLDivElement>(null)
+  const pixels = usePixelGrid()
   const [message, setMessage] = useState('')
   const timer = useRef(0)
   function notify(text: string) {
@@ -165,7 +167,8 @@ function App() {
             onClick={() => {
               setScale(32)
               setLabels(true)
-              setWeight(1.75)
+              setWeight(2)
+              setAbsolute(false)
             }}
           >
             重置
@@ -181,14 +184,17 @@ function App() {
           unit=" px"
         />
         {variant === 'outline' && (
-          <Range
-            label="描边粗细"
-            value={weight}
-            set={setWeight}
-            min={1}
-            max={3}
-            step={0.25}
-          />
+          <>
+            <Range
+              label={absolute ? '描边粗细 (px)' : '描边粗细'}
+              value={weight}
+              set={setWeight}
+              min={1}
+              max={3}
+              step={0.25}
+            />
+            <Toggle label="固定描边宽度" value={absolute} set={setAbsolute} />
+          </>
         )}
         <Toggle label="显示名称" value={labels} set={setLabels} />
       </div>
@@ -200,6 +206,7 @@ function App() {
       Glyph={icons[current.component]}
       variant={variant}
       weight={weight}
+      absolute={absolute}
       fav={fav}
       toggleFavorite={toggleFavorite}
       notify={notify}
@@ -246,10 +253,11 @@ function App() {
           </div>
           <div ref={grid} className="overflow-y-auto grow">
             {list.length ? (
-              <div className="catalog">
+              <div className="catalog" ref={pixels}>
                 <IconProvider
                   size={scale}
                   strokeWidth={weight}
+                  absoluteStrokeWidth={absolute}
                   variant={variant}
                 >
                   {list.map((i) => {
@@ -265,7 +273,9 @@ function App() {
                           if (innerWidth < 960) setPanel('preview')
                         }}
                       >
-                        <Glyph />
+                        <span className="icon-frame">
+                          <Glyph className="snap-icon" />
+                        </span>
                         {labels && (
                           <span className="text-[12px] truncate max-w-full">
                             {i.name}
@@ -283,6 +293,7 @@ function App() {
                             size={13}
                             variant="outline"
                             strokeWidth={2}
+                            absoluteStrokeWidth={false}
                             className="absolute top-2 right-2"
                           />
                         )}

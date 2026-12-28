@@ -4,9 +4,17 @@ const Defaults = createContext({
   size: 24,
   variant: 'outline',
   color: 'currentColor',
-  strokeWidth: 1.75,
+  strokeWidth: 2,
+  absoluteStrokeWidth: false,
 })
-export function IconProvider({ size, color, variant, strokeWidth, children }) {
+export function IconProvider({
+  size,
+  color,
+  variant,
+  strokeWidth,
+  absoluteStrokeWidth,
+  children,
+}) {
   const parent = useContext(Defaults)
   const value = useMemo(
     () => ({
@@ -14,8 +22,9 @@ export function IconProvider({ size, color, variant, strokeWidth, children }) {
       color: color ?? parent.color,
       variant: variant ?? parent.variant,
       strokeWidth: strokeWidth ?? parent.strokeWidth,
+      absoluteStrokeWidth: absoluteStrokeWidth ?? parent.absoluteStrokeWidth,
     }),
-    [parent, size, color, variant, strokeWidth],
+    [parent, size, color, variant, strokeWidth, absoluteStrokeWidth],
   )
   return h(Defaults.Provider, { value }, children)
 }
@@ -26,10 +35,12 @@ export function Icon({
   color,
   variant,
   strokeWidth,
+  absoluteStrokeWidth,
   ...props
 }) {
   const defaults = useContext(Defaults)
   const solid = (variant ?? defaults.variant) === 'filled'
+  const fixed = !solid && (absoluteStrokeWidth ?? defaults.absoluteStrokeWidth)
   const paint = color ?? defaults.color
   const length = size ?? defaults.size
   return h(
@@ -52,6 +63,8 @@ export function Icon({
         props['aria-label'] || props['aria-labelledby'] ? undefined : true,
       ...props,
     },
-    ...(solid ? filled : outline).map(([tag, attrs]) => h(tag, attrs)),
+    ...(solid ? filled : outline).map(([tag, attrs]) =>
+      h(tag, fixed ? { ...attrs, vectorEffect: 'non-scaling-stroke' } : attrs),
+    ),
   )
 }

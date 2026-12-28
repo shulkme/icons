@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" data-category="文件" data-keywords="标签">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="文件" data-keywords="标签">
   <path d="M3 6 Q3 3 6 3 H12 L21 12 L12 21 L3 12 Z"/>
   <circle cx="8" cy="8" r="1.5"/>
 </svg>

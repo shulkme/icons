@@ -9,12 +9,13 @@ import {
 } from '../../dist'
 import catalog from '../../dist/catalog.json'
 import { name as pkg } from '../../package.json'
-import { useStored } from './ui'
+import { useStored, usePixelGrid } from './ui'
 type Props = {
   item: (typeof catalog)[number]
   Glyph: typeof GridIcon
   variant: IconVariant
   weight: number
+  absolute: boolean
   fav: boolean
   toggleFavorite: () => void
   notify: (message: string) => void
@@ -33,6 +34,7 @@ export function Inspector({
   Glyph,
   variant,
   weight,
+  absolute,
   fav,
   toggleFavorite,
   notify,
@@ -42,11 +44,17 @@ export function Inspector({
   const [color, setColor] = useStored('color', 'currentColor')
   const [format, setFormat] = useState('React')
   const filled = variant === 'filled'
+  const pixels = usePixelGrid()
+  const fixed = absolute && !filled
   const svg = (filled ? item.filledSvg : item.svg)
     .replace('currentColor', color)
-    .replace('stroke-width="1.75"', `stroke-width="${weight}"`)
+    .replace('stroke-width="2"', `stroke-width="${weight}"`)
+    .replace(
+      /<(path|rect|circle) /g,
+      fixed ? '<$1 vector-effect="non-scaling-stroke" ' : '$&',
+    )
     .replace('width="24" height="24"', `width="${size}" height="${size}"`)
-  const code = `import { ${item.component} } from '${pkg}'\n\n<${item.component} variant="${variant}" size={${size}}${filled ? '' : ` strokeWidth={${weight}}`} color="${color}" />`
+  const code = `import { ${item.component} } from '${pkg}'\n\n<${item.component} variant="${variant}" size={${size}}${filled ? '' : ` strokeWidth={${weight}}`}${fixed ? ' absoluteStrokeWidth' : ''} color="${color}" />`
   async function copy(s: string) {
     try {
       await navigator.clipboard.writeText(s)
@@ -111,22 +119,45 @@ export function Inspector({
           <Glyph
             size="100%"
             variant={variant}
-            strokeWidth={weight}
+            strokeWidth={fixed ? (weight * 24) / size : weight}
             color={color}
           />
         </div>
       </div>
-      <div className="samples flex items-end justify-evenly border-b py-4">
+      <div
+        ref={pixels}
+        className="samples flex items-end justify-evenly border-b py-4"
+      >
         {[16, 20, 24, 32].map((n) => (
-          <div key={n} className="flex items-center flex-col gap-2">
-            <Glyph
-              size={n}
-              color={color}
-              variant={variant}
-              strokeWidth={weight}
-            />
-            <span className="font-mono text-muted text-xs">{n}px</span>
-          </div>
+          <button
+            key={n}
+            className="flex items-center flex-col gap-2"
+            aria-pressed={size === n}
+            title={
+              filled
+                ? n + 'px'
+                : '实际描边 ' +
+                  (fixed ? weight : (weight * n) / 24).toFixed(2) +
+                  ' px'
+            }
+            onClick={() => setSize(n)}
+          >
+            <span className="icon-frame">
+              <Glyph
+                size={n}
+                color={color}
+                variant={variant}
+                strokeWidth={weight}
+                className="snap-icon"
+                absoluteStrokeWidth={fixed}
+              />
+            </span>
+            <span
+              className={`font-mono text-xs ${size === n ? 'text-accent' : 'text-muted'}`}
+            >
+              {n}px
+            </span>
+          </button>
         ))}
       </div>
       <div className="flex flex-col gap-5 p-5">

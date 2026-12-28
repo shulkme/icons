@@ -50,7 +50,10 @@ export function Back() {
 | variant | 'outline' 或 'filled' | outline | 切换同一图标的两套路径 |
 | size | number 或 string | 24 | 同时控制宽高，支持 1em |
 | color | string | currentColor | 跟随文字颜色，也支持 CSS 颜色值 |
-| strokeWidth | number 或 string | 1.75 | 仅线框版使用，基于 24 单位画布 |
+| strokeWidth | number 或 string | 2 | 仅线框版使用，基于 24 单位画布 |
+| absoluteStrokeWidth | boolean | false | 开启后使用 SVG non-scaling-stroke，线宽不随图标尺寸缩放 |
+
+例如 `<SearchIcon size={16} strokeWidth={1.5} absoluteStrokeWidth />` 在 16px 下保持 1.5 CSS 像素的描边。该属性也可传给 IconProvider，子组件可用 `absoluteStrokeWidth={false}` 恢复比例缩放。实心版不使用描边。
 
 React 18+ 项目按名称导入。图标默认作为装饰隐藏于辅助技术，独立表达含义时传入 role="img" 和 aria-label。对外类型包括 IconProps、IconProviderProps、IconVariant 和 IconDefaults。
 
