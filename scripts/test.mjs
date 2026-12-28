@@ -8,13 +8,38 @@ import { inspect } from './design.mjs'
 import { build } from 'esbuild'
 const read = (f) => fs.readFileSync(f, 'utf8')
 const items = JSON.parse(read('dist/catalog.json'))
+test('所有 React 导出和声明均使用 PascalCase + Icon，不保留旧别名', () => {
+  const expected = items
+    .map(
+      ({ name }) =>
+        name.replace(/(^|-)([a-z])/g, (_, prefix, letter) =>
+          letter.toUpperCase(),
+        ) + 'Icon',
+    )
+    .sort()
+  assert.deepEqual(Object.keys(icons).sort(), expected)
+  const declarations = read('dist/index.d.ts')
+  const names = [...declarations.matchAll(/export declare function (\w+)\(/g)]
+  assert.deepEqual(names.map((m) => m[1]).sort(), expected)
+  assert.equal(
+    items.find((i) => i.name === 'arrow-left').component,
+    'ArrowLeftIcon',
+  )
+})
 test('Tree shaking 仅保留使用的 React 图标', async () => {
   const pkg = JSON.parse(read('package.json'))
   assert.equal(pkg.sideEffects, false)
-  for (const used of [[], ['Search'], ['Search', 'Heart']]) {
+  for (const [used, files] of [
+    [[], []],
+    [['SearchIcon'], ['search.js']],
+    [
+      ['SearchIcon', 'ArrowLeftIcon'],
+      ['arrow-left.js', 'search.js'],
+    ],
+  ]) {
     const result = await build({
       stdin: {
-        contents: `import { Search, Heart, Bloom } from '@shulk/icons'
+        contents: `import { SearchIcon, ArrowLeftIcon, BloomIcon } from '@shulk/icons'
           export default [${used.join(',')}] `,
         resolveDir: process.cwd(),
       },
@@ -31,8 +56,10 @@ test('Tree shaking 仅保留使用的 React 图标', async () => {
       .map(([file]) => file.replaceAll('\\', '/'))
       .filter((file) => file.includes('dist/react/'))
       .map((file) => file.split('/').pop())
-    assert.deepEqual(retained.sort(), used.map((n) => n.toLowerCase() + '.js').sort())
-    console.log(`保留 ${retained.length} 个图标，构建结果 ${output.bytes} 字节（不含 React）`)
+    assert.deepEqual(retained.sort(), files)
+    console.log(
+      `保留 ${retained.length} 个图标，构建结果 ${output.bytes} 字节（不含 React）`,
+    )
   }
 })
 test('SVG、目录与 React 组件一致', () => {

@@ -27,14 +27,16 @@ npm run add -- smart-album 媒体 智能 相册
 未发布时在库目录执行 npm pack，在消费项目中执行 npm install 加生成的 tgz 绝对路径。发布后可执行 `npm install @shulk/icons`。
 
 ```tsx
-import { Bloom, ArrowLeft } from '@shulk/icons'
+import { BloomIcon, ArrowLeftIcon } from '@shulk/icons'
 
 export function Back() {
-  return <button><ArrowLeft size={20} />返回<Bloom size={16} /></button>
+  return <button><ArrowLeftIcon size={20} />返回<BloomIcon size={16} /></button>
 }
 ```
 
 React 18+ 项目按名称导入。默认 size 为 24，颜色继承文字颜色，描边宽度为 1.75。图标默认作为装饰隐藏于辅助技术，独立表达含义时传入 role="img" 和 aria-label。保持默认描边可保证全产品一致。
+
+组件统一使用 PascalCase 名称和 `Icon` 后缀。源文件 `arrow-left.svg` 的标识为 `arrow-left`，对应的 React 导出为 `ArrowLeftIcon`。新增图标时无需在文件名中填写后缀。旧版调用方请同步修改 import 和 JSX，例如将 `Search` 改为 `SearchIcon`。公共属性类型仍为 `IconProps`。
 
 ## Tree shaking
 

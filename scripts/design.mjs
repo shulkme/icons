@@ -118,10 +118,11 @@ export function inspect(name, source) {
     shapes.push([tag, props])
   }
   assert(shapes.length, '缺少图形')
-  const component = name
+  const pascalName = name
     .split('-')
     .map((s) => s[0].toUpperCase() + s.slice(1))
     .join('')
+  const component = pascalName + 'Icon'
   const body = shapes.map(([tag, o]) => `<${tag} ${attrs(o)}/>`).join('')
   return { name, component, category, keywords, body, shapes }
 }

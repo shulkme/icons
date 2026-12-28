@@ -9,7 +9,7 @@
 | 矩形 | 短边至少 4，短边小于 10 时 rx=2，其余 rx=3 |
 | 圆形 | 半径至少 1，标准外圆半径 9 |
 | 路径 | 绝对坐标 M L H V Q C Z，优先整格或半格，闭合轮廓用 Z |
-| 命名 | 文件名为小写短横线格式，各段以字母开头。组件名自动转为 PascalCase |
+| 命名 | 文件名和图标标识使用 kebab-case，各段以字母开头。生成器为 PascalCase 组件名追加 Icon，例如 arrow-left.svg → arrow-left → ArrowLeftIcon |
 
 ## 扩展原则
 
