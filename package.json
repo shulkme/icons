@@ -24,7 +24,7 @@
     "react": ">=18"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && tsc -p site && vite build",
+    "build": "node scripts/build.mjs --sync && tsc -p site && vite build",
     "check": "node scripts/build.mjs --check",
     "add": "node scripts/add.mjs",
     "dev": "node scripts/build.mjs && vite",

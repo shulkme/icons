@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M 12 2 C 17.523 2 22 6.477 22 12 C 22 17.523 17.523 22 12 22 C 6.477 22 2 17.523 2 12 C 2 6.477 6.477 2 12 2 Z M 12 4 C 16.418 4 20 7.582 20 12 C 20 16.418 16.418 20 12 20 C 7.582 20 4 16.418 4 12 C 4 7.582 7.582 4 12 4 Z"/>
-  <path d="M17.5 6.5 L14.3 14.3 L6.5 17.5 L9.7 9.7 Z M 12 10.7 C 12.718 10.7 13.3 11.282 13.3 12 C 13.3 12.718 12.718 13.3 12 13.3 C 11.282 13.3 10.7 12.718 10.7 12 C 10.7 11.282 11.282 10.7 12 10.7 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8 L14 14 L8 16 L10 10 Z" fill="currentColor" stroke="none"></path><circle cx="12" cy="12" r="9"></circle><path d="M16 8 L14 14 L8 16 L10 10 Z"></path></svg>

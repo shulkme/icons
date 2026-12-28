@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M2 7 Q2 3 6 3 H10 L13 6 H18 Q22 6 22 10 V17 Q22 21 18 21 H6 Q2 21 2 17 Z M4 9 H19 Q20 9 20 10 V17 Q20 19 18 19 H6 Q4 19 4 17 Z"/>
-  <path d="M 8 11 H 8 Q 9 11 9 12 V 15 Q 9 16 8 16 H 8 Q 7 16 7 15 V 12 Q 7 11 8 11 Z"/>
-  <path d="M 12 11 H 12 Q 13 11 13 12 V 13.5 Q 13 14.5 12 14.5 H 12 Q 11 14.5 11 13.5 V 12 Q 11 11 12 11 Z"/>
-  <path d="M 16 11 H 16 Q 17 11 17 12 V 16 Q 17 17 16 17 H 16 Q 15 17 15 16 V 12 Q 15 11 16 11 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="shulk-_folder-kanban-R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white" stroke="none"></rect><path d="M8 11 V15" stroke="black" fill="none"></path><path d="M12 11 V13" stroke="black" fill="none"></path><path d="M16 11 V16" stroke="black" fill="none"></path></mask></defs><g mask="url(#shulk-_folder-kanban-R_0_)"><path d="M3 7 Q3 4 6 4 H10 L13 7 H18 Q21 7 21 10 V17 Q21 20 18 20 H6 Q3 20 3 17 Z" fill="currentColor" stroke="none"></path></g><path d="M3 7 Q3 4 6 4 H10 L13 7 H18 Q21 7 21 10 V17 Q21 20 18 20 H6 Q3 20 3 17 Z"></path></svg>

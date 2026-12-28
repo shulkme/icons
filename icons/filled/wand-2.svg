@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M2 18 11 9 15 13 6 22 Z"/>
-  <path d="M12 8 15 5 19 9 16 12 Z"/>
-  <path d="M 6 2 Q 6.52 5.48 10 6 Q 6.52 6.52 6 10 Q 5.48 6.52 2 6 Q 5.48 5.48 6 2 Z"/>
-  <path d="M 18 14 Q 18.52 17.48 22 18 Q 18.52 18.52 18 22 Q 17.48 18.52 14 18 Q 17.48 17.48 18 14 Z"/>
-  <path d="M 20 2 Q 20.26 3.74 22 4 Q 20.26 4.26 20 6 Q 19.74 4.26 18 4 Q 19.74 3.74 20 2 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="shulk-_wand-2-R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white" stroke="none"></rect><path d="M9.8787 6.8787 L17.1213 14.1213" stroke-linecap="square" stroke="black" fill="none"></path></mask></defs><g mask="url(#shulk-_wand-2-R_0_)"><path d="M3 18 15 6 18 9 6 21 Z" fill="currentColor" stroke="none"></path><path d="M3 18 15 6 18 9 6 21 Z"></path><path d="M4 6 H8"></path><path d="M6 4 V8"></path><path d="M16 18 H20"></path><path d="M18 16 V20"></path><path d="M18.5 4 H21.5"></path><path d="M20 2.5 V5.5"></path></g></svg>

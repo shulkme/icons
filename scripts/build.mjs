@@ -1,43 +1,29 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import { inspect, base, filledBase, attrs } from './design.mjs'
+import { inspect } from './design.mjs'
+import { geometry } from './fills.mjs'
+import { Icon } from './runtime.js'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 const read = (f) => fs.readFileSync(f, 'utf8')
 const write = (f, s) => fs.writeFileSync(f, s + '\n')
 
-const order = [
-  '通用',
-  '操作',
-  '导航',
-  '布局',
-  '文件',
-  '媒体',
-  '沟通',
-  '设备',
-  '开发',
-  '安全',
-]
-const rank = (c) => (order.includes(c) ? order.indexOf(c) : order.length)
 const list = fs
   .readdirSync('icons')
   .filter((f) => f.endsWith('.svg'))
-  .sort()
   .map((f) => {
     try {
-      return {
-        ...inspect(f.slice(0, -4), read('icons/' + f)),
-        filled: inspect(f.slice(0, -4), read('icons/filled/' + f), true),
-      }
+      const { body, shapes, ...meta } = inspect(
+        f.slice(0, -4),
+        read('icons/' + f),
+      )
+      return { ...meta, ...geometry(meta.name, shapes) }
     } catch (e) {
       throw Error(f + ' — ' + e.message)
     }
   })
-  .sort((a, b) => rank(a.category) - rank(b.category))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
 assert(list.length)
-assert.equal(
-  list.length,
-  fs.readdirSync('icons/filled').filter((f) => f.endsWith('.svg')).length,
-  '存在多余实心图标',
-)
 assert.equal(new Set(list.map((i) => i.component)).size, list.length)
 console.log(list.length + ' icons OK')
 if (process.argv.includes('--check')) process.exit(0)
@@ -50,10 +36,20 @@ const exports = [],
   catalog = []
 fs.copyFileSync('scripts/runtime.js', 'dist/runtime.js')
 const nodes = (items) => JSON.stringify(items)
-for (const { name, component, body, shapes, filled, ...meta } of list) {
-  const svg = `<svg ${attrs(base)} width="24" height="24">${body}</svg>`
+for (const { name, component, outline, filled, ...meta } of list) {
+  const render = (variant) =>
+    renderToStaticMarkup(createElement(Icon, { outline, filled, variant }), {
+      identifierPrefix: name + '-',
+    }).replace(' aria-hidden="true"', '')
+  const svg = render('outline')
   write('dist/svg/' + name + '.svg', svg)
-  const filledSvg = `<svg ${attrs(filledBase)} width="24" height="24">${filled.body}</svg>`
+  const filledSvg = filled ? render('filled') : svg
+  const snapshot = 'icons/filled/' + name + '.svg'
+  if (
+    process.argv.includes('--sync') &&
+    (!fs.existsSync(snapshot) || read(snapshot).trim() !== filledSvg)
+  )
+    write(snapshot, filledSvg)
   write('dist/svg/filled/' + name + '.svg', filledSvg)
   catalog.push({ name, component, ...meta, svg, filledSvg })
   write(
@@ -61,8 +57,8 @@ for (const { name, component, body, shapes, filled, ...meta } of list) {
     `'use client'
 import {createElement} from 'react'
 import {Icon} from '../runtime.js'
-const outline=${nodes(shapes)}
-const filled=${nodes(filled.shapes)}
+const outline=${nodes(outline)}
+const filled=${nodes(filled)}
 export function ${component}(props){return createElement(Icon,{...props,outline,filled})}`,
   )
   exports.push(`export {${component}} from './react/${name}.js'`)

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M2 9 C5 1 15 1 19 6 L22 3 L22 11 L14 11 L17 8 C14 5 7 5 5 10 Z"/>
-  <path d="M22 15 C19 23 9 23 5 18 L2 21 L2 13 L10 13 L7 16 C10 19 17 19 19 14 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 C7 2 17 2 20 9 M15 9 L20 9 L20 4"></path><path d="M20 15 C17 22 7 22 4 15 M9 15 L4 15 L4 20"></path></svg>

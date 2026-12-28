@@ -8,6 +8,14 @@ import { inspect } from './design.mjs'
 import { build } from 'esbuild'
 const read = (f) => fs.readFileSync(f, 'utf8')
 const items = JSON.parse(read('dist/catalog.json'))
+test('全库按英文名称 A–Z 排列，基础名排在扩展名之前', () => {
+  const names = items.map((i) => i.name)
+  assert.deepEqual(
+    names,
+    [...names].sort(new Intl.Collator('en', { numeric: true }).compare),
+  )
+  assert(names.indexOf('archive') < names.indexOf('archive-restore'))
+})
 test('所有 React 导出和声明均使用 PascalCase + Icon，不保留旧别名', () => {
   const expected = items
     .map(
@@ -80,9 +88,9 @@ test('SVG、目录与 React 组件一致', () => {
     const filled = renderToStaticMarkup(
       createElement(icons[i.component], { variant: 'filled', color: '#345' }),
     )
-    assert.match(filled, /fill="#345"/)
-    assert.match(filled, /fill-rule="evenodd"/)
-    assert(!filled.includes('stroke-width'))
+    assert.match(filled, /stroke="#345"/)
+    assert.match(filled, /stroke-width="2"/)
+    assert.equal(read('icons/filled/' + i.name + '.svg').trim(), i.filledSvg)
     const html = renderToStaticMarkup(
       createElement(icons[i.component], { size: 20, 'aria-label': 'test' }),
     )
@@ -102,13 +110,13 @@ test('嵌套 IconProvider 继承未指定的属性，组件属性优先', () => 
       h(
         icons.IconProvider,
         { size: 40, variant: 'filled', strokeWidth: 2.5, color: 'red' },
-        h(icons.IconProvider, { color: 'blue' }, h(icons.SearchIcon, props)),
+        h(icons.IconProvider, { color: 'blue' }, h(icons.HomeIcon, props)),
       ),
     )
   const solid = render({})
   assert.match(solid, /width="40"/)
   assert.match(solid, /fill="blue"/)
-  assert(!solid.includes('stroke-width'))
+  assert.match(solid, /stroke-width="2.5"/)
   assert.match(render({ variant: 'outline' }), /stroke-width="2.5"/)
   const local = render({
     size: '1em',
@@ -122,7 +130,7 @@ test('嵌套 IconProvider 继承未指定的属性，组件属性优先', () => 
   assert(!local.includes('variant='))
   assert.match(renderToStaticMarkup(h(icons.SearchIcon)), /width="24"/)
 })
-test('固定描边逐个图形生效，可继承、关闭，实心图标不受影响', () => {
+test('固定描边逐个图形生效，可继承、关闭，切换变体保留描边', () => {
   const h = createElement
   const render = (props) =>
     renderToStaticMarkup(
@@ -138,7 +146,7 @@ test('固定描边逐个图形生效，可继承、关闭，实心图标不受�
   )
   assert.match(render({}), /stroke-width="1.5"/)
   assert(!render({ absoluteStrokeWidth: false }).includes('vector-effect'))
-  assert(!render({ variant: 'filled' }).includes('vector-effect'))
+  assert.equal(render({ variant: 'filled' }), render({}))
   assert(!renderToStaticMarkup(h(icons.SearchIcon)).includes('vector-effect'))
 })
 test('自适应描边使用最小线宽，并可通过 Provider 或单个图标切换模式', () => {
@@ -185,4 +193,72 @@ test('拒绝不符合标准的图标', () => {
   assert.throws(() =>
     inspect('bad', source.replace('stroke-width="2"', 'stroke-width="1.75"')),
   )
+})
+
+test('纯线条的两种变体完全一致', () => {
+  for (const i of items) {
+    const source = read('icons/' + i.name + '.svg')
+    if (
+      /<circle|<rect|Z/.test(source) ||
+      ['brain', 'plug', 'trash', 'eye-off', 'pin-off'].includes(i.name)
+    )
+      continue
+    assert.equal(i.filledSvg, i.svg, i.name)
+    for (const size of [16, 24, 48]) {
+      const render = (variant) =>
+        renderToStaticMarkup(
+          createElement(icons[i.component], { variant, size }),
+        )
+      assert.equal(render('filled'), render('outline'), i.name)
+    }
+  }
+})
+test('Home 的短横由原路径镂空，多实例不共享蒙版', () => {
+  const render = () =>
+    createElement(icons.HomeIcon, { variant: 'filled', size: 16 })
+  const markup = renderToStaticMarkup(
+    createElement('div', null, render(), render()),
+  )
+  const ids = Array.from(markup.matchAll(/<mask id="([^"]+)"/g), (m) => m[1])
+  assert.equal(new Set(ids).size, 2)
+  for (const id of ids) assert(markup.includes('mask="url(#' + id + ')"'))
+  assert(
+    markup.includes(
+      '<path d="M10 16 H14" stroke="black" fill="none"></path></mask>',
+    ),
+  )
+  assert.match(markup, /stroke-width="2.25"/)
+})
+
+test('分割线贯穿描边，内部镂空只作用于填色区域', () => {
+  const get = (name) => items.find((i) => i.name === name).filledSvg
+  for (const name of [
+    'edit',
+    'pencil',
+    'wand-2',
+    'send',
+    'hand',
+    'brain',
+    'globe',
+  ]) {
+    assert(
+      get(name).includes('<g mask="') && get(name).endsWith('</g></svg>'),
+      name,
+    )
+  }
+  for (const name of [
+    'home',
+    'camera',
+    'eye',
+    'eye-off',
+    'file',
+    'file-code-2',
+    'file-text',
+    'qr-code',
+  ]) {
+    assert(
+      get(name).includes('</mask>') && !get(name).endsWith('</g></svg>'),
+      name,
+    )
+  }
 })

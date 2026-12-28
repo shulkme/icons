@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M5 2 H8 Q11 2 11 5 V11 Q11 14 8 14 H5 Q2 14 2 11 V5 Q2 2 5 2 Z M5 4 H8 Q9 4 9 5 V11 Q9 12 8 12 H5 Q4 12 4 11 V5 Q4 4 5 4 Z"/>
-  <path d="M16 2 H19 Q22 2 22 5 V6 Q22 9 19 9 H16 Q13 9 13 6 V5 Q13 2 16 2 Z"/>
-  <path d="M5 16 H8 Q11 16 11 19 Q11 22 8 22 H5 Q2 22 2 19 Q2 16 5 16 Z"/>
-  <path d="M16 11 H19 Q22 11 22 14 V19 Q22 22 19 22 H16 Q13 22 13 19 V14 Q13 11 16 11 Z M16 13 H19 Q20 13 20 14 V19 Q20 20 19 20 H16 Q15 20 15 19 V14 Q15 13 16 13 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 16 3 H 19 Q 21 3 21 5 V 6 Q 21 8 19 8 H 16 Q 14 8 14 6 V 5 Q 14 3 16 3 Z" fill="currentColor" stroke="none"></path><path d="M 5 17 H 8 Q 10 17 10 19 V 19 Q 10 21 8 21 H 5 Q 3 21 3 19 V 19 Q 3 17 5 17 Z" fill="currentColor" stroke="none"></path><path d="M 5 3 H 8 Q 10 3 10 5 V 11 Q 10 13 8 13 H 5 Q 3 13 3 11 V 5 Q 3 3 5 3 Z"></path><path d="M 16 3 H 19 Q 21 3 21 5 V 6 Q 21 8 19 8 H 16 Q 14 8 14 6 V 5 Q 14 3 16 3 Z"></path><path d="M 5 17 H 8 Q 10 17 10 19 V 19 Q 10 21 8 21 H 5 Q 3 21 3 19 V 19 Q 3 17 5 17 Z"></path><path d="M 16 12 H 19 Q 21 12 21 14 V 19 Q 21 21 19 21 H 16 Q 14 21 14 19 V 14 Q 14 12 16 12 Z"></path></svg>

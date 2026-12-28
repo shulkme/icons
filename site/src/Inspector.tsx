@@ -44,26 +44,26 @@ export function Inspector({
   notify,
 }: Props) {
   const [guides, setGuides] = useStored('guides', true)
+  const [overlay, setOverlay] = useState(false)
   const [size, setSize] = useStored('exportSize', 24)
   const [color, setColor] = useStored('color', 'currentColor')
   const [format, setFormat] = useState('React')
   const filled = variant === 'filled'
   const pixels = usePixelGrid()
-  const fixed = strokeMode === 'absolute' && !filled
+  const fixed = strokeMode === 'absolute'
   const units = (n: number) => strokeUnits(n, weight, strokeMode, minimum)
   const actual = (n: number) => (fixed ? weight : (units(n) * n) / 24)
   const svg = (filled ? item.filledSvg : item.svg)
-    .replace('currentColor', color)
+    .replaceAll('currentColor', color)
     .replace('stroke-width="2"', `stroke-width="${units(size)}"`)
     .replace(
       /<(path|rect|circle) /g,
       fixed ? '<$1 vector-effect="non-scaling-stroke" ' : '$&',
     )
     .replace('width="24" height="24"', `width="${size}" height="${size}"`)
-  const strokeProps = filled
-    ? ''
-    : ` strokeWidth={${weight}} strokeMode="${strokeMode}"` +
-      (strokeMode === 'adaptive' ? ` minStrokeWidth={${minimum}}` : '')
+  const strokeProps =
+    ` strokeWidth={${weight}} strokeMode="${strokeMode}"` +
+    (strokeMode === 'adaptive' ? ` minStrokeWidth={${minimum}}` : '')
   const code = `import { ${item.component} } from '${pkg}'\n\n<${item.component} variant="${variant}" size={${size}}${strokeProps} color="${color}" />`
   async function copy(s: string) {
     try {
@@ -118,6 +118,15 @@ export function Inspector({
           24 × 24
         </span>
         <button
+          type="button"
+          className="absolute left-3 bottom-3 z-10 text-xs border px-2 py-1 text-muted aria-pressed:text-accent"
+          aria-pressed={overlay}
+          title="青色为线框，橙色为填充"
+          onClick={() => setOverlay(!overlay)}
+        >
+          叠加
+        </button>
+        <button
           title="辅助网格"
           className="absolute right-4 top-4 text-muted aria-pressed:text-accent"
           aria-pressed={guides}
@@ -128,19 +137,33 @@ export function Inspector({
         <div className="drawing">
           <Glyph
             size="100%"
-            variant={variant}
+            variant={overlay ? 'filled' : variant}
             strokeMode="relative"
             strokeWidth={fixed ? (weight * 24) / size : units(size)}
-            color={color}
+            color={overlay ? '#ff9b48' : color}
           />
+          {overlay && (
+            <Glyph
+              className="absolute inset-0 opacity-80"
+              size="100%"
+              variant="outline"
+              color="#49e9ff"
+              strokeMode="relative"
+              strokeWidth={fixed ? (weight * 24) / size : units(size)}
+            />
+          )}
         </div>
       </div>
-      {!filled && (
-        <div className="flex justify-between text-[11px] text-muted px-4 pt-2">
-          <span>尺寸</span>
-          <span>下排为实际线宽 (px)</span>
-        </div>
-      )}
+      <div className="flex justify-between text-[11px] text-muted px-4 pt-2">
+        <span>
+          {overlay
+            ? '青色线框 · 橙色填充'
+            : item.svg === item.filledSvg
+              ? '两版相同'
+              : '尺寸'}
+        </span>
+        <span>下排为实际线宽 (px)</span>
+      </div>
       <div
         ref={pixels}
         className="samples flex items-end justify-evenly border-b py-2"
@@ -150,9 +173,7 @@ export function Inspector({
             key={n}
             className="flex items-center flex-col gap-2"
             aria-pressed={size === n}
-            title={
-              filled ? n + 'px' : '实际描边 ' + actual(n).toFixed(2) + ' px'
-            }
+            title={'实际描边 ' + actual(n).toFixed(2) + ' px'}
             onClick={() => setSize(n)}
           >
             <span className="icon-frame">
@@ -171,11 +192,9 @@ export function Inspector({
             >
               {n}px
             </span>
-            {!filled && (
-              <span className="text-muted font-mono text-[11px]">
-                {actual(n).toFixed(2)}
-              </span>
-            )}
+            <span className="text-muted font-mono text-[11px]">
+              {actual(n).toFixed(2)}
+            </span>
           </button>
         ))}
       </div>

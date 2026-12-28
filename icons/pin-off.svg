@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="操作" data-keywords="取消固定 图钉 取消置顶">
   <path d="M3 3 L21 21"/>
-  <path d="M9 3 H17 L16 10 M8 8 V11 L4 15 H15 M12 15 V21"/>
+  <path d="M7.5 3 H17 L16 11 L18 13.5"/>
+  <path d="M7.6 8 L8 11 L4 15 H15"/>
+  <path d="M12 15 V21"/>
 </svg>

@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M 4 3 C 5.105 3 6 3.895 6 5 C 6 6.105 5.105 7 4 7 C 2.895 7 2 6.105 2 5 C 2 3.895 2.895 3 4 3 Z"/>
-  <path d="M 9.5 3.5 H 20.5 Q 22 3.5 22 5 V 5 Q 22 6.5 20.5 6.5 H 9.5 Q 8 6.5 8 5 V 5 Q 8 3.5 9.5 3.5 Z"/>
-  <path d="M 4 10 C 5.105 10 6 10.895 6 12 C 6 13.105 5.105 14 4 14 C 2.895 14 2 13.105 2 12 C 2 10.895 2.895 10 4 10 Z"/>
-  <path d="M 9.5 10.5 H 20.5 Q 22 10.5 22 12 V 12 Q 22 13.5 20.5 13.5 H 9.5 Q 8 13.5 8 12 V 12 Q 8 10.5 9.5 10.5 Z"/>
-  <path d="M 4 17 C 5.105 17 6 17.895 6 19 C 6 20.105 5.105 21 4 21 C 2.895 21 2 20.105 2 19 C 2 17.895 2.895 17 4 17 Z"/>
-  <path d="M 9.5 17.5 H 20.5 Q 22 17.5 22 19 V 19 Q 22 20.5 20.5 20.5 H 9.5 Q 8 20.5 8 19 V 19 Q 8 17.5 9.5 17.5 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 4 4 C 4.552 4 5 4.448 5 5 C 5 5.552 4.552 6 4 6 C 3.448 6 3 5.552 3 5 C 3 4.448 3.448 4 4 4 Z" fill="currentColor" stroke="none"></path><path d="M 4 11 C 4.552 11 5 11.448 5 12 C 5 12.552 4.552 13 4 13 C 3.448 13 3 12.552 3 12 C 3 11.448 3.448 11 4 11 Z" fill="currentColor" stroke="none"></path><path d="M 4 18 C 4.552 18 5 18.448 5 19 C 5 19.552 4.552 20 4 20 C 3.448 20 3 19.552 3 19 C 3 18.448 3.448 18 4 18 Z" fill="currentColor" stroke="none"></path><path d="M 4 4 C 4.552 4 5 4.448 5 5 C 5 5.552 4.552 6 4 6 C 3.448 6 3 5.552 3 5 C 3 4.448 3.448 4 4 4 Z"></path><path d="M9 5 H21"></path><path d="M 4 11 C 4.552 11 5 11.448 5 12 C 5 12.552 4.552 13 4 13 C 3.448 13 3 12.552 3 12 C 3 11.448 3.448 11 4 11 Z"></path><path d="M9 12 H21"></path><path d="M 4 18 C 4.552 18 5 18.448 5 19 C 5 19.552 4.552 20 4 20 C 3.448 20 3 19.552 3 19 C 3 18.448 3.448 18 4 18 Z"></path><path d="M9 19 H21"></path></svg>

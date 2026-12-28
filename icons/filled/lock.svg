@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M6 10 V8 C6 0 18 0 18 8 V10 H15 V8 C15 4 9 4 9 8 V10 Z"/>
-  <path d="M 6 9 H 18 Q 21 9 21 12 V 19 Q 21 22 18 22 H 6 Q 3 22 3 19 V 12 Q 3 9 6 9 Z M 6 11 H 18 Q 19 11 19 12 V 18 Q 19 19 18 19 H 6 Q 5 19 5 18 V 12 Q 5 11 6 11 Z"/>
-  <path d="M 12 12.2 C 12.994 12.2 13.8 13.006 13.8 14 C 13.8 14.994 12.994 15.8 12 15.8 C 11.006 15.8 10.2 14.994 10.2 14 C 10.2 13.006 11.006 12.2 12 12.2 Z"/>
-  <path d="M 12 14 H 12 Q 13 14 13 15 V 18 Q 13 19 12 19 H 12 Q 11 19 11 18 V 15 Q 11 14 12 14 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="shulk-_lock-R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white" stroke="none"></rect><path d="M12 14 V17" stroke="black" fill="none"></path></mask></defs><g mask="url(#shulk-_lock-R_0_)"><path d="M 7 10 H 17 Q 20 10 20 13 V 18 Q 20 21 17 21 H 7 Q 4 21 4 18 V 13 Q 4 10 7 10 Z" fill="currentColor" stroke="none"></path></g><path d="M 7 10 H 17 Q 20 10 20 13 V 18 Q 20 21 17 21 H 7 Q 4 21 4 18 V 13 Q 4 10 7 10 Z"></path><path d="M8 10 V7 C8 1 16 1 16 7 V10"></path></svg>

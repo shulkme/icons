@@ -22,7 +22,7 @@ npm run dev
 npm run add -- smart-album 媒体 智能 相册
 ```
 
-分别编辑 `icons/smart-album.svg` 和 `icons/filled/smart-album.svg`，用几何元素替换模板中的整行注释。模板未完成时检查会失败。参考 DESIGN.md 和两种 image.svg。分类来自线框文件的 data-category，搜索词来自 data-keywords。无需维护导出列表。执行 npm run check 快速校验，再执行 npm test 生成新版本并测试。不要直接编辑 dist、preview 和 docs。
+编辑 `icons/smart-album.svg`，用几何元素替换模板注释。有封闭区域时，在 `scripts/fills.mjs` 中指定填充和镂空的子路径。构建自动生成 `icons/filled/`。分类来自线框文件的 data-category，搜索词来自 data-keywords。无需维护导出列表。执行 npm run check 快速校验，再执行 npm test 生成新版本并测试。不要直接编辑 dist、preview 和 docs。
 
 ## 其他产品如何使用
 
@@ -49,17 +49,17 @@ export function Back() {
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| variant | 'outline' 或 'filled' | outline | 切换同一图标的两套路径 |
+| variant | 'outline' 或 'filled' | outline | 同一轮廓切换填充方式 |
 | size | number 或 string | 24 | 同时控制宽高，支持 1em |
 | color | string | currentColor | 跟随文字颜色，也支持 CSS 颜色值 |
-| strokeWidth | number 或 string | 2 | 仅线框版使用，基于 24 单位画布 |
+| strokeWidth | number 或 string | 2 | 两版共用，基于 24 单位画布 |
 | strokeMode | StrokeMode | adaptive | adaptive 自适应、relative 等比、absolute 固定 |
 | minStrokeWidth | number | 1.5 | 自适应模式的最小线宽，单位为 CSS px |
 | absoluteStrokeWidth | boolean | 未设置 | 兼容旧版。true 为固定，false 为等比，同层 strokeMode 优先 |
 
 默认自适应线宽为 `max(minStrokeWidth, size * strokeWidth / 24)`。例如 `<IconProvider strokeMode="adaptive" strokeWidth={2} minStrokeWidth={1.5}>` 下的 16、24、48px 图标实际描边分别为 1.5、2、4px。使用数值或 px 尺寸和数值线宽时生效。对于 1em、百分比等不能直接换算的尺寸，回退到等比缩放。若 CSS 额外改变图标大小，计算仍以传入的 size 为准。
 
-例如 `<SearchIcon size={16} strokeWidth={1.5} absoluteStrokeWidth />` 在 16px 下保持 1.5 CSS 像素的描边。该属性也可传给 IconProvider，子组件可用 `absoluteStrokeWidth={false}` 恢复比例缩放。实心版不使用描边。
+例如 `<SearchIcon size={16} strokeWidth={1.5} absoluteStrokeWidth />` 在 16px 下保持 1.5 CSS 像素的描边。该属性也可传给 IconProvider，子组件可用 `absoluteStrokeWidth={false}` 恢复比例缩放。镂空线条也跟随描边宽度。
 
 React 18+ 项目按名称导入。图标默认作为装饰隐藏于辅助技术，独立表达含义时传入 role="img" 和 aria-label。对外类型包括 IconProps、IconProviderProps、IconVariant 和 IconDefaults。
 

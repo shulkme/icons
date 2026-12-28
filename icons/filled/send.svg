@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M2 10 L22 2 L14 22 L11 14 L18 6 L10 12 Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="shulk-_send-R_0_" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white" stroke="none"></rect><path d="M9 15 L16 8" stroke="black" fill="none"></path></mask></defs><g mask="url(#shulk-_send-R_0_)"><path d="M3 10 L21 3 L14 21 L11 13 Z" fill="currentColor" stroke="none"></path><path d="M3 10 L21 3 L14 21 L11 13 Z"></path></g></svg>

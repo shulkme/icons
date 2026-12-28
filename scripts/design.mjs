@@ -60,13 +60,7 @@ function checkPath(d) {
     }
   }
 }
-export const filledBase = {
-  xmlns: base.xmlns,
-  viewBox: base.viewBox,
-  fill: 'currentColor',
-  'fill-rule': 'evenodd',
-}
-export function inspect(name, source, filled = false) {
+export function inspect(name, source) {
   assert(validName(name), '文件名应为 kebab-case')
   assert(!/<!|<\?|&/.test(source), '仅接受纯 SVG 图形')
   const root = new DOMParser({
@@ -75,15 +69,15 @@ export function inspect(name, source, filled = false) {
     },
   }).parseFromString(source, 'image/svg+xml').documentElement
   assert.equal(root.tagName, 'svg')
-  const schema = filled ? filledBase : base
+  const schema = base
   for (const [key, v] of Object.entries(schema))
     assert.equal(root.getAttribute(key), v, key + ' 应为 ' + v)
   const category = root.getAttribute('data-category') || '',
     keywords = root.getAttribute('data-keywords') || ''
-  if (!filled) metadata(category, keywords)
+  metadata(category, keywords)
   assert.equal(
     root.attributes.length,
-    Object.keys(schema).length + (filled ? 0 : 2),
+    Object.keys(schema).length + 2,
     '根元素有额外属性',
   )
   const shapes = []
@@ -105,14 +99,6 @@ export function inspect(name, source, filled = false) {
       assert(value, '缺少 ' + k)
       if (k === 'd') {
         checkPath(value)
-        if (filled)
-          assert(
-            value
-              .split('M')
-              .slice(1)
-              .every((p) => p.trim().endsWith('Z')),
-            '实心轮廓必须闭合',
-          )
       } else assert(/^\d+(\.\d+)?$/.test(value), '几何属性必须为非负数')
       props[k] = value
     }

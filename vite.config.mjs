@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 import { execFileSync } from 'node:child_process'
-import { resolve } from 'node:path'
+import { resolve, dirname } from 'node:path'
 import { copyFileSync, mkdirSync } from 'node:fs'
 
 export default defineConfig({
@@ -19,10 +19,17 @@ export default defineConfig({
       name: 'shulk-catalog',
       configureServer(server) {
         const dir = resolve('icons')
-        server.watcher.add(dir)
+        const sources = ['scripts/fills.mjs', 'scripts/runtime.js'].map((f) =>
+          resolve(f),
+        )
+        server.watcher.add([dir, ...sources])
         let timer
         server.watcher.on('all', (_, file) => {
-          if (!resolve(file).startsWith(dir) || !file.endsWith('.svg')) return
+          if (
+            !sources.includes(resolve(file)) &&
+            (dirname(resolve(file)) !== dir || !file.endsWith('.svg'))
+          )
+            return
           clearTimeout(timer)
           timer = setTimeout(() => {
             try {

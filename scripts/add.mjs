@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { base, filledBase, attrs, validName, metadata } from './design.mjs'
+import { base, attrs, validName, metadata } from './design.mjs'
 const [name, category = '通用', ...tags] = process.argv.slice(2)
 if (!name || !validName(name))
   throw Error('用法 npm run add -- smart-album 媒体 智能 相册')
@@ -15,11 +15,8 @@ fs.writeFileSync(
 `,
   { flag: 'wx' },
 )
-fs.writeFileSync(
-  'icons/filled/' + name + '.svg',
-  `<svg ${attrs(filledBase)}>
-  <!-- 替换本行，填入闭合的实心路径 -->
-</svg>\n`,
-  { flag: 'wx' },
+console.log(
+  '请绘制 icons/' +
+    name +
+    '.svg，在 scripts/fills.mjs 指定需要填充的区域后执行 npm run build。纯线条无需填写规则。',
 )
-console.log('请完成 icons/ 与 icons/filled/ 下的两个 SVG 后执行 npm run build')

@@ -98,7 +98,7 @@ export function Header() {
               </div>
               <Dialog.Description className="mt-5 text-muted leading-6">
                 按 / 搜索名称或关键词。Outline 为线框版，Filled
-                为实心版。选择图标后可调整导出参数，描边仅在线框版生效。
+                只填充封闭区域，内部标记镂空。两版共享描边，纯线条图标完全相同。点击「叠加」可对照检查。
               </Dialog.Description>
               <h3 className="mt-6 mb-2 font-semibold">React 18+</h3>
               <p className="text-muted">

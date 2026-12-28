@@ -27,19 +27,22 @@ import { Inspector } from './Inspector'
 import './style.css'
 
 const icons = library as unknown as Record<string, typeof GridIcon>
-const categories = [...new Set(catalog.map((i) => i.category))]
 const symbols: Record<string, typeof GridIcon> = {
   通用: LayersIcon,
   操作: SlidersIcon,
   导航: CompassIcon,
+  布局: PanelLeftIcon,
   文件: FolderIcon,
   媒体: ImageIcon,
   沟通: MessageIcon,
-  布局: PanelLeftIcon,
   设备: MonitorIcon,
   开发: FileCode2Icon,
   安全: ShieldIcon,
 }
+const present = new Set(catalog.map((i) => i.category))
+const categories = [...new Set([...Object.keys(symbols), ...present])].filter(
+  (c) => present.has(c),
+)
 
 function App() {
   const [query, setQuery] = useState('')
@@ -54,7 +57,7 @@ function App() {
   const weight = absolute ? fixedWeight : baseWeight
   const [labels, setLabels] = useStored('labels', true)
   const [favorites, setFavorites] = useStored<string[]>('favorites', [])
-  const [selected, setSelected] = useState('bloom')
+  const [selected, setSelected] = useState(catalog[0].name)
   const [panel, setPanel] = useState('')
   const search = useRef<HTMLInputElement>(null)
   const grid = useRef<HTMLDivElement>(null)
@@ -196,46 +199,42 @@ function App() {
           step={2}
           unit=" px"
         />
-        {variant === 'outline' && (
-          <>
-            <div className="flex" role="group" aria-label="描边模式">
-              {(
-                [
-                  ['adaptive', '自适应'],
-                  ['relative', '比例'],
-                  ['absolute', '固定'],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  className="segment flex-1"
-                  aria-pressed={strokeMode === key}
-                  onClick={() => setMode(key)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <Range
-              label={absolute ? '描边粗细 (px)' : '描边粗细'}
-              value={weight}
-              set={absolute ? setFixedWeight : setBaseWeight}
-              min={1}
-              max={3}
-              step={0.25}
-            />
-            {strokeMode === 'adaptive' && (
-              <Range
-                label="最小线宽"
-                value={minimum}
-                set={setMinimum}
-                min={0.75}
-                max={2.5}
-                step={0.25}
-                unit=" px"
-              />
-            )}
-          </>
+        <div className="flex" role="group" aria-label="描边模式">
+          {(
+            [
+              ['adaptive', '自适应'],
+              ['relative', '比例'],
+              ['absolute', '固定'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              className="segment flex-1"
+              aria-pressed={strokeMode === key}
+              onClick={() => setMode(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <Range
+          label={absolute ? '描边粗细 (px)' : '描边粗细'}
+          value={weight}
+          set={absolute ? setFixedWeight : setBaseWeight}
+          min={1}
+          max={3}
+          step={0.25}
+        />
+        {strokeMode === 'adaptive' && (
+          <Range
+            label="最小线宽"
+            value={minimum}
+            set={setMinimum}
+            min={0.75}
+            max={2.5}
+            step={0.25}
+            unit=" px"
+          />
         )}
         <Toggle label="显示名称" value={labels} set={setLabels} />
       </div>
