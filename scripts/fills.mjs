@@ -27,14 +27,10 @@ const off = {
 paint('eye-off', [1, 2], [3], '', { ...off, close: [1, 3] })
 paint('pin-off bell-off volume-off mic-off phone-off', [1, 2], [], '', off)
 paint('video-off', [1, 2, 3], [], '', off)
-// Cut the equator and meridians through the rim to separate all six regions.
+// Keep the original meridians and facets. Only extend the cuts across the rim.
 paint('globe', [0], [1, 2, 3], '', {
   split: true,
-  cuts: {
-    1: 'M0 12 H24',
-    2: 'M12 0 V2 C5.4 6.6 5.4 17.4 12 22 V24',
-    3: 'M12 24 V22 C18.6 17.4 18.6 6.6 12 2 V0',
-  },
+  cuts: { 1: 'M0 12 H24 M12 0 V3.15 M12 20.85 V24' },
 })
 paint('blocks', [3])
 paint('bloom', [0], [1])
@@ -190,11 +186,7 @@ paint('gift', [0, 1], [2], '', {
 })
 paint('gem', [0], [1, 2, 3], '', {
   split: true,
-  cuts: {
-    1: 'M0 9 H24',
-    2: 'M12 3 L8 9 L12 22',
-    3: 'M12 3 L16 9 L12 22',
-  },
+  cuts: { 1: 'M0 9 H24 M12 0 V4.25 M12 21 V24' },
 })
 paint('printer', [2])
 paint(

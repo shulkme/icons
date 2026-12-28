@@ -264,9 +264,9 @@ export function Inspector({
             {format === 'React' ? code : svg}
           </pre>
         </div>
-        <div className="flex gap-2">
+        <div className="grid gap-2">
           <button
-            className="action grow bg-accent text-black hover:brightness-110"
+            className="action bg-accent text-black hover:brightness-110"
             onClick={() => copy(format === 'React' ? code : svg)}
           >
             <CopyIcon size={16} />

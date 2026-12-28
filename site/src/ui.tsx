@@ -1,7 +1,6 @@
-import { Dialog } from '@base-ui/react/dialog'
 import { Slider } from '@base-ui/react/slider'
 import { Switch } from '@base-ui/react/switch'
-import { CloseIcon, ExternalIcon, FileIcon } from '../../dist'
+import { ExternalIcon } from '../../dist'
 import { version } from '../../package.json'
 import { useEffect, useState, useLayoutEffect, useRef } from 'react'
 
@@ -103,47 +102,15 @@ export function Header() {
           v{release}
         </span>
       </div>
-      <nav className="flex items-center gap-5 md:gap-8 text-[13px]">
-        <Dialog.Root>
-          <Dialog.Trigger className="flex items-center gap-2 hover:text-accent">
-            <FileIcon size={16} />
-            使用指南
-          </Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Backdrop className="fixed inset-0 bg-black/75 z-40" />
-            <Dialog.Popup className="fixed left-1/2 top-1/2 -translate-1/2 w-[min(92vw,480px)] max-h-[90dvh] overflow-auto border bg-panel p-6 z-50">
-              <div className="flex justify-between">
-                <Dialog.Title className="text-lg font-semibold">
-                  使用指南
-                </Dialog.Title>
-                <Dialog.Close aria-label="关闭">
-                  <CloseIcon size={19} />
-                </Dialog.Close>
-              </div>
-              <Dialog.Description className="mt-5 text-muted leading-6">
-                按 / 搜索名称或关键词。Outline 为线框版，Filled
-                只填充封闭区域，内部标记镂空。两版共享描边，纯线条图标完全相同。点击「叠加」可对照检查。
-              </Dialog.Description>
-              <h3 className="mt-6 mb-2 font-semibold">React 18+</h3>
-              <p className="text-muted">
-                本地开发时安装打包生成的 .tgz 文件。正式发布后使用 npm install
-                @shulk/icons。
-              </p>
-              <pre className="bg-black p-3 my-3 text-accent text-xs overflow-auto">{`import { IconProvider, SearchIcon } from '@shulk/icons'\n\n<IconProvider size={24} color="currentColor"\n  variant="outline" strokeWidth={2}>\n  <SearchIcon />\n  <SearchIcon variant="filled" />\n</IconProvider>`}</pre>
-              <p className="text-muted">
-                IconProvider
-                设置默认值。子级继承未指定的属性，单个组件可按需覆盖。
-              </p>
-              <h3 className="my-2 font-semibold">设计规范</h3>
-              <p className="leading-6 text-muted">
-                24 × 24 画布，中心线位于 2 至 22 之间。默认描边
-                2，默认自适应模式下线宽不低于
-                1.5px。比例模式按尺寸缩放，固定模式保持指定线宽。端点和连接均为圆形。矩形短边达到
-                10 时使用半径 3，其余矩形使用半径 2。
-              </p>
-            </Dialog.Popup>
-          </Dialog.Portal>
-        </Dialog.Root>
+      <nav className="flex items-center gap-3 sm:gap-5 md:gap-8 text-[13px]">
+        <a
+          className="flex items-center gap-2 hover:text-accent"
+          href="https://www.npmjs.com/package/@shulk/icons"
+          target="_blank"
+          rel="noreferrer"
+        >
+          npm <ExternalIcon size={15} />
+        </a>
         <a
           className="flex items-center gap-2 hover:text-accent"
           href="https://github.com/shulkme/icons"

@@ -275,6 +275,18 @@ test('分割线贯穿描边，内部镂空只作用于填色区域', () => {
   }
 })
 
+test('宝石和地球的内部切割线与线框重合', () => {
+  for (const name of ['gem', 'globe']) {
+    const { svg, filledSvg } = items.find((item) => item.name === name)
+    const paths = [...svg.matchAll(/<path d="([^"]+)"/g)].slice(-2)
+    assert.equal(paths.length, 2)
+    const mask = filledSvg.split('</mask>')[0]
+    for (const [, d] of paths) {
+      assert(mask.includes(`<path d="${d}" stroke="black"`), name)
+    }
+  }
+})
+
 test('橡皮擦的分割不影响底线', () => {
   const get = (name) => items.find((i) => i.name === name)
   assert.match(get('clear').filledSvg, /<\/g><path d="M11 20 H21"/)
