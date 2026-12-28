@@ -1,7 +1,7 @@
 {
-  "name": "fold-icons-starter",
+  "name": "@shulk/icons",
   "version": "0.1.0",
-  "description": "Fold Icons | Original outline SVG icons and typed React components",
+  "description": "shulk/icons | Original outline SVG icons and typed React components",
   "type": "module",
   "private": true,
   "sideEffects": false,

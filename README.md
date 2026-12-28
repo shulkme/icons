@@ -1,6 +1,6 @@
-# Fold Icons
+# shulk/icons
 
-原创单色线性图标库。一个 SVG 文件对应一个图标。构建后提供独立 SVG、React ESM 组件、TypeScript 声明、JSON 目录和可离线浏览的网页。项目暂用名 fold-icons-starter，默认禁止发布。
+原创单色线性图标库。一个 SVG 文件对应一个图标。构建后提供独立 SVG、React ESM 组件、TypeScript 声明、JSON 目录和可离线浏览的网页。npm 包名为 `@shulk/icons`。
 
 ## 开发
 
@@ -24,10 +24,10 @@ npm run add -- smart-album 媒体 智能 相册
 
 ## 其他产品如何使用
 
-未发布时在库目录执行 npm pack，在消费项目中执行 npm install 加生成的 tgz 绝对路径。发布后换成正式包名。下例使用开发占位名，正式命名后需要替换。
+未发布时在库目录执行 npm pack，在消费项目中执行 npm install 加生成的 tgz 绝对路径。发布后可执行 `npm install @shulk/icons`。
 
 ```tsx
-import { Bloom, ArrowLeft } from 'fold-icons-starter'
+import { Bloom, ArrowLeft } from '@shulk/icons'
 
 export function Back() {
   return <button><ArrowLeft size={20} />返回<Bloom size={16} /></button>
@@ -36,12 +36,12 @@ export function Back() {
 
 React 18+ 项目按名称导入。默认 size 为 24，颜色继承文字颜色，描边宽度为 1.75。图标默认作为装饰隐藏于辅助技术，独立表达含义时传入 role="img" 和 aria-label。保持默认描边可保证全产品一致。
 
-非 React 项目无需安装 React，使用 fold-icons-starter/svg/bloom.svg 或读取 fold-icons-starter/catalog.json。通过 img 加载外部 SVG 时不会继承页面文字颜色，需要动态换色时使用内联 SVG。
+非 React 项目无需安装 React，使用 @shulk/icons/svg/bloom.svg 或读取 @shulk/icons/catalog.json。通过 img 加载外部 SVG 时不会继承页面文字颜色，需要动态换色时使用内联 SVG。
 
 ## 首次发布
 
-1. 选定 npm 包名和授权方式。建议使用自己的作用域，例如 @your-scope/icons。确认有该作用域发布权限。在 package.json 修改 name 和 license，确认允许发布后移除 private 字段。同步更新本文中的导入示例。执行 npm install --package-lock-only。
-2. 执行 npm login 和 npm whoami 确认账号，执行 npm test 与 npm pack --dry-run 检查清单。预览页复制的 React 代码会使用新的包名。发布包只包含 dist、README、CHANGELOG、package.json 和未来添加的许可证等 npm 默认文件。
+1. 确认账号具有 `@shulk` 作用域的发布权限。选定授权方式，在 package.json 设置 license，准备发布时移除 private 字段并执行 npm install --package-lock-only。
+2. 执行 npm login 和 npm whoami 确认账号，执行 npm test 与 npm pack --dry-run 检查清单。发布包只包含 dist、README、CHANGELOG、package.json 和未来添加的许可证等 npm 默认文件。
 3. 首次公开发布执行 npm publish --access public。私有分发请按账号和组织配置选择访问权限。仓库不含凭据。
 
 ## 后续更新

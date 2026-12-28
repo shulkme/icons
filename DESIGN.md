@@ -1,4 +1,4 @@
-# Fold Icons 绘制规范
+# shulk/icons 绘制规范
 
 | 项目 | v0.1 约定 |
 | --- | --- |
