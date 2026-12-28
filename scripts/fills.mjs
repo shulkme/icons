@@ -226,6 +226,14 @@ paint(
 paint('lasso', [1])
 paint('planet', [0], [2])
 paint('dice', [0], [1, 2, 3, 4, 5])
+paint('connect-apps', [0, 1, 2])
+paint('connectors', [0, 1, 2, 3])
+paint('download-circle plus-circle upgrade', [0], [1, 2])
+paint('screen-position sidebar-floating-left sidebar-floating-right', [0], [1])
+paint('phone-missed phone-ring user-add', [0])
+paint('sidebar-left', [], [], 'M9.5 4 V20 H7 Q4 20 4 17 V7 Q4 4 7 4 Z')
+paint('sidebar-right', [], [], 'M14.5 4 V20 H17 Q20 20 20 17 V7 Q20 4 17 4 Z')
+paint('user-lock', [0, 2])
 
 export function geometry(name, shapes) {
   const rule = rules.get(name)

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="开发" data-keywords="连接器 节点 集成">
+  <circle cx="6.5" cy="6.5" r="3.25"/>
+  <circle cx="17.5" cy="6.5" r="3.25"/>
+  <circle cx="6.5" cy="17.5" r="3.25"/>
+  <circle cx="17.5" cy="17.5" r="3.25"/>
+  <path d="M8.8 15.2 L15.2 8.8"/>
+</svg>
