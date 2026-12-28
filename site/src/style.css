@@ -148,9 +148,12 @@ aside {
   background: #0d0d0d;
   color: #e7e7e7;
   transition:
-    transform 0.16s,
     box-shadow 0.16s,
     background 0.16s;
+}
+.tile > svg:not(.absolute),
+.tile > span {
+  transition: transform 0.16s;
 }
 .tile span {
   color: #959595;
@@ -158,23 +161,26 @@ aside {
 .tile[aria-pressed='true'] {
   background: #19200f;
   color: var(--color-accent);
-  box-shadow: 0 0 0 1px var(--color-accent);
-  z-index: 1;
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  z-index: 2;
 }
 .tile[aria-pressed='true'] span {
   color: inherit;
 }
 @media (hover: hover) {
-  .tile:hover {
-    background: #202020;
+  .tile:hover > svg:not(.absolute),
+  .tile:hover > span {
     transform: translateY(-3px) scale(1.035);
+  }
+  .tile:hover:not([aria-pressed='true']) {
+    background: #202020;
     box-shadow:
-      0 0 0 1px #555,
+      inset 0 0 0 1px #555,
       0 9px 22px #0009;
-    z-index: 2;
+    z-index: 1;
     color: var(--color-accent);
   }
-  .tile:hover span {
+  .tile:hover:not([aria-pressed='true']) span {
     color: #fff;
   }
 }
@@ -271,7 +277,8 @@ aside {
   * {
     transition: none !important;
   }
-  .tile:hover {
+  .tile:hover > svg:not(.absolute),
+  .tile:hover > span {
     transform: none;
   }
 }
