@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="M2 8 L12 2 L22 8 L12 14 Z"/>
-  <path d="M2 10 L12 16.5 L22 10 V19 Q22 22 19 22 H5 Q2 22 2 19 Z"/>
+  <path d="M2 7 H22 V18 Q22 21 19 21 H5 Q2 21 2 18 Z M4 9 V18 Q4 19 5 19 H19 Q20 19 20 18 V9 Z"/>
+  <path d="M2 8 L12 2 L22 8 L12 15 Z"/>
 </svg>
