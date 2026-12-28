@@ -135,19 +135,26 @@ aside {
   outline: 2px solid var(--color-accent);
   outline-offset: -3px;
 }
-.tile {
+.cell {
   position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.tile {
+  position: absolute;
+  inset: 0;
+  margin: 0;
   display: flex;
   gap: 14px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1/1;
   min-width: 0;
   padding: 6px;
   background: #0d0d0d;
   color: #e7e7e7;
   transition:
+    inset 0.16s ease-out,
     box-shadow 0.16s,
     background 0.16s;
 }
@@ -158,10 +165,6 @@ aside {
 .icon-frame {
   display: block;
   flex: none;
-}
-.tile .snap-icon,
-.tile > span:not(.icon-frame) {
-  transition: transform 0.16s;
 }
 .tile span:not(.icon-frame) {
   color: #959595;
@@ -176,16 +179,21 @@ aside {
   color: inherit;
 }
 @media (hover: hover) {
-  .tile:hover .snap-icon,
-  .tile:hover > span:not(.icon-frame) {
-    transform: translateY(-3px);
+  .tile:hover {
+    inset: var(--lift, 0);
+    z-index: 3;
+  }
+  .tile[aria-pressed='true']:hover {
+    background: #222d13;
+    box-shadow:
+      inset 0 0 0 1px var(--color-accent),
+      0 10px 26px #000c;
   }
   .tile:hover:not([aria-pressed='true']) {
     background: #202020;
     box-shadow:
       inset 0 0 0 1px #555,
       0 9px 22px #0009;
-    z-index: 1;
     color: var(--color-accent);
   }
   .tile:hover:not([aria-pressed='true']) span {
@@ -279,17 +287,18 @@ aside {
   .catalog {
     grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
   }
+  .cell {
+    min-height: 96px;
+  }
   .tile {
     gap: 8px;
-    min-height: 96px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
   }
-  .tile:hover .snap-icon,
-  .tile:hover > span:not(.icon-frame) {
-    transform: none;
+  .tile:hover {
+    inset: 0;
   }
 }

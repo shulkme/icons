@@ -15,7 +15,6 @@ import {
   MessageIcon,
   SearchIcon,
   CloseIcon,
-  CheckIcon,
   StarIcon,
 } from '../../dist'
 import type { IconVariant, StrokeMode } from '../../dist'
@@ -299,41 +298,56 @@ function App() {
                   {list.map((i) => {
                     const Glyph = icons[i.component]
                     return (
-                      <button
+                      <div
+                        className="cell"
                         key={i.name}
-                        className="tile"
-                        aria-label={i.name}
-                        aria-pressed={current.name === i.name}
-                        onClick={() => {
-                          setSelected(i.name)
-                          if (innerWidth < 960) setPanel('preview')
+                        onMouseEnter={({ currentTarget: cell }) => {
+                          const viewport = grid.current
+                          if (!viewport) return
+                          const box = cell.getBoundingClientRect()
+                          const bounds = viewport.getBoundingClientRect()
+                          const room = (n: number, max: number) =>
+                            -Math.min(max, Math.max(0, Math.floor(n))) + 'px'
+                          cell.style.setProperty(
+                            '--lift',
+                            [
+                              room(box.top - bounds.top, 8),
+                              room(
+                                bounds.left + viewport.clientWidth - box.right,
+                                5,
+                              ),
+                              room(bounds.bottom - box.bottom, 2),
+                              room(box.left - bounds.left, 5),
+                            ].join(' '),
+                          )
                         }}
                       >
-                        <span className="icon-frame">
-                          <Glyph className="snap-icon" />
-                        </span>
-                        {labels && (
-                          <span className="text-[12px] truncate max-w-full">
-                            {i.name}
+                        <button
+                          className="tile"
+                          aria-label={i.name}
+                          aria-pressed={current.name === i.name}
+                          onClick={() => {
+                            setSelected(i.name)
+                            if (innerWidth < 960) setPanel('preview')
+                          }}
+                        >
+                          <span className="icon-frame">
+                            <Glyph className="snap-icon" />
                           </span>
-                        )}
-                        {favorites.includes(i.name) && (
-                          <HeartIcon
-                            size={12}
-                            variant="filled"
-                            className="absolute top-2 left-2 text-accent"
-                          />
-                        )}
-                        {current.name === i.name && (
-                          <CheckIcon
-                            size={13}
-                            variant="outline"
-                            strokeWidth={2}
-                            absoluteStrokeWidth={false}
-                            className="absolute top-2 right-2"
-                          />
-                        )}
-                      </button>
+                          {labels && (
+                            <span className="text-[12px] truncate max-w-full">
+                              {i.name}
+                            </span>
+                          )}
+                          {favorites.includes(i.name) && (
+                            <HeartIcon
+                              size={12}
+                              variant="filled"
+                              className="absolute top-2 left-2 text-accent"
+                            />
+                          )}
+                        </button>
+                      </div>
                     )
                   })}
                 </IconProvider>
