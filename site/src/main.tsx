@@ -22,6 +22,7 @@ import {
   MonitorIcon,
   FileCodeIcon,
   ShieldIcon,
+  TextIcon,
 } from '../../dist'
 import type { IconVariant, StrokeMode } from '../../dist'
 import catalog from '../../dist/catalog.json'
@@ -35,6 +36,7 @@ const symbols: Record<string, typeof GridIcon> = {
   导航: CompassIcon,
   布局: PanelLeftIcon,
   文件: FolderIcon,
+  富文本: TextIcon,
   媒体: ImageIcon,
   沟通: MessageIcon,
   设备: MonitorIcon,

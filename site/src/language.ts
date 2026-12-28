@@ -13,6 +13,7 @@ export const categoryNames: Record<string, string> = {
   导航: 'Navigation',
   布局: 'Layout',
   文件: 'Files',
+  富文本: 'Rich text',
   媒体: 'Media',
   沟通: 'Communication',
   设备: 'Devices',

@@ -1,6 +1,6 @@
 {
   "name": "@shulk/icons",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "license": "MIT",
   "description": "shulk/icons | Tree-shakable React icons with TypeScript declarations",
   "type": "module",
