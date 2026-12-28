@@ -17,6 +17,8 @@ test('所有 React 导出和声明均使用 PascalCase + Icon，不保留旧别�
         ) + 'Icon',
     )
     .sort()
+  expected.push('IconProvider')
+  expected.sort()
   assert.deepEqual(Object.keys(icons).sort(), expected)
   const declarations = read('dist/index.d.ts')
   const names = [...declarations.matchAll(/export declare function (\w+)\(/g)]
@@ -63,9 +65,16 @@ test('Tree shaking 仅保留使用的 React 图标', async () => {
   }
 })
 test('SVG、目录与 React 组件一致', () => {
-  assert.equal(Object.keys(icons).length, items.length)
+  assert.equal(Object.keys(icons).length, items.length + 1)
   for (const i of items) {
     assert.equal(read('dist/svg/' + i.name + '.svg').trim(), i.svg)
+    assert.equal(read('dist/svg/filled/' + i.name + '.svg').trim(), i.filledSvg)
+    const filled = renderToStaticMarkup(
+      createElement(icons[i.component], { variant: 'filled', color: '#345' }),
+    )
+    assert.match(filled, /fill="#345"/)
+    assert.match(filled, /fill-rule="evenodd"/)
+    assert(!filled.includes('stroke-width'))
     const html = renderToStaticMarkup(
       createElement(icons[i.component], { size: 20, 'aria-label': 'test' }),
     )
@@ -77,6 +86,33 @@ test('SVG、目录与 React 组件一致', () => {
       /aria-hidden="true"/,
     )
   }
+})
+test('嵌套 IconProvider 继承未指定的属性，组件属性优先', () => {
+  const h = createElement
+  const render = (props) =>
+    renderToStaticMarkup(
+      h(
+        icons.IconProvider,
+        { size: 40, variant: 'filled', strokeWidth: 2.5, color: 'red' },
+        h(icons.IconProvider, { color: 'blue' }, h(icons.SearchIcon, props)),
+      ),
+    )
+  const solid = render({})
+  assert.match(solid, /width="40"/)
+  assert.match(solid, /fill="blue"/)
+  assert(!solid.includes('stroke-width'))
+  assert.match(render({ variant: 'outline' }), /stroke-width="2.5"/)
+  const local = render({
+    size: '1em',
+    color: 'green',
+    strokeWidth: 1,
+    variant: 'outline',
+  })
+  assert.match(local, /height="1em"/)
+  assert.match(local, /stroke="green"/)
+  assert.match(local, /stroke-width="1"/)
+  assert(!local.includes('variant='))
+  assert.match(renderToStaticMarkup(h(icons.SearchIcon)), /width="24"/)
 })
 test('拒绝不符合标准的图标', () => {
   const source = read('icons/' + items[0].name + '.svg')

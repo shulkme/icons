@@ -1,0 +1,342 @@
+import { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { Dialog } from '@base-ui/react/dialog'
+import { Header, Range, Toggle, useStored } from './ui'
+import * as library from '../../dist'
+import {
+  IconProvider,
+  GridIcon,
+  HeartIcon,
+  CompassIcon,
+  SlidersIcon,
+  LayersIcon,
+  FolderIcon,
+  ImageIcon,
+  MessageIcon,
+  SearchIcon,
+  CloseIcon,
+  CheckIcon,
+  StarIcon,
+} from '../../dist'
+import type { IconVariant } from '../../dist'
+import catalog from '../../dist/catalog.json'
+import { Inspector } from './Inspector'
+import './style.css'
+
+const icons = library as unknown as Record<string, typeof GridIcon>
+const categories = [...new Set(catalog.map((i) => i.category))]
+const symbols: Record<string, typeof GridIcon> = {
+  通用: LayersIcon,
+  操作: SlidersIcon,
+  导航: CompassIcon,
+  文件: FolderIcon,
+  媒体: ImageIcon,
+  沟通: MessageIcon,
+}
+
+function App() {
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('全部图标')
+  const [variant, setVariant] = useStored<IconVariant>('variant', 'outline')
+  const [scale, setScale] = useStored('scale', 32)
+  const [weight, setWeight] = useStored('weight', 1.75)
+  const [labels, setLabels] = useStored('labels', true)
+  const [favorites, setFavorites] = useStored<string[]>('favorites', [])
+  const [selected, setSelected] = useState('bloom')
+  const [panel, setPanel] = useState('')
+  const search = useRef<HTMLInputElement>(null)
+  const grid = useRef<HTMLDivElement>(null)
+  const [message, setMessage] = useState('')
+  const timer = useRef(0)
+  function notify(text: string) {
+    setMessage(text)
+    clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setMessage(''), 1800)
+  }
+  useEffect(() => {
+    const media = matchMedia('(min-width: 960px)')
+    function close() {
+      setPanel('')
+    }
+    function shortcut(e: KeyboardEvent) {
+      if (
+        e.key === '/' &&
+        !document.querySelector('[role=dialog]') &&
+        document.activeElement !== search.current
+      ) {
+        e.preventDefault()
+        search.current?.focus()
+      }
+    }
+    media.addEventListener('change', close)
+    document.addEventListener('keydown', shortcut)
+    return () => {
+      media.removeEventListener('change', close)
+      document.removeEventListener('keydown', shortcut)
+    }
+  }, [])
+  useEffect(() => {
+    grid.current?.scrollTo(0, 0)
+  }, [category, query])
+  const list = catalog.filter(
+    (i) =>
+      (category === '全部图标' ||
+        (category === '我的收藏'
+          ? favorites.includes(i.name)
+          : i.category === category)) &&
+      query
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .every((q) =>
+          [i.component, i.name, i.category, i.keywords]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+        ),
+  )
+  const current = list.find((i) => i.name === selected) ?? list[0]
+  const fav = current && favorites.includes(current.name)
+  function toggleFavorite() {
+    setFavorites(
+      fav
+        ? favorites.filter((n) => n !== current.name)
+        : [...favorites, current.name],
+    )
+    notify(fav ? '已取消收藏' : '已加入收藏')
+    if (fav && category === '我的收藏' && list.length === 1) setPanel('')
+  }
+  function reset() {
+    setQuery('')
+    setCategory('全部图标')
+  }
+  const group = (c: string, Symbol: typeof GridIcon, count: number) => (
+    <button
+      key={c}
+      className="category"
+      aria-pressed={category === c}
+      onClick={() => {
+        setCategory(c)
+        setPanel('')
+      }}
+    >
+      <Symbol size={17} />
+      {c}
+      <span className="ml-auto font-mono text-xs">{count}</span>
+    </button>
+  )
+  const filters = (
+    <div className="filters">
+      <div className="side-section">
+        {group('全部图标', GridIcon, catalog.length)}
+        {group('我的收藏', HeartIcon, favorites.length)}
+      </div>
+      <div className="side-section">
+        <h3>图标分类</h3>
+        {categories.map((c) =>
+          group(
+            c,
+            symbols[c] ?? FolderIcon,
+            catalog.filter((i) => i.category === c).length,
+          ),
+        )}
+      </div>
+      <div className="side-section">
+        <h3>图标变体</h3>
+        <div className="flex">
+          {(['outline', 'filled'] as const).map((v) => (
+            <button
+              key={v}
+              className="segment flex-1"
+              aria-pressed={v === variant}
+              onClick={() => setVariant(v)}
+            >
+              <StarIcon size={16} variant={v} />
+              {v === 'outline' ? 'Outline' : 'Filled'}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="side-section grid gap-4">
+        <div className="flex justify-between items-baseline">
+          <h3 className="mb-0!">显示设置</h3>
+          <button
+            className="text-xs text-muted hover:text-accent"
+            onClick={() => {
+              setScale(32)
+              setLabels(true)
+              setWeight(1.75)
+            }}
+          >
+            重置
+          </button>
+        </div>
+        <Range
+          label="图标大小"
+          value={scale}
+          set={setScale}
+          min={16}
+          max={56}
+          step={2}
+          unit=" px"
+        />
+        {variant === 'outline' && (
+          <Range
+            label="描边粗细"
+            value={weight}
+            set={setWeight}
+            min={1}
+            max={3}
+            step={0.25}
+          />
+        )}
+        <Toggle label="显示名称" value={labels} set={setLabels} />
+      </div>
+    </div>
+  )
+  const inspector = current ? (
+    <Inspector
+      item={current}
+      Glyph={icons[current.component]}
+      variant={variant}
+      weight={weight}
+      fav={fav}
+      toggleFavorite={toggleFavorite}
+      notify={notify}
+    />
+  ) : (
+    <div className="empty">暂无可预览的图标</div>
+  )
+  return (
+    <>
+      <Header />
+      <main>
+        <aside className="desktop border-r">{filters}</aside>
+        <section className="flex min-w-0 flex-col min-h-0">
+          <div className="toolbar flex items-center gap-3 border-b px-4 md:px-6">
+            <button
+              className="mobile"
+              aria-label="打开筛选"
+              onClick={() => setPanel('filter')}
+            >
+              <SlidersIcon size={20} />
+            </button>
+            <SearchIcon size={20} className="text-muted shrink-0" />
+            <input
+              id="q"
+              ref={search}
+              placeholder="搜索图标名称或关键词"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="搜索图标"
+              className="grow min-w-0 text-sm outline-none!"
+            />
+            {query ? (
+              <button onClick={() => setQuery('')} aria-label="清除搜索">
+                <CloseIcon size={16} />
+              </button>
+            ) : (
+              <kbd className="border text-muted px-2 py-0.5 hidden sm:block">
+                /
+              </kbd>
+            )}
+            <span className="text-muted whitespace-nowrap border-l pl-4 text-xs">
+              {list.length} 个图标
+            </span>
+          </div>
+          <div ref={grid} className="overflow-y-auto grow">
+            {list.length ? (
+              <div className="catalog">
+                <IconProvider
+                  size={scale}
+                  strokeWidth={weight}
+                  variant={variant}
+                >
+                  {list.map((i) => {
+                    const Glyph = icons[i.component]
+                    return (
+                      <button
+                        key={i.name}
+                        className="tile"
+                        aria-label={i.name}
+                        aria-pressed={current.name === i.name}
+                        onClick={() => {
+                          setSelected(i.name)
+                          if (innerWidth < 960) setPanel('preview')
+                        }}
+                      >
+                        <Glyph />
+                        {labels && (
+                          <span className="text-[12px] truncate max-w-full">
+                            {i.name}
+                          </span>
+                        )}
+                        {favorites.includes(i.name) && (
+                          <HeartIcon
+                            size={12}
+                            variant="filled"
+                            className="absolute top-2 left-2 text-accent"
+                          />
+                        )}
+                        {current.name === i.name && (
+                          <CheckIcon
+                            size={13}
+                            variant="outline"
+                            strokeWidth={2}
+                            className="absolute top-2 right-2"
+                          />
+                        )}
+                      </button>
+                    )
+                  })}
+                </IconProvider>
+              </div>
+            ) : (
+              <div className="empty">
+                {category === '我的收藏' && !favorites.length
+                  ? '还没有收藏的图标'
+                  : '没有匹配的图标'}
+                <button className="text-accent" onClick={reset}>
+                  查看全部图标
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+        <aside className="desktop border-l">{inspector}</aside>
+      </main>
+      <Dialog.Root
+        open={!!panel}
+        onOpenChange={(open) => {
+          if (!open) setPanel('')
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Backdrop className="fixed inset-0 bg-black/75 z-20" />
+          <Dialog.Popup
+            className={`fixed inset-y-0 z-30 w-[min(100%,360px)] overflow-auto bg-panel border-x ${panel === 'filter' ? 'left-0' : 'right-0'}`}
+          >
+            <div className="px-5 h-13 border-b flex items-center justify-between">
+              <Dialog.Title>
+                {panel === 'filter' ? '筛选与显示' : '图标预览'}
+              </Dialog.Title>
+              <Dialog.Close aria-label="关闭">
+                <CloseIcon size={20} />
+              </Dialog.Close>
+            </div>
+            {panel === 'filter' ? filters : inspector}
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
+      {message && (
+        <div
+          role="status"
+          className="fixed z-60 bottom-6 bg-accent px-4 py-2 text-black left-1/2 -translate-x-1/2"
+        >
+          {message}
+        </div>
+      )}
+    </>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)

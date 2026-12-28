@@ -4,7 +4,8 @@
 | --- | --- |
 | 画布 | 24 × 24，中心 (12,12) |
 | 安全区 | 描边中心线在 2 至 22 内，常规外轮廓优先 3 至 21 |
-| 线条 | 1.75 单位，端点和拐角均为 round，fill 为 none |
+| 线框 outline | 1.75 单位，端点和拐角均为 round，fill 为 none |
+| 实心 filled | 使用独立闭合轮廓，fill 为 currentColor，fill-rule 为 evenodd，无描边 |
 | 色彩 | currentColor，不在单个图形上定义颜色 |
 | 矩形 | 短边至少 4，短边小于 10 时 rx=2，其余 rx=3 |
 | 圆形 | 半径至少 1，标准外圆半径 9 |
@@ -12,6 +13,8 @@
 | 命名 | 文件名和图标标识使用 kebab-case，各段以字母开头。生成器为 PascalCase 组件名追加 Icon，例如 arrow-left.svg → arrow-left → ArrowLeftIcon |
 
 ## 扩展原则
+
+每个图标必须同时提供 `icons/<name>.svg` 和 `icons/filled/<name>.svg`。两版保持相同的语义、视觉重心与朝向。实心版通过同一个 path 的闭合子路径挖空，在小尺寸下保留关键负空间。仅在线框版填写分类、关键词。
 
 沿用同类物体轮廓。圆形参考 clock，方形参考 panel，文件夹参考 folder。附加角标前先删掉被遮挡的轮廓，禁止用白色蒙版盖线。优先保留能说明含义的最少笔画。相邻平行线尽量留出至少 1.25 单位净空。
 

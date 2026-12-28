@@ -2,6 +2,9 @@
 
 ## 0.1.0
 
+- 为 48 枚图标提供 outline 与 filled 两种变体。IconProvider 支持嵌套继承和组件级属性覆盖。
+- 使用 Vite、React、Tailwind CSS v4 和 Base UI 重构全宽黑色网格预览站。
+
 - React 组件只导出带 Icon 后缀的名称，例如 SearchIcon 和 ArrowLeftIcon。SVG 文件名与图标标识保持不变。
 
 - 首批 48 枚线性图标，提供 React 组件和 TypeScript 声明，支持 tree shaking。

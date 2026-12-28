@@ -9,7 +9,8 @@
     "dist/react",
     "CHANGELOG.md",
     "dist/index.js",
-    "dist/index.d.ts"
+    "dist/index.d.ts",
+    "dist/runtime.js"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -23,25 +24,32 @@
     "react": ">=18"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && tsc -p site && vite build",
     "check": "node scripts/build.mjs --check",
     "add": "node scripts/add.mjs",
-    "dev": "node scripts/dev.mjs",
+    "dev": "node scripts/build.mjs && vite",
     "test": "npm run build && node --test scripts/test.mjs",
-    "prepack": "npm test",
+    "prepack": "node scripts/build.mjs && node --test scripts/test.mjs",
     "prepublishOnly": "node scripts/release.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "@xmldom/xmldom": "^0.9.12",
     "esbuild": "^0.28.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svg-path-parser": "^1.1.0",
-    "typescript": "^5.9.3"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "repository": {
     "type": "git",

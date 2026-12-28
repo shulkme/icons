@@ -4,7 +4,7 @@
 
 ## 开发
 
-使用 Node.js 22 或 24，在项目根目录执行
+预览站使用 Vite、React 19、TypeScript、Tailwind CSS v4 和 @base-ui/react。建议使用 Node.js 22.12+ 或 24，在项目根目录执行
 
 ```sh
 npm ci
@@ -20,21 +20,39 @@ npm run dev
 npm run add -- smart-album 媒体 智能 相册
 ```
 
-打开 icons/smart-album.svg，用几何元素替换模板中的整行注释。模板未完成时检查会失败。参考 DESIGN.md 和 icons/image.svg。分类来自 data-category，搜索词来自 data-keywords。无需维护导出列表。执行 npm run check 快速校验，再执行 npm test 生成新版本并测试。不要直接编辑 dist 和 preview。
+分别编辑 `icons/smart-album.svg` 和 `icons/filled/smart-album.svg`，用几何元素替换模板中的整行注释。模板未完成时检查会失败。参考 DESIGN.md 和两种 image.svg。分类来自线框文件的 data-category，搜索词来自 data-keywords。无需维护导出列表。执行 npm run check 快速校验，再执行 npm test 生成新版本并测试。不要直接编辑 dist、preview 和 docs。
 
 ## 其他产品如何使用
 
 未发布时在库目录执行 npm pack，在消费项目中执行 npm install 加生成的 tgz 绝对路径。发布后可执行 `npm install @shulk/icons`。
 
 ```tsx
-import { BloomIcon, ArrowLeftIcon } from '@shulk/icons'
+import { IconProvider, BloomIcon, ArrowLeftIcon } from '@shulk/icons'
 
 export function Back() {
-  return <button><ArrowLeftIcon size={20} />返回<BloomIcon size={16} /></button>
+  return (
+    <IconProvider variant="outline" color="currentColor" size={20} strokeWidth={1.5}>
+      <button><ArrowLeftIcon />返回</button>
+      <IconProvider color="#88b931">
+        <BloomIcon variant="filled" size={16} />
+      </IconProvider>
+    </IconProvider>
+  )
 }
 ```
 
-React 18+ 项目按名称导入。默认 size 为 24，颜色继承文字颜色，描边宽度为 1.75。图标默认作为装饰隐藏于辅助技术，独立表达含义时传入 role="img" 和 aria-label。保持默认描边可保证全产品一致。
+## IconProvider 与图标属性
+
+将 `IconProvider` 放在应用根部即可设置全局默认值。组件显式传入的每个属性优先，其次为最近一层指定该属性的 Provider，最后使用库内默认值。无需 Provider 也可单独使用图标。React Server Components 项目中使用上下文的组件需要客户端边界。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| variant | 'outline' 或 'filled' | outline | 切换同一图标的两套路径 |
+| size | number 或 string | 24 | 同时控制宽高，支持 1em |
+| color | string | currentColor | 跟随文字颜色，也支持 CSS 颜色值 |
+| strokeWidth | number 或 string | 1.75 | 仅线框版使用，基于 24 单位画布 |
+
+React 18+ 项目按名称导入。图标默认作为装饰隐藏于辅助技术，独立表达含义时传入 role="img" 和 aria-label。对外类型包括 IconProps、IconProviderProps、IconVariant 和 IconDefaults。
 
 组件统一使用 PascalCase 名称和 `Icon` 后缀。源文件 `arrow-left.svg` 的标识为 `arrow-left`，对应的 React 导出为 `ArrowLeftIcon`。新增图标时无需在文件名中填写后缀。旧版调用方请同步修改 import 和 JSX，例如将 `Search` 改为 `SearchIcon`。公共属性类型仍为 `IconProps`。
 
