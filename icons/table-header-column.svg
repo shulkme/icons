@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="表格" data-keywords="标题列 表头 首列 heading column">
+  <path d="M10 3 H6 Q3 3 3 6 V18 Q3 21 6 21 H10 Z"/>
+  <path d="M10 3 H18 Q21 3 21 6 V18 Q21 21 18 21 H10 M10 12 H21 M6.5 8 V16"/>
+</svg>

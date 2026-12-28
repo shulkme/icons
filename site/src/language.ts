@@ -14,6 +14,8 @@ export const categoryNames: Record<string, string> = {
   布局: 'Layout',
   文件: 'Files',
   富文本: 'Rich text',
+  表格: 'Table',
+  图片编辑: 'Image editing',
   媒体: 'Media',
   沟通: 'Communication',
   设备: 'Devices',

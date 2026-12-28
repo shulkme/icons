@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="表格" data-keywords="双行 向左 箭头 布局 rows">
+  <rect x="2" y="3" width="13" height="7" rx="2"/>
+  <rect x="2" y="14" width="13" height="7" rx="2"/>
+  <path d="M21.5 9 L18.5 12 L21.5 15"/>
+</svg>

@@ -85,7 +85,7 @@ export function inspect(name, source) {
     if (el.nodeType === 3 && !el.data.trim()) continue
     const tag = el.tagName,
       keys = new Map([
-        ['path', ['d']],
+        ['path', el.hasAttribute('opacity') ? ['d', 'opacity'] : ['d']],
         ['circle', ['cx', 'cy', 'r']],
         ['rect', ['x', 'y', 'width', 'height', 'rx']],
       ]).get(tag)
@@ -99,6 +99,8 @@ export function inspect(name, source) {
       assert(value, '缺少 ' + k)
       if (k === 'd') {
         checkPath(value)
+      } else if (k === 'opacity') {
+        assert(/^(0\.\d+|1)$/.test(value) && Number(value) > 0, '路径透明度必须大于 0 且不超过 1')
       } else assert(/^\d+(\.\d+)?$/.test(value), '几何属性必须为非负数')
       props[k] = value
     }

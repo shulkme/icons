@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="表格" data-keywords="删除行 移除行 remove row minus">
+  <path d="M3 12 V6 Q3 3 6 3 H18 Q21 3 21 6 V12 Z"/>
+  <path d="M7 21 H6 Q3 21 3 18 V12 M21 12 V18 Q21 21 18 21 H17 M9 17.5 H15"/>
+</svg>

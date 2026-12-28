@@ -307,6 +307,16 @@ test('所有 off 图标的切口贯穿描边，斜杠独立绘制', () => {
   }
 })
 
+test('Spin 保留八档明暗，拒绝无效的路径透明度', () => {
+  const source = read('icons/spin.svg')
+  const { svg } = items.find((i) => i.name === 'spin')
+  assert.equal((svg.match(/<path /g) ?? []).length, 8)
+  assert.equal(new Set(svg.match(/opacity="[^"]+"/g)).size, 7)
+  for (const value of ['0', '-1', '1.1', 'inherit']) {
+    assert.throws(() => inspect('spin', source.replace('0.16', value)))
+  }
+})
+
 test('加载弧线保持半径 9，端点与圆相切', () => {
   const { svg, filledSvg } = items.find((i) => i.name === 'loader')
   assert.equal(svg, filledSvg)
