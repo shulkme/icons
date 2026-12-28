@@ -1,0 +1,65 @@
+name: Publish @shulk/icons
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'icons/*.svg'
+      - 'scripts/build.mjs'
+      - 'scripts/runtime.js'
+      - 'scripts/fills.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-shulk-icons
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'shulkme/icons' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Reject superseded library revisions
+        run: git diff --exit-code HEAD origin/main -- 'icons/*.svg' scripts/build.mjs scripts/runtime.js scripts/fills.mjs package.json package-lock.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - id: pack
+        run: npm run pack:ci
+      - if: steps.pack.outputs.version != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: dist/shulk-icons.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: needs.build.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+      - run: npm publish ./shulk-icons.tgz --access public --registry=https://registry.npmjs.org --ignore-scripts

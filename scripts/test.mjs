@@ -262,3 +262,16 @@ test('分割线贯穿描边，内部镂空只作用于填色区域', () => {
     )
   }
 })
+
+test('自动发布跳过重复构建和占用版本，允许指定更高版本', async () => {
+  const { chooseVersion } = await import('./version.mjs')
+  const registry = {
+    'dist-tags': { latest: '0.1.9' },
+    versions: { '0.1.9': { shulkBuild: 'a' }, '0.1.10': {} },
+  }
+  assert.equal(chooseVersion('0.1.0', null, 'a'), '0.1.0')
+  assert.equal(chooseVersion('0.1.0', registry, 'a'), null)
+  assert.equal(chooseVersion('0.1.0', registry, 'b'), '0.1.11')
+  assert.equal(chooseVersion('0.2.0', registry, 'a'), '0.2.0')
+  assert.throws(() => chooseVersion('0.1.10', registry, 'b'))
+})

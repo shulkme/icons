@@ -6,8 +6,7 @@
   "private": true,
   "sideEffects": false,
   "files": [
-    "dist/react",
-    "CHANGELOG.md",
+    "dist/react/*.js",
     "dist/index.js",
     "dist/index.d.ts",
     "dist/runtime.js"
@@ -30,7 +29,10 @@
     "dev": "node scripts/build.mjs && vite",
     "test": "npm run build && node --test scripts/test.mjs",
     "prepack": "node scripts/build.mjs && node --test scripts/test.mjs",
-    "prepublishOnly": "node scripts/release.mjs"
+    "prepublishOnly": "node scripts/release.mjs",
+    "pack:release": "npm test && node scripts/pack.mjs",
+    "pack:ci": "node scripts/pack.mjs --ci",
+    "publish:first": "npm run pack:release && npm publish ./dist/shulk-icons.tgz --access public --registry=https://registry.npmjs.org"
   },
   "engines": {
     "node": ">=20"
@@ -54,5 +56,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shulkme/icons.git"
-  }
+  },
+  "homepage": "https://shulkme.github.io/icons/"
 }
