@@ -66,8 +66,11 @@ aside {
   height: 62px;
   flex-shrink: 0;
 }
+.filters {
+  --side-inset: 20px;
+}
 .side-section {
-  padding: 21px 20px;
+  padding: 21px var(--side-inset);
   border-bottom: 1px solid #282828;
 }
 .side-section h3 {
@@ -75,18 +78,19 @@ aside {
   font-size: 12px;
   margin-bottom: 12px;
 }
+.category-scroll {
+  margin-inline: calc(-1 * var(--side-inset));
+}
 .category-list {
   max-height: min(30dvh, 304px);
-  overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-width: thin;
 }
 .category {
   display: flex;
   align-items: center;
   gap: 12px;
   height: 38px;
-  padding: 0 10px;
+  padding: 0 var(--side-inset);
   width: 100%;
   color: #c9c9c9;
 }

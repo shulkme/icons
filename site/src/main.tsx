@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Dialog } from '@base-ui/react/dialog'
+import { ScrollArea } from '@base-ui/react/scroll-area'
 import { Header, Range, Toggle, useStored, usePixelGrid } from './ui'
 import * as library from '../../dist'
 import {
@@ -146,21 +147,28 @@ function App() {
   )
   const filters = (
     <div className="filters">
-      <div className="side-section">
+      <div className="border-b">
         {group('全部图标', GridIcon, catalog.length)}
         {group('我的收藏', HeartIcon, favorites.length)}
       </div>
       <div className="side-section">
         <h3>图标分类</h3>
-        <div className="category-list" role="group" aria-label="图标分类">
-          {categories.map((c) =>
-            group(
-              c,
-              symbols[c] ?? FolderIcon,
-              catalog.filter((i) => i.category === c).length,
-            ),
-          )}
-        </div>
+        <ScrollArea.Root className="category-scroll">
+          <ScrollArea.Viewport className="category-list" role="group" aria-label="图标分类">
+            <ScrollArea.Content>
+              {categories.map((c) =>
+                group(
+                  c,
+                  symbols[c] ?? FolderIcon,
+                  catalog.filter((i) => i.category === c).length,
+                ),
+              )}
+            </ScrollArea.Content>
+          </ScrollArea.Viewport>
+          <ScrollArea.Scrollbar className="flex w-2.5 p-0.5">
+            <ScrollArea.Thumb className="w-full bg-white/20 hover:bg-white/40" />
+          </ScrollArea.Scrollbar>
+        </ScrollArea.Root>
       </div>
       <div className="side-section">
         <h3>图标变体</h3>
