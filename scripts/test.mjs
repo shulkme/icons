@@ -36,12 +36,22 @@ test('所有 React 导出和声明均使用 PascalCase + Icon，不保留旧别�
     'ArrowLeftIcon',
   )
   assert.equal(
-    items.find((i) => i.name === 'file-code-2').component,
-    'FileCode2Icon',
+    items.find((i) => i.name === 'file-code').component,
+    'FileCodeIcon',
   )
-  assert.equal(
-    items.find((i) => i.name === 'columns-3').component,
-    'Columns3Icon',
+  assert.equal(items.find((i) => i.name === 'columns').component, 'ColumnsIcon')
+})
+test('编号款必须存在同名基础款，生成目录不保留孤立的旧文件', () => {
+  const names = new Set(items.map(({ name }) => name))
+  for (const name of names) {
+    assert(names.has(name.replace(/-\d+$/, '')), name)
+  }
+  assert.deepEqual(
+    fs
+      .readdirSync('icons/filled')
+      .filter((file) => file.endsWith('.svg'))
+      .sort(),
+    [...names].map((name) => name + '.svg').sort(),
   )
 })
 test('Tree shaking 仅保留使用的 React 图标', async () => {
@@ -235,11 +245,14 @@ test('分割线贯穿描边，内部镂空只作用于填色区域', () => {
   for (const name of [
     'edit',
     'pencil',
-    'wand-2',
+    'wand',
     'send',
     'hand',
     'brain',
     'globe',
+    'credit-card',
+    'cube',
+    'help',
   ]) {
     assert(
       get(name).includes('<g mask="') && get(name).endsWith('</g></svg>'),
@@ -250,9 +263,8 @@ test('分割线贯穿描边，内部镂空只作用于填色区域', () => {
     'home',
     'camera',
     'eye',
-    'eye-off',
     'file',
-    'file-code-2',
+    'file-code',
     'file-text',
     'qr-code',
   ]) {
@@ -260,6 +272,52 @@ test('分割线贯穿描边，内部镂空只作用于填色区域', () => {
       get(name).includes('</mask>') && !get(name).endsWith('</g></svg>'),
       name,
     )
+  }
+})
+
+test('橡皮擦的分割不影响底线', () => {
+  const get = (name) => items.find((i) => i.name === name)
+  assert.match(get('clear').filledSvg, /<\/g><path d="M11 20 H21"/)
+})
+
+test('所有 off 图标的切口贯穿描边，斜杠独立绘制', () => {
+  const offIcons = items.filter(({ name }) => name.endsWith('-off'))
+  assert(offIcons.some(({ name }) => name === 'eye-off'))
+  for (const { name, svg, filledSvg } of offIcons) {
+    assert.match(
+      filledSvg,
+      /<path d="M0 0 H4.5 L24 19.5 V24 Z" fill="black"/,
+      name,
+    )
+    assert.match(filledSvg, /<\/g><path d="M3 3 L21 21"><\/path><\/svg>$/, name)
+    const edge = [...svg.matchAll(/<path d="([^"]+)"/g)][1][1]
+    assert(filledSvg.includes('d="' + edge + ' Z"'), name)
+  }
+})
+
+test('加载弧线保持半径 9，端点与圆相切', () => {
+  const { svg, filledSvg } = items.find((i) => i.name === 'loader')
+  assert.equal(svg, filledSvg)
+  const values = svg
+    .match(/<path d="([^"]+)"/)[1]
+    .match(/[\d.]+/g)
+    .map(Number)
+  assert.equal(values.length, 20)
+  assert.deepEqual(values.slice(0, 3), [21, 12, 21])
+  assert.deepEqual(values.slice(-3), [3, 12, 3])
+  for (let i = 0; i < 18; i += 6) {
+    for (let k = 0; k <= 100; k++) {
+      const t = k / 100,
+        u = 1 - t
+      const [x, y] = [i, i + 1].map(
+        (j) =>
+          u ** 3 * values[j] +
+          3 * u * u * t * values[j + 2] +
+          3 * u * t * t * values[j + 4] +
+          t ** 3 * values[j + 6],
+      )
+      assert(Math.abs(Math.hypot(x - 12, y - 12) - 9) < 0.003)
+    }
   }
 })
 

@@ -28,9 +28,9 @@
 | 完整剪影 | `bell`、`folder`、`puzzle` | 填满主体。文件夹去掉中间横线，拼图四处凹凸保持圆弧 |
 | 内部标记 | `home`、`clock`、`message-square-plus` | 沿原路径镂空短横、指针或加号，保留圆头和完整外框 |
 | 主体与孔洞 | `camera`、`eye`、`eye-off`、`key-round` | 填机身、眼形或整把钥匙，扣除镜头、瞳孔或钥匙孔。保留关闭状态的斜线 |
-| 文档 | `file`、`file-text`、`file-code-2` | 填充纸张，折角线、正文和代码符号镂空 |
-| 局部填充 | `panel-left`、`panel-right-open`、`columns-3` | 填对应栏位，主内容区保持透明 |
-| 贯穿分割 | `edit`、`pencil`、`wand-2` | 分割线切断两侧边缘，笔帽、笔身、笔尖之间无细线相连 |
+| 文档 | `file`、`file-text`、`file-code` | 填充纸张，折角线、正文和代码符号镂空 |
+| 局部填充 | `panel-left`、`panel-right-open`、`columns` | 填对应栏位，主内容区保持透明 |
+| 贯穿分割 | `edit`、`pencil`、`wand` | 分割线切断两侧边缘，笔帽、笔身、笔尖之间无细线相连 |
 | 曲线分割 | `globe`、`brain`、`hand` | 地球经纬线贯穿外圈，分成六块。大脑中线贯穿，上下分支对称。手指之间开缝，掌心连成一体 |
 | 局部开口 | `send`、`qr-code` | 纸飞机从尾部向内切入，圆头在尖角前收住。二维码三个定位块各保留一个小方孔 |
 | 人物 | `user`、`users` | 填充头像和肩部，闭合肩部底边，保留头肩间隙和次要人物轮廓 |
@@ -39,7 +39,8 @@
 
 ## 源文件与生成规则
 
-- 文件和图标标识用 kebab-case，组件名用 PascalCase 并加 `Icon`。例如 `file-code-2.svg` 对应 `FileCode2Icon`。目录按英文名 A–Z 排序，基础名位于扩展名之前。
+- 文件和图标标识用 kebab-case，组件名用 PascalCase 并加 `Icon`。例如 `file-code.svg` 对应 `FileCodeIcon`。目录按英文名 A–Z 排序，基础名位于扩展名之前。首个图标使用无编号基础名。仅当基础款已经存在、且确有第二种造型时，才允许追加编号，例如 `maximize` 和 `maximize-2`。
+- 优先用图形本身的常见名词命名，例如店铺用 `store`，地图定位用 `map-pin`。功能场景写进搜索关键词。系列图标沿用相同词根，形状、方向和状态写在后面，例如 `message-dashed-check`、`arrow-curved-left`。
 - 用 `npm run add -- smart-album 媒体 智能 相册` 创建模板。在 `icons/<name>.svg` 中维护几何、`data-category` 和 `data-keywords`。
 - 源 SVG 的直接子元素仅限 `path(d)`、`circle(cx, cy, r)`、`rect(x, y, width, height, rx)`。导出时展开变换，清除编辑器元数据、内联样式、外部引用和模板注释。
 - 在 `scripts/fills.mjs` 中配置 `paint(names, fill, cut, area, options)`。按绘制顺序从 0 编号，每个 `M` 开始一个子路径，每个圆或矩形占一个索引。调整源图顺序后重新核对索引。纯线条图标无需配置。

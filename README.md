@@ -37,7 +37,7 @@ export function Toolbar({ liked }: { liked: boolean }) {
 }
 ```
 
-在[图标预览站](https://shulkme.github.io/icons/)搜索名称或关键词，选中图标即可复制 React 代码或下载 SVG。组件名使用 PascalCase 和 `Icon` 后缀，例如 `arrow-left` 对应 `ArrowLeftIcon`，`file-code-2` 对应 `FileCode2Icon`。
+在[图标预览站](https://shulkme.github.io/icons/)搜索名称或关键词，选中图标即可复制 React 代码或下载 SVG。组件名使用 PascalCase 和 `Icon` 后缀，例如 `arrow-left` 对应 `ArrowLeftIcon`，`file-code` 对应 `FileCodeIcon`。
 
 ## 批量设置样式
 

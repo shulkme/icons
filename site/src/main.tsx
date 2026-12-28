@@ -18,7 +18,7 @@ import {
   StarIcon,
   PanelLeftIcon,
   MonitorIcon,
-  FileCode2Icon,
+  FileCodeIcon,
   ShieldIcon,
 } from '../../dist'
 import type { IconVariant, StrokeMode } from '../../dist'
@@ -36,7 +36,7 @@ const symbols: Record<string, typeof GridIcon> = {
   媒体: ImageIcon,
   沟通: MessageIcon,
   设备: MonitorIcon,
-  开发: FileCode2Icon,
+  开发: FileCodeIcon,
   安全: ShieldIcon,
 }
 const present = new Set(catalog.map((i) => i.category))
@@ -56,7 +56,10 @@ function App() {
   const absolute = strokeMode === 'absolute'
   const weight = absolute ? fixedWeight : baseWeight
   const [labels, setLabels] = useStored('labels', true)
-  const [favorites, setFavorites] = useStored<string[]>('favorites', [])
+  const [savedFavorites, setFavorites] = useStored<string[]>('favorites', [])
+  const favorites = savedFavorites.filter((name) =>
+    catalog.some((icon) => icon.name === name),
+  )
   const [selected, setSelected] = useState(catalog[0].name)
   const [panel, setPanel] = useState('')
   const search = useRef<HTMLInputElement>(null)

@@ -80,18 +80,19 @@ export function Icon({
   const draw = (index, cut = false) => {
     const [tag, attrs] = outline[index]
     const override = cut && rule.cuts?.[index]
-    const closed = tag !== 'path' || attrs.d.endsWith('Z')
+    const closePath = rule?.close?.includes(index)
+    const closed = closePath || tag !== 'path' || attrs.d.endsWith('Z')
     return h(tag, {
       ...attrs,
       ...(override ? { d: override } : {}),
-      ...(rule?.close?.includes(index) ? { d: attrs.d + ' Z' } : {}),
+      ...(closePath ? { d: attrs.d + ' Z' } : {}),
       ...(cut && rule.squareCaps ? { strokeLinecap: 'square' } : {}),
       ...(fixed ? { vectorEffect: 'non-scaling-stroke' } : {}),
       ...(cut ? { stroke: 'black', fill: closed ? 'black' : 'none' } : {}),
     })
   }
   const shapes = outline.flatMap((_, i) =>
-    rule?.cut.includes(i) ? [] : [draw(i)],
+    rule?.cut.includes(i) || rule?.unmasked?.includes(i) ? [] : [draw(i)],
   )
   const interiors = (rule?.fill ?? []).map((index) => {
     const [tag, attrs] = outline[index]
@@ -133,6 +134,7 @@ export function Icon({
             ...(rule.split ? shapes : []),
           ),
           ...(rule.split ? [] : shapes),
+          ...(rule.unmasked ?? []).map((i) => draw(i)),
         ]
       : [...interiors, ...shapes]
   return h(

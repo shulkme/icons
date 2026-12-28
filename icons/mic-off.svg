@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="媒体" data-keywords="关闭麦克风 静音 禁言">
+  <path d="M3 3 L21 21"/>
+  <path d="M9.5 4.5 Q10 3 12 3 Q15 3 15 6 V10 M9 9 V11 Q9 14 12 14 Q13 14 13.5 13.5 Z"/>
+  <path d="M5 11 Q5 18 12 18 Q15 18 16.5 16.5 M19 11 Q19 12.5 18.5 13.5 M12 18 V21"/>
+</svg>

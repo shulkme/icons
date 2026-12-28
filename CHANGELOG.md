@@ -1,5 +1,22 @@
 # 更新记录
 
+## 0.2.0
+
+- 新增 114 个图标，包括临时对话、图表、购物、设备、媒体、文件夹操作、无痕浏览、解锁和多标签。更新图钉与取消固定造型，链接调整为 45°，信用卡的磁条贯穿两侧。
+- `CogIcon` 使用十二个短齿和三根辐条，`FocusIcon` 使用正方形外框和四个等长刻度。
+- 破坏性变更。以下组件已去掉单独出现的数字后缀，请同步修改导入和 JSX。
+
+| 旧名称 | 新名称 |
+| --- | --- |
+| `Building2Icon` | `BuildingIcon` |
+| `CheckCircle2Icon` | `CheckCircleIcon` |
+| `Columns3Icon` | `ColumnsIcon` |
+| `FileCode2Icon` | `FileCodeIcon` |
+| `Link2Icon` | `LinkIcon` |
+| `Loader2Icon` | `LoaderIcon` |
+| `MousePointer2Icon` | `MousePointerIcon` |
+| `Wand2Icon` | `WandIcon` |
+
 ## 0.1.1
 
 - 新增 `MaximizeIcon` 和 `MinimizeIcon`，用两段对角折线表示展开与收起。保留原有的带箭头版本 `Maximize2Icon` 和 `Minimize2Icon`。

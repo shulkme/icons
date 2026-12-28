@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="操作" data-keywords="套索 选区 自由选择">
+  <path d="M6 16 C0 12 3 4 12 4 C24 4 24 17 12 17 H10"/>
+  <circle cx="8" cy="16" r="2"/>
+  <path d="M8 18 Q9 22 14 20"/>
+</svg>

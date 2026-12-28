@@ -10,15 +10,23 @@ function paint(names, fill, cut = [], area = '', options = {}) {
   }
 }
 paint(
-  'archive archive-restore bell bell-ring bookmark circle copy database heart layers message-square mic moon mouse-pointer-2 mouse-pointer-click pin puzzle shield square square-mouse-pointer star sun zap',
+  'archive archive-restore bell bell-ring bookmark circle copy database heart layers message-square mic moon mouse-pointer mouse-pointer-click pin puzzle shield square square-mouse-pointer star sun zap',
   [0],
 )
 paint('home camera eye', [0], [1])
 // Split cuts pass through the outer stroke as well as the interior.
-paint('edit wand-2', [0], [1], '', { split: true })
+paint('edit wand', [0], [1], '', { split: true })
 paint('send', [0], [1], '', { split: true, cuts: { 1: 'M9 15 L16 8' } })
-paint('eye-off', [1, 2], [3])
-paint('pin-off', [1, 2])
+// Slice through both paint and stroke. Redraw the slash above the gap.
+const off = {
+  close: [1],
+  split: true,
+  unmasked: [0],
+  holes: 'M0 0 H4.5 L24 19.5 V24 Z',
+}
+paint('eye-off', [1, 2], [3], '', { ...off, close: [1, 3] })
+paint('pin-off bell-off volume-off mic-off phone-off', [1, 2], [], '', off)
+paint('video-off', [1, 2, 3], [], '', off)
 // Cut the equator and meridians through the rim to separate all six regions.
 paint('globe', [0], [1, 2, 3], '', {
   split: true,
@@ -46,20 +54,21 @@ paint('brain', [0, 1], [2, 3, 4, 5, 6], '', {
     6: 'M20 17.5 H18 Q15.5 17.5 15.5 15',
   },
 })
-paint('building-2', [0], [1, 2, 3, 4, 5, 6])
+paint('building', [0], [1, 2, 3, 4, 5, 6])
 paint('calendar-clock', [0], [5])
 paint('compass square-pen video', [1])
-paint('check-circle-2 clock minus-circle shield-check', [0], [1])
+paint('check-circle clock minus-circle shield-check', [0], [1])
 paint(
   'circle-help message message-square-plus pause shield-alert x-circle',
   [0],
   [1, 2],
 )
-paint('cog settings tag', [0], [1])
-paint('columns-3', [], [], 'M9 3 H15 V21 H9 Z')
+paint('settings tag tags', [0], [1])
+paint('cog', [0], [1, 2, 3, 4])
+paint('columns', [], [], 'M9 3 H15 V21 H9 Z')
 paint('key-round', [0, 2], [1])
 paint('pencil', [0], [1, 2], '', { split: true })
-paint('file file-code-2', [0], [1, 2, 3])
+paint('file file-code', [0], [1, 2, 3])
 paint('file-text', [0], [1, 2, 3, 4])
 paint('folder', [0])
 paint('folder-kanban', [0], [1, 2, 3])
@@ -79,7 +88,7 @@ paint('layout-dashboard', [1, 2])
 paint('layout-grid', [], [], 'M3 12 V6 Q3 3 6 3 H12 V12 Z')
 paint('layout-template', [0])
 paint('list', [0, 2, 4])
-paint('lock', [0], [2])
+paint('lock unlock', [0], [2])
 paint('mail', [0], [1])
 paint('mail-open', [], [], 'M3 9 L12 3 L21 9 L12 15 Z')
 paint('more-horizontal more-vertical', [0, 1, 2])
@@ -103,6 +112,128 @@ paint('user users', [0, 1], [], '', { close: [1] })
 paint('smartphone tablet', [0], [1])
 paint('trash', [1, 2], [3, 4])
 paint('trash-2', [0, 2], [3, 4])
+paint('atom', [2])
+paint('bar-chart', [0, 1, 2])
+paint('clear', [0], [1], '', { split: true, unmasked: [2] })
+paint('folder-plus folder-move square-terminal warning', [0], [1, 2])
+paint('folders scan-mouse-pointer', [0])
+paint('images', [0], [2, 3])
+paint('incognito', [1, 2, 3])
+paint('quote', [0, 1])
+paint('book', [0], [3])
+paint('book-open', [0, 1], [], '', {
+  holes: 'M11 2 H13 V23 H11 Z',
+  split: true,
+})
+paint('calendar', [], [4], 'M3 10 H21 V18 Q21 21 18 21 H6 Q3 21 3 18 Z')
+paint('credit-card', [0], [1, 2], '', {
+  split: true,
+  cuts: { 1: 'M0 10 H24' },
+})
+paint('cursor maps-address', [0])
+paint('keys', [0, 1], [2], '', {
+  split: true,
+  holes: 'M12 1 C17 4 17 12 12 15 L11 13 Q16.75 8 11 3 Z',
+})
+paint('pop-out-window', [1])
+paint('cube', [0], [1, 2], '', {
+  split: true,
+  cuts: { 1: 'M1 6.18 L12 12 L23 6.18', 2: 'M12 12 V24' },
+})
+paint('help', [0], [1, 2, 3, 4, 5], '', {
+  split: true,
+  cuts: {
+    2: 'M3 3 L9 9',
+    3: 'M15 9 L21 3',
+    4: 'M15 15 L21 21',
+    5: 'M3 21 L9 15',
+  },
+})
+paint('message-dots', [0], [1, 2, 3])
+paint(
+  'messages clipboard graduation-cap filter phone volume tap wrench sparkle shopping-bag',
+  [0],
+)
+paint('flag focus shield-lock', [1])
+paint('info receipt', [0], [1, 2])
+paint('gauge', [0], [1, 2], '', {
+  split: true,
+  cuts: {
+    1: 'M9 21 V17 C9 15.343 10.343 14 12 14 C13.657 14 15 15.343 15 17 V21',
+  },
+})
+paint('invoice', [0], [2, 3])
+paint('inpaint', [2, 3])
+paint('store', [0], [3, 4])
+paint('map-pin', [0], [1])
+paint('shapes', [0, 1, 2])
+paint('trophy', [0, 4])
+paint('lightbulb', [0], [1])
+paint('glasses', [0, 1])
+paint('folder-open', [1])
+paint(
+  'flask',
+  [],
+  [],
+  'M6 14 Q9 13 12 14 Q15 15 18 14 L20 17 Q22 21 17 21 H7 Q2 21 4 17 Z',
+)
+paint('stopwatch', [0], [4])
+paint('user-circle', [1], [], 'M5.5 18 Q12 11 18.5 18 Q12 24 5.5 18 Z')
+
+paint('shopping-cart crown cloud gallery-vertical-end volume-x', [0])
+paint('settings-3 unplug', [0, 1])
+paint('package', [], [], 'M3 9 L6 4 H18 L21 9 Z')
+paint('gift', [0, 1], [2], '', {
+  split: true,
+  cuts: { 2: 'M12 7 V24' },
+  unmasked: [3, 4],
+})
+paint('gem', [0], [1, 2, 3], '', {
+  split: true,
+  cuts: {
+    1: 'M0 9 H24',
+    2: 'M12 3 L8 9 L12 22',
+    3: 'M12 3 L16 9 L12 22',
+  },
+})
+paint('printer', [2])
+paint(
+  'inbox',
+  [],
+  [],
+  'M3 13 H8 L10 16 H14 L16 13 H21 V17 Q21 20 18 20 H6 Q3 20 3 17 Z',
+)
+paint('gamepad', [0], [1, 2, 3, 4])
+paint('clapperboard', [0], [2, 3])
+paint('window', [], [2, 3], 'M3 10 V7 Q3 4 6 4 H18 Q21 4 21 7 V10 Z')
+paint('sheet', [0], [1, 2, 3], '', { split: true })
+paint('table', [], [], 'M3 9 V7 Q3 4 6 4 H18 Q21 4 21 7 V9 Z')
+paint('zoom-in', [0], [2, 3])
+paint('zoom-out', [0], [2])
+paint('film', [], [7], 'M7 3 H17 V21 H7 Z')
+paint('swatch-book', [0], [3])
+paint('aperture', [0], [1, 2, 3, 4, 5, 6], '', {
+  split: true,
+  cuts: {
+    1: 'M1 8.5 H14.021',
+    2: 'M9.531 0.724 L16.041 12',
+    3: 'M20.531 4.224 L14.021 15.5',
+    4: 'M23 15.5 H9.979',
+    5: 'M14.469 23.276 L7.959 12',
+    6: 'M3.469 19.776 L9.979 8.5',
+  },
+  holes: 'M8 12 L10 8.5 H14 L16 12 L14 15.5 H10 Z',
+})
+paint('command', [1, 2, 3, 4])
+paint(
+  'contrast',
+  [],
+  [],
+  'M12 3 C16.971 3 21 7.029 21 12 C21 16.971 16.971 21 12 21 Z',
+)
+paint('lasso', [1])
+paint('planet', [0], [2])
+paint('dice', [0], [1, 2, 3, 4, 5])
 
 export function geometry(name, shapes) {
   const rule = rules.get(name)
@@ -115,9 +246,14 @@ export function geometry(name, shapes) {
           .map((d) => [tag, { d: d.trim() }])
       : [[tag, props]],
   )
-  for (const index of [...rule.fill, ...rule.cut])
+  for (const index of [
+    ...rule.fill,
+    ...rule.cut,
+    ...(rule.close ?? []),
+    ...(rule.unmasked ?? []),
+  ])
     assert(outline[index], name + ' invalid shape ' + index)
-  if (rule.split && !rule.cuts) {
+  if (rule.split && !rule.cuts && !rule.holes) {
     // Extend straight separators past both edges so antialiasing cannot
     // leave a hairline where the mask cap meets the outer stroke.
     const cuts = {}

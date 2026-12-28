@@ -24,6 +24,11 @@ const list = fs
   })
   .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
 assert(list.length)
+const names = new Set(list.map((i) => i.name))
+for (const name of names) {
+  const base = name.replace(/-\d+$/, '')
+  assert(names.has(base), name + ' 缺少基础款，请先命名为 ' + base)
+}
 assert.equal(new Set(list.map((i) => i.component)).size, list.length)
 console.log(list.length + ' icons OK')
 if (process.argv.includes('--check')) process.exit(0)

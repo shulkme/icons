@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="操作" data-keywords="设置 滑块 调节 筛选">
+  <circle cx="6" cy="7" r="3"/>
+  <circle cx="18" cy="17" r="3"/>
+  <path d="M9 7 H21 M3 17 H15"/>
+</svg>

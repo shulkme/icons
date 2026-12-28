@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="文件" data-keywords="打开文件夹 目录 展开">
+  <path d="M3 17 V7 Q3 4 6 4 H9 L12 7 H17 Q20 7 20 10 V11"/>
+  <path d="M3 17 L5 13 Q6 11 8 11 H20 Q22 11 21.5 13 L19.5 18 Q19 20 16 20 H6 Q3 20 3 17 Z"/>
+</svg>

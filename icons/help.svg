@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="通用" data-keywords="帮助 支持 救生圈 life buoy">
+  <circle cx="12" cy="12" r="9"/>
+  <circle cx="12" cy="12" r="4"/>
+  <path d="M5 5 L9 9 M15 9 L19 5 M15 15 L19 19 M5 19 L9 15"/>
+</svg>
