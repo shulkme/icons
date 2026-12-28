@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="安全" data-keywords="密钥 钥匙 权限">
+  <path d="M 15 3 C 18.314 3 21 5.686 21 9 C 21 12.314 18.314 15 15 15 C 11.686 15 9 12.314 9 9 C 9 5.686 11.686 3 15 3 Z"/>
+  <path d="M 16.5 6.5 C 17.052 6.5 17.5 6.948 17.5 7.5 C 17.5 8.052 17.052 8.5 16.5 8.5 C 15.948 8.5 15.5 8.052 15.5 7.5 C 15.5 6.948 15.948 6.5 16.5 6.5 Z"/>
+  <path d="M10 12 L3 19 V21 H7 V18 H10 V16 L12 14"/>
+</svg>

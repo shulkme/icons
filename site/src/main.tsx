@@ -16,6 +16,10 @@ import {
   SearchIcon,
   CloseIcon,
   StarIcon,
+  PanelLeftIcon,
+  MonitorIcon,
+  FileCode2Icon,
+  ShieldIcon,
 } from '../../dist'
 import type { IconVariant, StrokeMode } from '../../dist'
 import catalog from '../../dist/catalog.json'
@@ -31,6 +35,10 @@ const symbols: Record<string, typeof GridIcon> = {
   文件: FolderIcon,
   媒体: ImageIcon,
   沟通: MessageIcon,
+  布局: PanelLeftIcon,
+  设备: MonitorIcon,
+  开发: FileCode2Icon,
+  安全: ShieldIcon,
 }
 
 function App() {

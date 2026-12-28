@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="操作" data-keywords="调节 选项 设置 筛选">
+  <path d="M 9 3 C 10.105 3 11 3.895 11 5 C 11 6.105 10.105 7 9 7 C 7.895 7 7 6.105 7 5 C 7 3.895 7.895 3 9 3 Z"/>
+  <path d="M 15 10 C 16.105 10 17 10.895 17 12 C 17 13.105 16.105 14 15 14 C 13.895 14 13 13.105 13 12 C 13 10.895 13.895 10 15 10 Z"/>
+  <path d="M 9 17 C 10.105 17 11 17.895 11 19 C 11 20.105 10.105 21 9 21 C 7.895 21 7 20.105 7 19 C 7 17.895 7.895 17 9 17 Z"/>
+  <path d="M3 5 H7 M11 5 H21 M3 12 H13 M17 12 H21 M3 19 H7 M11 19 H21"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+  <path d="M 4 2 H 9 Q 11 2 11 4 V 12 Q 11 14 9 14 H 4 Q 2 14 2 12 V 4 Q 2 2 4 2 Z"/>
+  <path d="M 15 2 H 20 Q 22 2 22 4 V 7 Q 22 9 20 9 H 15 Q 13 9 13 7 V 4 Q 13 2 15 2 Z"/>
+  <path d="M 4 16 H 9 Q 11 16 11 18 V 20 Q 11 22 9 22 H 4 Q 2 22 2 20 V 18 Q 2 16 4 16 Z"/>
+  <path d="M 15 11 H 20 Q 22 11 22 13 V 20 Q 22 22 20 22 H 15 Q 13 22 13 20 V 13 Q 13 11 15 11 Z"/>
+</svg>

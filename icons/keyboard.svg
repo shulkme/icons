@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="设备" data-keywords="键盘 输入 快捷键">
+  <path d="M 5 5 H 19 Q 22 5 22 8 V 16 Q 22 19 19 19 H 5 Q 2 19 2 16 V 8 Q 2 5 5 5 Z"/>
+  <path d="M5 8.5 V8.6 M8.5 8.5 V8.6 M12 8.5 V8.6 M15.5 8.5 V8.6 M19 8.5 V8.6"/>
+  <path d="M5 12 V12.1 M8.5 12 V12.1 M12 12 V12.1 M15.5 12 V12.1 M19 12 V12.1"/>
+  <path d="M8 15.5 H16"/>
+</svg>

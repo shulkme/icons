@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="开发" data-keywords="模块 积木 组件">
+  <path d="M 5 4 H 8 Q 10 4 10 6 V 9 Q 10 11 8 11 H 5 Q 3 11 3 9 V 6 Q 3 4 5 4 Z"/>
+  <path d="M 5 15 H 8 Q 10 15 10 17 V 19 Q 10 21 8 21 H 5 Q 3 21 3 19 V 17 Q 3 15 5 15 Z"/>
+  <path d="M 16 15 H 19 Q 21 15 21 17 V 19 Q 21 21 19 21 H 16 Q 14 21 14 19 V 17 Q 14 15 16 15 Z"/>
+  <path d="M17 2 22 7 17 12 12 7 Z"/>
+</svg>

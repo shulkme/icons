@@ -6,10 +6,10 @@
 
 - 默认线宽从 1.75 调整为 2。图标和 IconProvider 支持 absoluteStrokeWidth，预览网格与多尺寸样本按设备像素对齐。
 
-- 为 48 枚图标提供 outline 与 filled 两种变体。IconProvider 支持嵌套继承和组件级属性覆盖。
+- 首版共 140 枚图标，每枚提供 outline 与 filled 两种变体，共 280 个图形。新增布局、设备、开发和安全分类。IconProvider 支持嵌套继承和组件级属性覆盖。
 - 使用 Vite、React、Tailwind CSS v4 和 Base UI 重构全宽黑色网格预览站。
 
 - React 组件只导出带 Icon 后缀的名称，例如 SearchIcon 和 ArrowLeftIcon。SVG 文件名与图标标识保持不变。
 
-- 首批 48 枚线性图标，提供 React 组件和 TypeScript 声明，支持 tree shaking。
+- 提供 React 组件和 TypeScript 声明，支持 tree shaking。
 - 新增离线预览、图标模板和几何规范检查。

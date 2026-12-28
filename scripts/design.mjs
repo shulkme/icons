@@ -15,7 +15,7 @@ export const attrs = (o) =>
   Object.entries(o)
     .map(([k, v]) => k + '="' + v + '"')
     .join(' ')
-export const validName = (n) => /^[a-z][a-z0-9]*(-[a-z][a-z0-9]*)*$/.test(n)
+export const validName = (n) => /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(n)
 export function metadata(category, keywords) {
   assert(
     /^[\p{L}\d-]+$/u.test(category) &&

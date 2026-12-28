@@ -4,6 +4,8 @@
 
 ## 开发
 
+首版包含 140 个图标，支持 outline、filled 两种变体。数字分段直接拼入组件名，例如 `file-code-2` 对应 `FileCode2Icon`，`columns-3` 对应 `Columns3Icon`。
+
 预览站使用 Vite、React 19、TypeScript、Tailwind CSS v4 和 @base-ui/react。建议使用 Node.js 22.12+ 或 24，在项目根目录执行
 
 ```sh

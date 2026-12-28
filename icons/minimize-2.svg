@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="操作" data-keywords="缩小 最小化 退出全屏">
+  <path d="M14 4 L14 10 L20 10 M14 10 L21 3"/>
+  <path d="M10 20 L10 14 L4 14 M10 14 L3 21"/>
+</svg>

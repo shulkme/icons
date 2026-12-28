@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="布局" data-keywords="仪表盘 看板 面板">
+  <path d="M 5 3 H 8 Q 10 3 10 5 V 11 Q 10 13 8 13 H 5 Q 3 13 3 11 V 5 Q 3 3 5 3 Z"/>
+  <path d="M 16 3 H 19 Q 21 3 21 5 V 6 Q 21 8 19 8 H 16 Q 14 8 14 6 V 5 Q 14 3 16 3 Z"/>
+  <path d="M 5 17 H 8 Q 10 17 10 19 V 19 Q 10 21 8 21 H 5 Q 3 21 3 19 V 19 Q 3 17 5 17 Z"/>
+  <path d="M 16 12 H 19 Q 21 12 21 14 V 19 Q 21 21 19 21 H 16 Q 14 21 14 19 V 14 Q 14 12 16 12 Z"/>
+</svg>

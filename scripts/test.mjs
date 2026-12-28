@@ -12,7 +12,7 @@ test('所有 React 导出和声明均使用 PascalCase + Icon，不保留旧别�
   const expected = items
     .map(
       ({ name }) =>
-        name.replace(/(^|-)([a-z])/g, (_, prefix, letter) =>
+        name.replace(/(^|-)([a-z0-9])/g, (_, prefix, letter) =>
           letter.toUpperCase(),
         ) + 'Icon',
     )
@@ -26,6 +26,14 @@ test('所有 React 导出和声明均使用 PascalCase + Icon，不保留旧别�
   assert.equal(
     items.find((i) => i.name === 'arrow-left').component,
     'ArrowLeftIcon',
+  )
+  assert.equal(
+    items.find((i) => i.name === 'file-code-2').component,
+    'FileCode2Icon',
+  )
+  assert.equal(
+    items.find((i) => i.name === 'columns-3').component,
+    'Columns3Icon',
   )
 })
 test('Tree shaking 仅保留使用的 React 图标', async () => {

@@ -4,7 +4,18 @@ import { inspect, base, filledBase, attrs } from './design.mjs'
 const read = (f) => fs.readFileSync(f, 'utf8')
 const write = (f, s) => fs.writeFileSync(f, s + '\n')
 
-const order = ['通用', '操作', '导航', '文件', '媒体', '沟通']
+const order = [
+  '通用',
+  '操作',
+  '导航',
+  '布局',
+  '文件',
+  '媒体',
+  '沟通',
+  '设备',
+  '开发',
+  '安全',
+]
 const rank = (c) => (order.includes(c) ? order.indexOf(c) : order.length)
 const list = fs
   .readdirSync('icons')
