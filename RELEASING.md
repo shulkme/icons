@@ -33,3 +33,7 @@ tar -tf dist/shulk-icons.tgz
 - 版本以 npm 的 latest 为基准。内容变化时自动递增 patch，跳过已占用的版本。仓库版本号保留为发布下限，不自动回写或创建标签。要发布新的 minor 或 major，请按 npm 当前版本选择更高的目标版本，运行 `npm version 0.2.0 --no-git-tag-version` 等命令并提交两个清单文件。
 - 在 Actions 中可手动对 main 运行工作流。相同构建与版本不会重复发布。若首次发布后更新失败，检查 npm 的发布授权和工作流名称，再手动重试。
 - 正式包来自 `dist/shulk-icons.tgz`。仅包含独立组件、ESM 入口、运行时、类型声明和精简的 package.json。发布脚本会逐项验证清单。仓库 README 可在 GitHub 阅读。
+
+## 预览站版本与分类
+
+发布后将 `package.json` 和 `package-lock.json` 的版本同步到 npm 的最新稳定版，运行 `npm run build` 并提交 `docs/index.html`。可使用 `npm version 0.1.1 --no-git-tag-version`，将示例版本替换为实际版本。仅同步到已发布版本且构建内容相同，发布任务会跳过。HTTPS 预览页加载时会检查 npm 的 latest，若版本更高则更新页头。离线和本地文件使用构建时的版本。

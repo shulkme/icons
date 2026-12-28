@@ -57,6 +57,30 @@ export function useStored<T>(key: string, initial: T) {
 }
 
 export function Header() {
+  const [release, setRelease] = useState(version)
+  useEffect(() => {
+    // Pages can deploy before npm finishes publishing the same commit.
+    if (location.protocol !== 'https:') return
+    const controller = new AbortController()
+    fetch('https://registry.npmjs.org/@shulk%2ficons/latest', {
+      signal: controller.signal,
+      cache: 'no-cache',
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((pkg) => {
+        if (
+          pkg?.name === '@shulk/icons' &&
+          typeof pkg.version === 'string' &&
+          /^\d+\.\d+\.\d+$/.test(pkg.version) &&
+          pkg.version.localeCompare(version, 'en', { numeric: true }) > 0
+        )
+          setRelease(pkg.version)
+      })
+      .catch(() => {
+        // Keep the bundled version when the registry is unavailable.
+      })
+    return () => controller.abort()
+  }, [])
   return (
     <header className="flex items-center justify-between border-b px-4 md:px-6">
       <div className="flex items-center gap-3">
@@ -76,7 +100,7 @@ export function Header() {
           shulk<span className="text-accent">/</span>icons
         </h1>
         <span className="hidden sm:inline-block border px-1.5 py-0.5 font-mono text-xs text-muted">
-          v{version}
+          v{release}
         </span>
       </div>
       <nav className="flex items-center gap-5 md:gap-8 text-[13px]">

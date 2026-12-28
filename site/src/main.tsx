@@ -149,13 +149,15 @@ function App() {
       </div>
       <div className="side-section">
         <h3>图标分类</h3>
-        {categories.map((c) =>
-          group(
-            c,
-            symbols[c] ?? FolderIcon,
-            catalog.filter((i) => i.category === c).length,
-          ),
-        )}
+        <div className="category-list" role="group" aria-label="图标分类">
+          {categories.map((c) =>
+            group(
+              c,
+              symbols[c] ?? FolderIcon,
+              catalog.filter((i) => i.category === c).length,
+            ),
+          )}
+        </div>
       </div>
       <div className="side-section">
         <h3>图标变体</h3>
