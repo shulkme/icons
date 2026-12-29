@@ -4,13 +4,12 @@
   --color-panel: #101010;
   --color-muted: #959595;
   --color-line: #242424;
+  --color-control: #393939;
 }
 @layer base {
   * {
     border-color: var(--color-line);
     border-radius: 0;
-    scrollbar-width: thin;
-    scrollbar-color: #393939 transparent;
   }
   body {
     background: #090909;
@@ -61,7 +60,16 @@ main {
   grid-template-rows: minmax(0, 1fr);
 }
 aside {
-  overflow-y: auto;
+  min-height: 0;
+}
+.panel-scroll,
+.scroll-viewport {
+  height: 100%;
+}
+.panel-scroll > .scroll-viewport > .scroll-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100%;
 }
 .toolbar {
   height: 64px;
@@ -83,7 +91,8 @@ aside {
 .category-scroll {
   margin-inline: calc(-1 * var(--side-inset));
 }
-.category-list {
+.category-scroll > .scroll-viewport {
+  height: auto;
   max-height: 42dvh;
   overscroll-behavior-y: contain;
 }
@@ -147,10 +156,13 @@ aside {
   grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
   gap: 1px;
 }
-.tile:not([aria-pressed='true']) {
+.tile[data-selected='false'] {
   outline: 1px solid #1e1e1e;
 }
-.tile:focus-visible {
+.tile-preview:focus-visible {
+  outline: none;
+}
+.tile-preview:focus-visible::before {
   outline: 2px solid var(--color-accent);
   outline-offset: -3px;
 }
@@ -185,16 +197,30 @@ aside {
   display: block;
   flex: none;
 }
-.tile span:not(.icon-frame) {
+/* Extend the preview button across the card, behind the name button. */
+.tile-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.tile-name {
+  position: relative;
+  max-width: calc(100% + 8px);
+  padding: 4px;
+  margin: -4px;
   color: #898989;
 }
-.tile[aria-pressed='true'] {
+.tile-name:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tile[data-selected='true'] {
   background: #171d0f;
   color: var(--color-accent);
   box-shadow: inset 0 0 0 1px #76982d;
   z-index: 2;
 }
-.tile[aria-pressed='true'] span {
+.tile[data-selected='true'] .tile-name {
   color: inherit;
 }
 @media (hover: hover) {
@@ -202,20 +228,20 @@ aside {
     inset: var(--lift, 0);
     z-index: 3;
   }
-  .tile[aria-pressed='true']:hover {
+  .tile[data-selected='true']:hover {
     background: #222d13;
     box-shadow:
       inset 0 0 0 1px var(--color-accent),
       0 10px 26px #000c;
   }
-  .tile:hover:not([aria-pressed='true']) {
+  .tile[data-selected='false']:hover {
     background: #202020;
     box-shadow:
       inset 0 0 0 1px #555,
       0 9px 22px #0009;
     color: var(--color-accent);
   }
-  .tile:hover:not([aria-pressed='true']) span {
+  .tile[data-selected='false']:hover .tile-name {
     color: #fff;
   }
 }
@@ -225,9 +251,12 @@ aside {
   --cell: clamp(5px, 0.72dvh, 9px);
 }
 .guides {
-  background-image: radial-gradient(#505050 0.8px, transparent 0.95px);
-  background-size: calc(var(--cell) * 2) calc(var(--cell) * 2);
-  background-position: center;
+  /* Align the dot pattern to whole pixels so the centers retain the border color. */
+  --dot-gap: round(nearest, calc(var(--cell) * 2), 1px);
+  --dot-origin: round(nearest, 50%, 1px);
+  background-image: radial-gradient(var(--color-line) 1.2px, transparent 1.65px);
+  background-size: var(--dot-gap) var(--dot-gap);
+  background-position: var(--dot-origin) var(--dot-origin);
 }
 .drawing {
   width: calc(var(--cell) * 24);
@@ -406,14 +435,17 @@ aside {
 }
 
 @media (min-width: 960px) {
+  .panel-scroll {
+    container-type: size;
+  }
+  .filters {
+    height: 100cqh;
+  }
   .filters,
   .inspector,
   .export-panel {
     display: flex;
     flex-direction: column;
-  }
-  .filters {
-    height: 100%;
   }
   .filters > * {
     flex: none;
@@ -421,7 +453,7 @@ aside {
   .filters .categories {
     display: flex;
     flex-direction: column;
-    flex: auto;
+    flex: 0 1 auto;
     min-height: 206px;
     padding-bottom: 16px;
   }
@@ -429,18 +461,20 @@ aside {
     flex: auto;
     min-height: 0;
     container-type: size;
+    contain-intrinsic-block-size: calc(
+      var(--category-count) * var(--category-height)
+    );
   }
-  /* Fit whole category rows between navigation and the display controls. */
-  .category-list {
+  .category-scroll > .scroll-viewport {
     max-height: 100%;
     height: 100%;
-    height: round(down, 100cqh, var(--category-height));
   }
-  .category-scroll > [data-orientation='vertical'] {
-    max-height: round(down, 100cqh, var(--category-height));
-  }
-  .inspector {
-    min-height: 100%;
+  /* Distribute leftover space across the nearest whole number of rows. */
+  @supports (height: calc(1px / (1px / 1px))) {
+    .category-scroll .category {
+      --rows: max(1, round(nearest, 100cqh / var(--category-height), 1));
+      height: calc(100cqh / var(--rows));
+    }
   }
   .export-panel {
     flex: 1;

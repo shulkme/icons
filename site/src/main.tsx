@@ -1,8 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Dialog } from '@base-ui/react/dialog'
-import { ScrollArea } from '@base-ui/react/scroll-area'
-import { Header, Range, Toggle, useStored, usePixelGrid } from './ui'
+import {
+  Header,
+  Range,
+  ScrollRegion,
+  Toggle,
+  useStored,
+  usePixelGrid,
+} from './ui'
 import { categoryNames, translator, type Language } from './language'
 import * as library from '../../dist'
 import {
@@ -78,6 +84,9 @@ function App() {
   )
   const [selected, setSelected] = useState(catalog[0].name)
   const [panel, setPanel] = useState('')
+  const filtersTitle = t('Filters and display', '筛选与显示')
+  const previewTitle = t('Icon preview', '图标预览')
+  const panelTitle = panel === 'filter' ? filtersTitle : previewTitle
   const search = useRef<HTMLInputElement>(null)
   const grid = useRef<HTMLDivElement>(null)
   const pixels = usePixelGrid()
@@ -87,6 +96,23 @@ function App() {
     setMessage(text)
     clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setMessage(''), 1800)
+  }
+  async function copy(text: string, label = text) {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      const el = document.createElement('textarea')
+      el.value = text
+      ;(document.querySelector('[role=dialog]') ?? document.body).append(el)
+      el.select()
+      const ok = document.execCommand('copy')
+      el.remove()
+      if (!ok) {
+        prompt(t('Copy manually', '请手动复制'), text)
+        return
+      }
+    }
+    notify(t('Copied ', '已复制 ') + label)
   }
   useEffect(() => {
     const media = matchMedia('(min-width: 960px)')
@@ -195,28 +221,23 @@ function App() {
         {group('全部图标', GridIcon, catalog.length)}
         {group('我的收藏', HeartIcon, favorites.length)}
       </div>
-      <div className="side-section categories">
+      <div
+        className="side-section categories"
+        style={{ '--category-count': categories.length } as CSSProperties}
+      >
         <h3>{t('Categories', '图标分类')}</h3>
-        <ScrollArea.Root className="category-scroll">
-          <ScrollArea.Viewport
-            className="category-list"
-            role="group"
-            aria-label={t('Categories', '图标分类')}
-          >
-            <ScrollArea.Content>
-              {categories.map((c) =>
-                group(
-                  c,
-                  symbols[c] ?? FolderIcon,
-                  catalog.filter((i) => i.category === c).length,
-                ),
-              )}
-            </ScrollArea.Content>
-          </ScrollArea.Viewport>
-          <ScrollArea.Scrollbar className="flex w-2.5 p-0.5">
-            <ScrollArea.Thumb className="w-full bg-white/20 hover:bg-white/40" />
-          </ScrollArea.Scrollbar>
-        </ScrollArea.Root>
+        <ScrollRegion
+          className="category-scroll"
+          label={t('Categories', '图标分类')}
+        >
+          {categories.map((c) =>
+            group(
+              c,
+              symbols[c] ?? FolderIcon,
+              catalog.filter((i) => i.category === c).length,
+            ),
+          )}
+        </ScrollRegion>
       </div>
       <div className="side-section mobile-variant">
         <h3>{t('Variant', '图标变体')}</h3>
@@ -312,7 +333,7 @@ function App() {
       minimum={minimum}
       fav={fav}
       toggleFavorite={toggleFavorite}
-      notify={notify}
+      copy={copy}
     />
   ) : (
     <div className="empty">{t('No icon to preview', '暂无可预览的图标')}</div>
@@ -321,7 +342,11 @@ function App() {
     <>
       <Header language={language} setLanguage={setLanguage} />
       <main>
-        <aside className="desktop border-r">{filters}</aside>
+        <aside className="desktop border-r">
+          <ScrollRegion className="panel-scroll" label={filtersTitle}>
+            {filters}
+          </ScrollRegion>
+        </aside>
         <section className="flex min-w-0 flex-col min-h-0">
           <div className="toolbar flex items-center gap-3 border-b px-4 md:px-6">
             <button
@@ -361,7 +386,11 @@ function App() {
             </span>
             {variantButtons}
           </div>
-          <div ref={grid} className="overflow-y-auto grow">
+          <ScrollRegion
+            viewportRef={grid}
+            className="min-h-0 flex-1"
+            label={t('Icons', '图标列表')}
+          >
             {list.length ? (
               <div className="catalog" ref={pixels}>
                 <IconProvider
@@ -373,6 +402,8 @@ function App() {
                 >
                   {list.map((i) => {
                     const Glyph = icons[i.component]
+                    const copyLabel = t('Copy name ', '复制名称 ') + i.name
+                    const isSelected = current.name === i.name
                     return (
                       <div
                         className="cell"
@@ -398,31 +429,36 @@ function App() {
                           )
                         }}
                       >
-                        <button
-                          className="tile"
-                          aria-label={i.name}
-                          aria-pressed={current.name === i.name}
-                          onClick={() => {
-                            setSelected(i.name)
-                            if (innerWidth < 960) setPanel('preview')
-                          }}
-                        >
-                          <span className="icon-frame">
+                        <div className="tile" data-selected={isSelected}>
+                          <button
+                            className="tile-preview icon-frame"
+                            aria-label={i.name}
+                            aria-pressed={isSelected}
+                            onClick={() => {
+                              setSelected(i.name)
+                              if (innerWidth < 960) setPanel('preview')
+                            }}
+                          >
                             <Glyph className="snap-icon" />
-                          </span>
+                          </button>
                           {labels && (
-                            <span className="text-[12px] truncate max-w-full">
+                            <button
+                              className="tile-name text-[12px] truncate"
+                              title={copyLabel}
+                              aria-label={copyLabel}
+                              onClick={() => copy(i.name)}
+                            >
                               {i.name}
-                            </span>
+                            </button>
                           )}
                           {favorites.includes(i.name) && (
                             <HeartIcon
                               size={12}
                               variant="filled"
-                              className="absolute top-2 left-2 text-accent"
+                              className="pointer-events-none absolute top-2 left-2 text-accent"
                             />
                           )}
-                        </button>
+                        </div>
                       </div>
                     )
                   })}
@@ -438,9 +474,13 @@ function App() {
                 </button>
               </div>
             )}
-          </div>
+          </ScrollRegion>
         </section>
-        <aside className="desktop border-l">{inspector}</aside>
+        <aside className="desktop border-l">
+          <ScrollRegion className="panel-scroll" label={previewTitle}>
+            {inspector}
+          </ScrollRegion>
+        </aside>
       </main>
       <Dialog.Root
         open={!!panel}
@@ -451,26 +491,24 @@ function App() {
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 bg-black/75 z-20" />
           <Dialog.Popup
-            className={`fixed inset-y-0 z-30 w-[min(100%,360px)] overflow-auto bg-panel border-x ${panel === 'filter' ? 'left-0' : 'right-0'}`}
+            className={`fixed inset-y-0 z-30 w-[min(100%,360px)] bg-panel border-x ${panel === 'filter' ? 'left-0' : 'right-0'}`}
           >
-            <div className="px-5 h-13 border-b flex items-center justify-between">
-              <Dialog.Title>
-                {panel === 'filter'
-                  ? t('Filters and display', '筛选与显示')
-                  : t('Icon preview', '图标预览')}
-              </Dialog.Title>
-              <Dialog.Close aria-label={t('Close', '关闭')}>
-                <CloseIcon size={20} />
-              </Dialog.Close>
-            </div>
-            {panel === 'filter' ? filters : inspector}
+            <ScrollRegion className="h-full" label={panelTitle}>
+              <div className="px-5 h-13 border-b flex items-center justify-between">
+                <Dialog.Title>{panelTitle}</Dialog.Title>
+                <Dialog.Close aria-label={t('Close', '关闭')}>
+                  <CloseIcon size={20} />
+                </Dialog.Close>
+              </div>
+              {panel === 'filter' ? filters : inspector}
+            </ScrollRegion>
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>
       {message && (
         <div
           role="status"
-          className="fixed z-60 bottom-6 bg-accent px-4 py-2 text-black left-1/2 -translate-x-1/2"
+          className="pointer-events-none fixed z-60 bottom-6 bg-accent px-4 py-2 text-black left-1/2 -translate-x-1/2"
         >
           {message}
         </div>

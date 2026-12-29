@@ -11,7 +11,7 @@ import {
 import { strokeUnits } from '../../dist/runtime.js'
 import catalog from '../../dist/catalog.json'
 import { name as pkg } from '../../package.json'
-import { useStored, usePixelGrid } from './ui'
+import { ScrollRegion, useStored, usePixelGrid } from './ui'
 type Props = {
   t: (english: string, chinese: string) => string
   item: (typeof catalog)[number]
@@ -22,7 +22,7 @@ type Props = {
   minimum: number
   fav: boolean
   toggleFavorite: () => void
-  notify: (message: string) => void
+  copy: (text: string, label?: string) => Promise<void>
 }
 const palette = [
   'currentColor',
@@ -43,7 +43,7 @@ export function Inspector({
   minimum,
   fav,
   toggleFavorite,
-  notify,
+  copy,
 }: Props) {
   const sizeLabel = useId()
   const [guides, setGuides] = useStored('guides', true)
@@ -68,23 +68,7 @@ export function Inspector({
     ` strokeWidth={${weight}} strokeMode="${strokeMode}"` +
     (strokeMode === 'adaptive' ? ` minStrokeWidth={${minimum}}` : '')
   const code = `import { ${item.component} } from '${pkg}'\n\n<${item.component} variant="${variant}" size={${size}}${strokeProps} color="${color}" />`
-  async function copy(s: string) {
-    try {
-      await navigator.clipboard.writeText(s)
-    } catch {
-      const el = document.createElement('textarea')
-      el.value = s
-      ;(document.querySelector('[role=dialog]') ?? document.body).append(el)
-      el.select()
-      const ok = document.execCommand('copy')
-      el.remove()
-      if (!ok) {
-        prompt(t('Copy manually', '请手动复制'), s)
-        return
-      }
-    }
-    notify(t('Copied ', '已复制 ') + item.component)
-  }
+  const copyLabel = t('Copy component name ', '复制组件名 ') + item.component
   function save() {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
@@ -95,16 +79,20 @@ export function Inspector({
   return (
     <div className="inspector">
       <div className="toolbar flex justify-between items-center px-5 border-b">
-        <div className="flex gap-2 items-center min-w-0">
-          <h2 className="font-medium text-base truncate">{item.component}</h2>
+        <h2 className="min-w-0 font-medium text-base">
           <button
-            title={t('Copy component name', '复制组件名')}
+            title={copyLabel}
+            aria-label={copyLabel}
             onClick={() => copy(item.component)}
-            className="text-muted hover:text-accent"
+            className="group flex items-center gap-2 max-w-full py-2 pr-2 hover:text-accent"
           >
-            <CopyIcon size={15} />
+            <span className="truncate">{item.component}</span>
+            <CopyIcon
+              size={15}
+              className="shrink-0 text-muted group-hover:text-accent"
+            />
           </button>
-        </div>
+        </h2>
         <button
           aria-label={t('Favorite', '收藏')}
           aria-pressed={fav}
@@ -252,15 +240,22 @@ export function Inspector({
                 </button>
               ))}
             </div>
-            <pre className="text-xs text-[#c4c4c4] bg-black/50 leading-5 p-3 border border-t-0 whitespace-pre-wrap wrap-anywhere h-28 overflow-auto">
-              {format === 'React' ? code : svg}
-            </pre>
+            <ScrollRegion
+              className="bg-black/50 border border-t-0 h-28"
+              label={format}
+            >
+              <pre className="text-xs text-[#c4c4c4] leading-5 p-3 whitespace-pre-wrap wrap-anywhere">
+                {format === 'React' ? code : svg}
+              </pre>
+            </ScrollRegion>
           </div>
         </details>
         <div className="export-actions">
           <button
             className="action bg-accent text-black hover:brightness-110"
-            onClick={() => copy(format === 'React' ? code : svg)}
+            onClick={() =>
+              copy(format === 'React' ? code : svg, item.component)
+            }
           >
             <CopyIcon size={16} />
             {format === 'React'
@@ -268,7 +263,7 @@ export function Inspector({
               : t('Copy SVG', '复制 SVG')}
           </button>
           <button
-            className="action px-3 border hover:bg-white/10"
+            className="action px-3 border border-control hover:bg-white/10"
             onClick={save}
           >
             <DownloadIcon size={16} />

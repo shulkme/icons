@@ -1,9 +1,47 @@
 import { Slider } from '@base-ui/react/slider'
+import { ScrollArea } from '@base-ui/react/scroll-area'
 import { Switch } from '@base-ui/react/switch'
 import { ExternalIcon } from '../../dist'
 import { version } from '../../package.json'
 import type { Language } from './language'
-import { useEffect, useState, useLayoutEffect, useRef } from 'react'
+import {
+  useEffect,
+  useState,
+  useLayoutEffect,
+  useRef,
+  type ReactNode,
+  type Ref,
+} from 'react'
+
+export function ScrollRegion({
+  children,
+  label,
+  className,
+  viewportRef,
+}: {
+  children: ReactNode
+  label: string
+  className: string
+  viewportRef?: Ref<HTMLDivElement>
+}) {
+  return (
+    <ScrollArea.Root className={className}>
+      <ScrollArea.Viewport
+        ref={viewportRef}
+        className="scroll-viewport"
+        role="group"
+        aria-label={label}
+      >
+        <ScrollArea.Content className="scroll-content" style={{ minWidth: 0 }}>
+          {children}
+        </ScrollArea.Content>
+      </ScrollArea.Viewport>
+      <ScrollArea.Scrollbar className="z-10 flex w-2.5 p-0.5">
+        <ScrollArea.Thumb className="w-full rounded-none bg-white/20 hover:bg-white/40" />
+      </ScrollArea.Scrollbar>
+    </ScrollArea.Root>
+  )
+}
 
 // Measure the unshifted wrapper so repeated resizes never accumulate offsets.
 export function usePixelGrid() {
@@ -190,7 +228,7 @@ export function Range({
         </span>
       </div>
       <Slider.Control className="flex h-5 items-center touch-none cursor-pointer">
-        <Slider.Track className="h-[2px] w-full bg-[#393939]">
+        <Slider.Track className="h-[2px] w-full bg-control">
           <Slider.Indicator className="bg-accent" />
           <Slider.Thumb className="size-3 bg-accent" />
         </Slider.Track>
