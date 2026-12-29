@@ -32,6 +32,7 @@ import {
   TextIcon,
   TableIcon,
   CropIcon,
+  CurrencyDollarIcon,
 } from '../../dist'
 import type { IconVariant, StrokeMode } from '../../dist'
 import catalog from '../../dist/catalog.json'
@@ -55,11 +56,26 @@ const symbols: Record<string, typeof GridIcon> = {
   设备: MonitorIcon,
   开发: FileCodeIcon,
   安全: ShieldIcon,
+  货币: CurrencyDollarIcon,
 }
 const present = new Set(catalog.map((i) => i.category))
 const categories = [...new Set([...Object.keys(symbols), ...present])].filter(
   (c) => present.has(c),
 )
+
+// Keep existing browser favorites when the alignment icons change names.
+function favoriteName(name: string) {
+  if (!name.startsWith('align-')) return name
+  return name
+    .replace(/^align-(left|center|right|justify)$/, 'text-$1')
+    .replace(/^align-(top|middle|bottom)$/, 'cell-$1')
+    .replace(/^align-object-distribute-/, 'distribute-')
+    .replace(/^align-object-space-(between-)?(horizontal|vertical)$/,
+      (_, between, axis) =>
+        'space-' + (between ?? 'around-') + (axis === 'horizontal' ? 'x' : 'y'),
+    )
+    .replace(/^align-object-/, 'object-')
+}
 
 function App() {
   const [language, setLanguage] = useStored<Language>('language', 'en')
@@ -81,7 +97,7 @@ function App() {
   const weight = absolute ? fixedWeight : baseWeight
   const [labels, setLabels] = useStored('labels', true)
   const [savedFavorites, setFavorites] = useStored<string[]>('favorites', [])
-  const favorites = savedFavorites.filter((name) =>
+  const favorites = [...new Set(savedFavorites.map(favoriteName))].filter((name) =>
     catalog.some((icon) => icon.name === name),
   )
   const [selected, setSelected] = useState(catalog[0].name)

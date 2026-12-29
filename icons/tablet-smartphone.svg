@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="设备" data-keywords="平板 手机 移动设备 多屏 跨设备 响应式 mobile devices responsive">
+  <path d="M12 21 H5.5 Q2.5 21 2.5 18 V6 Q2.5 3 5.5 3 H13.5 Q16.5 3 16.5 6"/>
+  <path d="M8 17 H11"/>
+  <rect x="15.5" y="9.5" width="6.5" height="11.5" rx="2"/>
+  <path d="M18.75 17.5 V17.5"/>
+</svg>

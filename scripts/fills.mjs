@@ -43,8 +43,10 @@ const off = {
   holes: 'M0 0 H4.5 L24 19.5 V24 Z',
 }
 paint('eye-off', [1, 2], [3], '', { ...off, close: [1, 3] })
-paint('pin-off pin-off-2 bell-off volume-off mic-off phone-off star-off', [1, 2], [], '', off)
+paint('pin-off pin-off-2 bell-off volume-off mic-off phone-off star-off heart-off', [1, 2], [], '', off)
 paint('video-off', [1, 2, 3], [], '', off)
+// Keep the slash cut from clipping the end of the right vibration wave.
+paint('vibrate-off', [1, 2], [3], '', { ...off, unmasked: [4, 5, 0] })
 // Keep the original meridians and facets. Only extend the cuts across the rim.
 paint('globe', [0], [1, 2, 3], '', {
   split: true,
@@ -89,6 +91,7 @@ paint('pencil', [0], [1, 2], '', { split: true })
 paint('file file-code', [0], [1, 2, 3])
 paint('file-text', [0], [1, 2, 3, 4])
 paint('folder', [0])
+paint('folder-lock', [1])
 paint('folder-kanban kanban', [0], [1, 2, 3])
 paint('git-branch settings-2 share', [0, 1, 2])
 paint('grid', [0, 3])
@@ -102,6 +105,7 @@ paint(
   'M3 17 L8 13 L12 16 L17 10 L21 14 V18 Q21 21 18 21 H6 Q3 21 3 18 Z',
 )
 paint('keyboard', [0], [1, 2, 3, 4, 5, 6, 7, 8])
+paint('layout', [], [], 'M3 6 Q3 3 6 3 H18 Q21 3 21 6 V9 H9 V21 H6 Q3 21 3 18 Z')
 paint('layout-dashboard', [1, 2])
 paint('layout-grid', [], [], 'M3 12 V6 Q3 3 6 3 H12 V12 Z')
 paint('layout-template', [0])
@@ -116,6 +120,11 @@ const rightPanel = 'M15 3 V21 H18 Q21 21 21 18 V6 Q21 3 18 3 Z'
 paint('sidebar-left panel-left-open panel-left-close', [], [], leftPanel)
 paint('sidebar-right panel-right-open panel-right-close', [], [], rightPanel)
 paint('monitor', [0])
+paint('monitor-smartphone', [3], [4])
+paint('tablet-smartphone', [2], [3])
+paint('presentation scroll', [0])
+paint('server', [0, 1], [2, 3])
+paint('siren', [0], [1])
 paint('play stop skip-back skip-forward playback-speed playlist volume-low live', [0])
 paint('pause rewind fast-forward', [0, 1])
 paint('record', [1])
@@ -135,10 +144,11 @@ paint('save', [1])
 paint('sliders sparkles user-round', [0, 1])
 paint('thumbs-up thumbs-down', [0])
 paint('user users', [0, 1], [], '', { close: [1] })
-paint('smartphone tablet', [0], [1])
+paint('smartphone tablet vibrate', [0], [1])
+paint('voicemail', [0, 1])
 paint('trash', [1, 2], [3, 4])
-paint('trash-2', [0, 2], [3, 4])
-paint('trash-3', [0, 1])
+paint('trash-2', [0, 1])
+paint('trash-3', [0, 2], [3, 4])
 paint('atom', [2])
 paint('bar-chart', [0, 1, 2])
 paint('clear', [0], [1], '', { split: true, unmasked: [2] })
@@ -277,13 +287,47 @@ paint('cells-split', [0], [1, 2, 3], '', { split: true, cuts: { 1: 'M12 2 V22' }
 paint('table-header-row table-header-column', [0], [3])
 paint('table-header-cell', [0], [4])
 paint('distribute-rows distribute-columns', [0, 1])
-paint('align-object-left align-object-center align-object-right', [0, 1])
-paint('align-object-top align-object-middle align-object-bottom', [0, 1])
+paint('object-left object-center object-right', [0, 1])
+paint('object-top object-middle object-bottom', [0, 1])
+paint('distribute-left distribute-center distribute-right', [0, 1])
+paint('distribute-top distribute-middle distribute-bottom', [0, 1])
+paint('space-around-x space-around-y', [0])
+paint('space-between-x space-between-y', [0, 1])
+paint('rotate-object-left rotate-object-right', [0])
+paint('palette', [0], [1, 2, 3, 4])
+// The filled silhouette replaces the inner ring and both divider strokes.
+const appearanceHalf = 'M12 8 C14.209 8 16 9.791 16 12 C16 14.209 14.209 16 12 16 Z'
+paint(
+  'appearance',
+  [],
+  [],
+  'M12 3 C7.029 3 3 7.029 3 12 C3 16.971 7.029 21 12 21 V16 ' +
+    'C9.791 16 8 14.209 8 12 C8 9.791 9.791 8 12 8 Z ' +
+    appearanceHalf,
+  { omit: [1, 2, 3], outlineArea: appearanceHalf },
+)
+paint(
+  'gradient',
+  [],
+  [],
+  'M6 3 H10.5 V7.5 H13.5 V3 H16.5 V7.5 H13.5 V10.5 H16.5 V13.5 ' +
+    'H13.5 V16.5 H16.5 V21 H13.5 V16.5 H10.5 V21 H6 Q3 21 3 18 V6 Q3 3 6 3 Z ' +
+    'M7.5 7.5 V10.5 H10.5 V7.5 Z M10.5 10.5 V13.5 H13.5 V10.5 Z ' +
+    'M7.5 13.5 V16.5 H10.5 V13.5 Z',
+  { always: true },
+)
+paint('ruler', [0], [1, 2, 3], '', {
+  split: true,
+  cuts: { 1: 'M4 10 L7.5 13.5', 2: 'M7 7 L11.5 11.5', 3: 'M10 4 L13.5 7.5' },
+})
 paint('distribute-horizontal distribute-vertical', [0, 1, 2])
 paint('shape-union shape-intersect shape-subtract', [0])
 paint('shape-exclude flip-horizontal flip-vertical', [0, 1])
 paint('bring-to-front send-to-back bring-forward send-backward resize', [0])
-paint('mask', [0], [1])
+paint('mask', [0], [2, 3, 4, 5, 6, 7], '', {
+  // Cut to the circle's centerline so its stroke overlaps the hatch ends.
+  holes: 'M12 7 C14.761 7 17 9.239 17 12 C17 14.761 14.761 17 12 17 C9.239 17 7 14.761 7 12 C7 9.239 9.239 7 12 7 Z',
+})
 paint('aspect-ratio', [0], [1, 2])
 paint('opacity', [], [], 'M5 14 C5 17.866 8.134 21 12 21 C15.866 21 19 17.866 19 14 Z')
 
@@ -301,6 +345,7 @@ export function geometry(name, shapes) {
   for (const index of [
     ...rule.fill,
     ...rule.cut,
+    ...(rule.omit ?? []),
     ...(rule.close ?? []),
     ...(rule.unmasked ?? []),
   ])

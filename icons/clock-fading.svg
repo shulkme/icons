@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="通用" data-keywords="时间 时钟 渐隐 延时 过期 超时 倒计时 消失 time timeout history expire">
+  <path d="M12 3 C16.971 3 21 7.029 21 12 C21 16.971 16.971 21 12 21 C10.739 21 9.492 20.735 8.339 20.222"/>
+  <path d="M5.418 18.138 C4.81 17.486 4.302 16.747 3.911 15.945 M3.012 12.471 C2.979 11.843 3.012 11.213 3.111 10.592 M4.368 7.231 C4.59 6.875 4.836 6.536 5.106 6.215 M7.914 3.981 C8.101 3.886 8.291 3.797 8.483 3.715"/>
+  <path d="M12 7 V12 L15 14"/>
+</svg>

@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="图片编辑" data-keywords="剪切蒙版 遮罩 裁切 clipping mask">
   <rect x="3" y="3" width="18" height="18" rx="3"/>
   <circle cx="12" cy="12" r="5"/>
+  <path d="M3 9 L9 3 M3 17 L7.085 12.915 M12.915 7.085 L17 3"/>
+  <path d="M7 21 L11.085 16.915 M16.915 11.085 L21 7 M15 21 L21 15"/>
 </svg>

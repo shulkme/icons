@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="安全" data-keywords="警报器 警笛 警灯 紧急 报警 告警 alarm emergency alert beacon">
+  <path d="M5 20 L6 13 C6.5 9.5 8.5 8 12 8 C15.5 8 17.5 9.5 18 13 L19 20 Z"/>
+  <path d="M9.5 15 L9.75 13.5 Q10 12 11.5 12"/>
+  <path d="M3 20 H21 M12 2.5 V4.5 M4 5 L5.5 6.5 M20 5 L18.5 6.5"/>
+</svg>

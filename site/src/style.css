@@ -3,7 +3,7 @@
   --color-accent: #c3fa53;
   --color-panel: #101010;
   --color-muted: #959595;
-  --color-line: #242424;
+  --color-line: #2c2c2c;
   --color-control: #393939;
 }
 @layer base {
@@ -157,7 +157,7 @@ aside {
   gap: 1px;
 }
 .tile[data-selected='false'] {
-  outline: 1px solid #1e1e1e;
+  outline: 1px solid #262626;
 }
 .tile-preview:focus-visible {
   outline: none;

@@ -19,7 +19,7 @@ export const validName = (n) => /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(n)
 export function metadata(category, keywords) {
   assert(
     /^[\p{L}\d-]+$/u.test(category) &&
-      /^[\p{L}\d -]+$/u.test(keywords) &&
+      /^[\p{L}\p{Sc}\d -]+$/u.test(keywords) &&
       keywords.trim(),
     '分类或关键词不规范',
   )

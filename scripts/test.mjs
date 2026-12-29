@@ -205,6 +205,23 @@ test('拒绝不符合标准的图标', () => {
   )
 })
 
+test('货币图标可按符号检索，同一符号只对应一个图标', () => {
+  const currencies = items.filter((i) => i.category === '货币')
+  const symbols = new Set()
+  for (const { name, keywords } of currencies) {
+    const signs = keywords.match(/\p{Sc}/gu)
+    assert(signs, name)
+    for (const sign of signs) {
+      assert(!symbols.has(sign), sign)
+      symbols.add(sign)
+    }
+  }
+  for (const key of ['¥', '￥', 'CNY', 'RMB', 'JPY']) {
+    const match = currencies.find((i) => i.keywords.split(' ').includes(key))
+    assert.equal(match?.name, 'currency-yen', key)
+  }
+})
+
 test('纯线条的两种变体完全一致', () => {
   for (const i of items) {
     const source = read('icons/' + i.name + '.svg')
@@ -319,10 +336,34 @@ test('所有 off 图标的切口贯穿描边，斜杠独立绘制', () => {
       /<path d="M0 0 H4.5 L24 19.5 V24 Z" fill="black"/,
       name,
     )
-    assert.match(filledSvg, /<\/g><path d="M3 3 L21 21"><\/path><\/svg>$/, name)
+    const outside = filledSvg.slice(filledSvg.lastIndexOf('</g>'))
+    assert.match(outside, /<path d="M3 3 L21 21"><\/path><\/svg>$/, name)
     const edge = [...svg.matchAll(/<path d="([^"]+)"/g)][1][1]
     assert(filledSvg.includes('d="' + edge + ' Z"'), name)
   }
+})
+
+test('关闭震动时两侧波纹保留原始形状，且不受斜杠蒙版影响', () => {
+  const { svg } = items.find((i) => i.name === 'vibrate')
+  const off = items.find((i) => i.name === 'vibrate-off')
+  const waves = [...svg.matchAll(/<path d="[^"]+"><\/path>/g)].slice(-2)
+  assert.equal(waves.length, 2)
+  const outside = off.filledSvg.slice(off.filledSvg.lastIndexOf('</g>'))
+  for (const [wave] of waves) {
+    assert(off.svg.includes(wave))
+    assert(outside.includes(wave))
+  }
+})
+
+test('Appearance 仅在线框版绘制内圈和分隔线，两版共用右半圆填充', () => {
+  const { svg, filledSvg } = items.find((item) => item.name === 'appearance')
+  const half = svg.match(/<path d="(M12 8 C[^"]+ Z)" fill="currentColor"/)?.[1]
+  assert(half && filledSvg.includes(half))
+  assert.match(svg, /r="4"/)
+  assert.match(svg, /M12 3 V8/)
+  assert.match(svg, /M12 16 V21/)
+  assert.doesNotMatch(filledSvg, /r="4"|M12 3 V8|M12 16 V21/)
+  assert.match(filledSvg, /M12 3 C/)
 })
 
 test('Wi-Fi 三段弧线等距，底部扇形在两种变体中均为实心', () => {

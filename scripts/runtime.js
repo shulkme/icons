@@ -93,14 +93,16 @@ export function Icon({
     })
   }
   const shapes = outline.flatMap((_, i) =>
-    rule?.cut.includes(i) || rule?.unmasked?.includes(i) ? [] : [draw(i)],
+    rule?.cut.includes(i) || rule?.unmasked?.includes(i) || rule?.omit?.includes(i)
+      ? []
+      : [draw(i)],
   )
   const interiors = (rule?.fill ?? []).map((index) => {
     const [tag, attrs] = outline[index]
     return h(tag, { ...attrs, fill: paint, stroke: 'none' })
   })
-  if (rule?.area)
-    interiors.push(h('path', { d: rule.area, fill: paint, stroke: 'none' }))
+  const area = rule ? rule.area : filled?.outlineArea
+  if (area) interiors.push(h('path', { d: area, fill: paint, stroke: 'none' }))
   const contents =
     rule?.cut.length || rule?.holes
       ? [

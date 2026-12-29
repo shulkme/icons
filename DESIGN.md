@@ -60,6 +60,8 @@ paint('wifi', [2], [], '', { always: true })
 
 `area` 可指定局部填充路径。`options.holes` 添加独立孔洞，`options.close` 指定在 Filled 中闭合的子路径。普通镂空只作用于填色，`split: true` 将外描边一并纳入蒙版。
 
+当两个变体的填充范围不同时，用 `options.outlineArea` 指定 Outline 的局部填充，用 `options.omit` 列出 Filled 中省略的描边索引。例如 `appearance` 的 Outline 只填内圆右半边，Filled 用明暗色块取代内圆描边和上下分隔线。
+
 直线分割使用 `Mx y Lu v` 格式。生成器沿直线两端各延长 3 个画布单位，用方形端帽穿过外描边，避免抗锯齿留下细线。曲线、单端开口或需要控制长度的分割通过 `options.cuts` 按索引指定蒙版路径。延伸仅作用于蒙版，不改变 Outline。
 
 ## 验收与提交

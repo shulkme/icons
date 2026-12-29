@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="通用" data-keywords="大楼 办公楼 企业 组织">
-  <path d="M 6 3 H 11 Q 14 3 14 6 V 18 Q 14 21 11 21 H 6 Q 3 21 3 18 V 6 Q 3 3 6 3 Z"/>
+  <path d="M6 3 H11 Q14 3 14 6 V21 H4 Q3 21 3 20 V6 Q3 3 6 3 Z"/>
   <path d="M6.5 7 H6.75"/>
   <path d="M10.5 7 H10.75"/>
   <path d="M6.5 11 H6.75"/>
   <path d="M10.5 11 H10.75"/>
   <path d="M6.5 15 H6.75"/>
   <path d="M10.5 15 H10.75"/>
-  <path d="M14 9 H19 Q21 9 21 11 V19 Q21 21 19 21 H12 M17.5 13 V14 M17.5 17 V18"/>
+  <path d="M14 9 H19 Q21 9 21 11 V20 Q21 21 20 21 H14 M17.5 13 V14 M17.5 17 V18"/>
 </svg>

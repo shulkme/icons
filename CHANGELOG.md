@@ -1,5 +1,21 @@
 # 更新记录
 
+## 0.2.7
+
+- 新增 43 个图标，全库共 491 个。预览站略微调亮了面板和网格的边框。
+- 新增 10 个分布与间距图标，以及 `rotate-object-left`、`rotate-object-right`、`ruler`、`chain`、`gradient`、`palette` 和 `appearance`。
+- 新增 `check-check`、`folder-lock`、`heart-off`、`monitor-smartphone`、`tablet-smartphone`、`vibrate`、`vibrate-off` 和 `voicemail`。
+- 新增 `clock-fading`、`layout`、`presentation`、`scroll`、`server` 和 `siren`。简化条形码，收小楼体底角，在蒙版圆外添加斜线。
+- 新增「货币」分类和 12 个 `currency-*` 图标。支持按符号或货币代码搜索，人民币和日元共用 `currency-yen`。
+- `Trash2Icon` 与 `Trash3Icon` 互换图形。空白桶身改用 `Trash2Icon`，带叉号的桶身改用 `Trash3Icon`。两种变体均已同步调整。
+- **破坏性变更**：13 个对齐图标已更名，旧组件名不再导出。请同步更新导入和 JSX。预览站会识别收藏中的旧名称。
+
+| 用途 | 原组件名 | 新组件名 |
+| --- | --- | --- |
+| 文字对齐 | `AlignLeftIcon`、`AlignCenterIcon`、`AlignRightIcon`、`AlignJustifyIcon` | `TextLeftIcon`、`TextCenterIcon`、`TextRightIcon`、`TextJustifyIcon` |
+| 单元格对齐 | `AlignTopIcon`、`AlignMiddleIcon`、`AlignBottomIcon` | `CellTopIcon`、`CellMiddleIcon`、`CellBottomIcon` |
+| 对象对齐 | `AlignObjectLeftIcon` 等 6 个方向 | 去掉 `Align` 前缀，例如 `ObjectLeftIcon` |
+
 ## 0.2.6
 
 - 新增 49 个图标，移除 2 个重复图标，全库共 448 个。

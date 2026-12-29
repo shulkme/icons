@@ -22,4 +22,5 @@ export const categoryNames: Record<string, string> = {
   设备: 'Devices',
   开发: 'Development',
   安全: 'Security',
+  货币: 'Currency',
 }
