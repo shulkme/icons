@@ -31,6 +31,7 @@ import catalog from '../../dist/catalog.json'
 import { Inspector } from './Inspector'
 import './style.css'
 
+const defaultScale = 28
 const icons = library as unknown as Record<string, typeof GridIcon>
 const symbols: Record<string, typeof GridIcon> = {
   通用: LayersIcon,
@@ -63,7 +64,7 @@ function App() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('全部图标')
   const [variant, setVariant] = useStored<IconVariant>('variant', 'outline')
-  const [scale, setScale] = useStored('scale', 32)
+  const [scale, setScale] = useStored('scale', defaultScale)
   const [strokeMode, setMode] = useStored<StrokeMode>('strokeMode', 'adaptive')
   const [baseWeight, setBaseWeight] = useStored('baseWeight', 2)
   const [fixedWeight, setFixedWeight] = useStored('fixedWeight', 1.5)
@@ -169,13 +170,32 @@ function App() {
       <span className="ml-auto font-mono text-xs">{count}</span>
     </button>
   )
+  const variantButtons = (
+    <div
+      className="variants"
+      role="group"
+      aria-label={t('Variant', '图标变体')}
+    >
+      {(['outline', 'filled'] as const).map((v) => (
+        <button
+          key={v}
+          className="segment flex-1"
+          aria-pressed={v === variant}
+          onClick={() => setVariant(v)}
+        >
+          <StarIcon size={16} variant={v} />
+          {v === 'outline' ? 'Outline' : 'Filled'}
+        </button>
+      ))}
+    </div>
+  )
   const filters = (
     <div className="filters">
       <div className="border-b">
         {group('全部图标', GridIcon, catalog.length)}
         {group('我的收藏', HeartIcon, favorites.length)}
       </div>
-      <div className="side-section">
+      <div className="side-section categories">
         <h3>{t('Categories', '图标分类')}</h3>
         <ScrollArea.Root className="category-scroll">
           <ScrollArea.Viewport
@@ -198,29 +218,17 @@ function App() {
           </ScrollArea.Scrollbar>
         </ScrollArea.Root>
       </div>
-      <div className="side-section">
+      <div className="side-section mobile-variant">
         <h3>{t('Variant', '图标变体')}</h3>
-        <div className="flex">
-          {(['outline', 'filled'] as const).map((v) => (
-            <button
-              key={v}
-              className="segment flex-1"
-              aria-pressed={v === variant}
-              onClick={() => setVariant(v)}
-            >
-              <StarIcon size={16} variant={v} />
-              {v === 'outline' ? 'Outline' : 'Filled'}
-            </button>
-          ))}
-        </div>
+        {variantButtons}
       </div>
-      <div className="side-section grid gap-4">
+      <div className="side-section display-settings">
         <div className="flex justify-between items-baseline">
           <h3 className="mb-0!">{t('Display', '显示设置')}</h3>
           <button
             className="text-xs text-muted hover:text-accent"
             onClick={() => {
-              setScale(32)
+              setScale(defaultScale)
               setLabels(true)
               setBaseWeight(2)
               setFixedWeight(1.5)
@@ -348,9 +356,10 @@ function App() {
                 /
               </kbd>
             )}
-            <span className="text-muted whitespace-nowrap border-l pl-4 text-xs">
+            <span className={query ? 'result-count' : 'result-count idle'}>
               {list.length} {t(list.length === 1 ? 'icon' : 'icons', '个图标')}
             </span>
+            {variantButtons}
           </div>
           <div ref={grid} className="overflow-y-auto grow">
             {list.length ? (

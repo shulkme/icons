@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import {
   CopyIcon,
   DownloadIcon,
-  GridIcon,
+  BorderAllIcon,
   HeartIcon,
   PlusIcon,
   type IconVariant,
@@ -15,7 +15,7 @@ import { useStored, usePixelGrid } from './ui'
 type Props = {
   t: (english: string, chinese: string) => string
   item: (typeof catalog)[number]
-  Glyph: typeof GridIcon
+  Glyph: typeof BorderAllIcon
   variant: IconVariant
   weight: number
   strokeMode: StrokeMode
@@ -45,6 +45,7 @@ export function Inspector({
   toggleFavorite,
   notify,
 }: Props) {
+  const sizeLabel = useId()
   const [guides, setGuides] = useStored('guides', true)
   const [overlay, setOverlay] = useState(false)
   const [size, setSize] = useStored('exportSize', 24)
@@ -92,7 +93,7 @@ export function Inspector({
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)
   }
   return (
-    <div>
+    <div className="inspector">
       <div className="toolbar flex justify-between items-center px-5 border-b">
         <div className="flex gap-2 items-center min-w-0">
           <h2 className="font-medium text-base truncate">{item.component}</h2>
@@ -116,12 +117,14 @@ export function Inspector({
       <div
         className={`stage border-b relative grid place-items-center ${guides ? 'guides' : ''}`}
       >
-        <span className="absolute left-4 top-4 text-xs text-muted font-mono">
-          24 × 24
-        </span>
+        {guides && (
+          <span className="absolute left-4 top-4 text-xs text-muted font-mono">
+            24 × 24
+          </span>
+        )}
         <button
           type="button"
-          className="absolute left-3 bottom-3 z-10 text-xs border px-2 py-1 text-muted aria-pressed:text-accent"
+          className="absolute left-3 bottom-3 z-10 text-xs px-2 py-1 text-muted aria-pressed:text-accent"
           aria-pressed={overlay}
           title={t('Cyan outline and orange fill', '青色为线框，橙色为填充')}
           onClick={() => setOverlay(!overlay)}
@@ -134,7 +137,7 @@ export function Inspector({
           aria-pressed={guides}
           onClick={() => setGuides(!guides)}
         >
-          <GridIcon size={17} />
+          <BorderAllIcon size={17} />
         </button>
         <div className="drawing">
           <Glyph
@@ -156,24 +159,24 @@ export function Inspector({
           )}
         </div>
       </div>
-      <div className="flex justify-between text-[11px] text-muted px-4 pt-2">
-        <span>
+      <div className="sizes-title">
+        <span id={sizeLabel}>{t('Export size', '导出尺寸')}</span>
+        <small>
           {overlay
             ? t('Cyan outline · Orange fill', '青色线框 · 橙色填充')
-            : item.svg === item.filledSvg
-              ? t('Same in both', '两版相同')
-              : t('Sizes', '尺寸')}
-        </span>
-        <span>{t('Stroke below (px)', '下排为实际线宽 (px)')}</span>
+            : actual(size).toFixed(2) + ' px ' + t('stroke', '描边')}
+        </small>
       </div>
       <div
         ref={pixels}
-        className="samples flex items-end justify-evenly border-b py-2"
+        className="samples border-b"
+        role="group"
+        aria-labelledby={sizeLabel}
       >
         {[16, 20, 24, 32, 48].map((n) => (
           <button
             key={n}
-            className="flex items-center flex-col gap-2"
+            className="flex items-center flex-col"
             aria-pressed={size === n}
             title={
               t('Stroke width ', '实际描边 ') + actual(n).toFixed(2) + ' px'
@@ -196,37 +199,16 @@ export function Inspector({
             >
               {n}px
             </span>
-            <span className="text-muted font-mono text-[11px]">
-              {actual(n).toFixed(2)}
-            </span>
           </button>
         ))}
       </div>
-      <div className="flex flex-col gap-5 p-5">
-        <div>
-          <label className="flex justify-between mb-3">
-            {t('Export size', '导出尺寸')}
-            <span className="font-mono text-muted text-xs">{size} px</span>
-          </label>
-          <div className="flex">
-            {[16, 20, 24, 32, 48].map((n) => (
-              <button
-                key={n}
-                className="segment flex-1 font-mono"
-                aria-pressed={size === n}
-                onClick={() => setSize(n)}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div className="flex justify-between mb-3">
+      <div className="export-panel">
+        <section className="colors">
+          <h3>
             {t('Color', '颜色')}
-            <span className="font-mono text-muted text-xs">{color}</span>
-          </div>
-          <div className="flex justify-between">
+            <small>{color}</small>
+          </h3>
+          <div className="palette flex justify-between">
             {palette.map((c) => (
               <button
                 key={c}
@@ -251,25 +233,31 @@ export function Inspector({
               />
             </label>
           </div>
-        </div>
-        <div>
-          <div className="flex gap-5 border-b">
-            {['React', 'SVG'].map((f) => (
-              <button
-                key={f}
-                aria-pressed={format === f}
-                className="py-2 text-muted aria-pressed:text-accent border-b-2 border-transparent! aria-pressed:border-accent!"
-                onClick={() => setFormat(f)}
-              >
-                {f}
-              </button>
-            ))}
+        </section>
+        <details>
+          <summary>
+            {t('View code', '查看代码')}
+            <small>{format}</small>
+          </summary>
+          <div className="code">
+            <div className="flex gap-5 border-b">
+              {['React', 'SVG'].map((f) => (
+                <button
+                  key={f}
+                  aria-pressed={format === f}
+                  className="py-2 text-muted aria-pressed:text-accent border-b-2 border-transparent! aria-pressed:border-accent!"
+                  onClick={() => setFormat(f)}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+            <pre className="text-xs text-[#c4c4c4] bg-black/50 leading-5 p-3 border border-t-0 whitespace-pre-wrap wrap-anywhere h-28 overflow-auto">
+              {format === 'React' ? code : svg}
+            </pre>
           </div>
-          <pre className="text-xs text-[#c4c4c4] bg-black/50 leading-5 p-3 border border-t-0 whitespace-pre-wrap wrap-anywhere h-28 overflow-auto">
-            {format === 'React' ? code : svg}
-          </pre>
-        </div>
-        <div className="grid gap-2">
+        </details>
+        <div className="export-actions">
           <button
             className="action bg-accent text-black hover:brightness-110"
             onClick={() => copy(format === 'React' ? code : svg)}

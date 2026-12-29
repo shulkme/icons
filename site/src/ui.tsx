@@ -105,26 +105,26 @@ export function Header({
         <h1 className="text-xl font-semibold tracking-[-.045em] max-[360px]:text-base">
           shulk<span className="text-accent">/</span>icons
         </h1>
-        <span className="hidden sm:inline-block border px-1.5 py-0.5 font-mono text-xs text-muted">
+        <span className="hidden sm:inline-block font-mono text-xs text-[#888]">
           v{release}
         </span>
       </div>
       <nav className="flex items-center gap-3 sm:gap-5 md:gap-8 text-[13px] max-[400px]:[&_svg]:hidden">
         <a
-          className="flex items-center gap-2 hover:text-accent"
+          className="flex items-center gap-2 text-[#bfbfbf] hover:text-accent"
           href="https://www.npmjs.com/package/@shulk/icons"
           target="_blank"
           rel="noreferrer"
         >
-          npm <ExternalIcon size={15} />
+          npm <ExternalIcon size={13} className="opacity-60" />
         </a>
         <a
-          className="flex items-center gap-2 hover:text-accent"
+          className="flex items-center gap-2 text-[#bfbfbf] hover:text-accent"
           href="https://github.com/shulkme/icons"
           target="_blank"
           rel="noreferrer"
         >
-          GitHub <ExternalIcon size={15} />
+          GitHub <ExternalIcon size={13} className="opacity-60" />
         </a>
         <div
           role="group"
