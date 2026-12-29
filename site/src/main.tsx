@@ -15,6 +15,7 @@ import {
   IconProvider,
   GridIcon,
   HeartIcon,
+  ArrowUpRightIcon,
   CompassIcon,
   SlidersIcon,
   LayersIcon,
@@ -24,7 +25,7 @@ import {
   SearchIcon,
   CloseIcon,
   StarIcon,
-  PanelLeftIcon,
+  SidebarLeftIcon,
   MonitorIcon,
   FileCodeIcon,
   ShieldIcon,
@@ -41,9 +42,10 @@ const defaultScale = 28
 const icons = library as unknown as Record<string, typeof GridIcon>
 const symbols: Record<string, typeof GridIcon> = {
   通用: LayersIcon,
+  箭头: ArrowUpRightIcon,
   操作: SlidersIcon,
   导航: CompassIcon,
-  布局: PanelLeftIcon,
+  布局: SidebarLeftIcon,
   文件: FolderIcon,
   富文本: TextIcon,
   表格: TableIcon,

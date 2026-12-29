@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="通用" data-keywords="免打扰 静音 关闭通知">
   <path d="M3 3 L21 21"/>
-  <path d="M9.5 3.5 C14 2 19 4.5 19 10 V13"/>
-  <path d="M5.5 5.5 Q5 7 5 10 V12 L3 17 H17 Z M10 20 Q12 22 14 20"/>
+  <path d="M9.481 3.581 C10.219 3.205 11.068 3 12 3 C15.25 3 17.5 5.5 17.5 9 V10.5 C17.5 10.957 17.567 11.381 17.676 11.776"/>
+  <path d="M6.822 6.822 C6.612 7.487 6.5 8.219 6.5 9 V10.5 C6.5 13 4.5 14.5 4.5 15.75 Q4.5 17 6 17 H17 Z"/>
+  <path d="M10 20 Q12 22 14 20"/>
 </svg>

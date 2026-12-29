@@ -1,3 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="操作" data-keywords="粘贴文本 识别文字 扫描 OCR paste">
-  <path d="M3 7 V6 Q3 3 6 3 H7 M17 3 H18 Q21 3 21 6 V7 M21 17 V18 Q21 21 18 21 H17 M7 21 H6 Q3 21 3 18 V17 M8 9.5 H16 M8 14.5 H13"/>
+  <path d="M3 9 V6 Q3 3 6 3 H9 M15 3 H18 Q21 3 21 6 V9 M21 15 V18 Q21 21 18 21 H15 M9 21 H6 Q3 21 3 18 V15 M8 9.5 H16 M8 14.5 H13"/>
 </svg>

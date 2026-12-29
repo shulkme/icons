@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="媒体" data-keywords="直播 直播中 实时 推流 广播 broadcast stream radio 视频播放">
+  <circle cx="12" cy="12" r="2"/>
+  <path d="M7.757 7.757 C5.414 10.101 5.414 13.899 7.757 16.243 M16.243 7.757 C18.586 10.101 18.586 13.899 16.243 16.243"/>
+  <path d="M5 5 C1.134 8.866 1.134 15.134 5 19 M19 5 C22.866 8.866 22.866 15.134 19 19"/>
+</svg>

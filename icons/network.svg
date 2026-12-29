@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="设备" data-keywords="网络 局域网 拓扑 连接 节点 层级 组网 lan topology hierarchy nodes">
+  <rect x="9" y="3" width="6" height="5" rx="2"/>
+  <rect x="3" y="16" width="6" height="5" rx="2"/>
+  <rect x="15" y="16" width="6" height="5" rx="2"/>
+  <path d="M12 8 V12 M6 16 V14 Q6 12 8 12 H16 Q18 12 18 14 V16"/>
+</svg>

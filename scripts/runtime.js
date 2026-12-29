@@ -71,7 +71,8 @@ export function Icon({
   ...props
 }) {
   const defaults = useContext(Defaults)
-  const rule = (variant ?? defaults.variant) === 'filled' ? filled : null
+  const rule =
+    filled?.always || (variant ?? defaults.variant) === 'filled' ? filled : null
   const id = 'shulk-' + useId().replace(/:/g, '')
   const mode = modeOf(strokeMode, absoluteStrokeWidth, defaults.strokeMode)
   const fixed = mode === 'absolute'

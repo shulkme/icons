@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="通用" data-keywords="目标 靶心 命中 瞄准 飞镖 达成 goal aim bullseye objective">
+  <path d="M12 3 C7.029 3 3 7.029 3 12 C3 16.971 7.029 21 12 21 C16.971 21 21 16.971 21 12"/>
+  <path d="M12 7.5 C9.515 7.5 7.5 9.515 7.5 12 C7.5 14.485 9.515 16.5 12 16.5 C14.485 16.5 16.5 14.485 16.5 12"/>
+  <path d="M12 12 L16.5 7.5"/>
+  <path d="M16.5 7.5 V5 L19 2.5 V5 H21.5 L19 7.5 Z"/>
+</svg>

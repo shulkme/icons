@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="通用" data-keywords="speed Speed 速度 仪表盘 性能">
-  <path d="M4 18 C0.5 12 4 5 12 5 C20 5 23.5 12 20 18 Z"/>
-  <path d="M9 18 V17 C9 15.343 10.343 14 12 14 C13.657 14 15 15.343 15 17 V18 M13.8 14.6 L17 10.33"/>
+  <path d="M4 19 C0.5 13 4 4 12 4 C20 4 23.5 13 20 19 Z"/>
+  <path d="M16 9 C15 13 13.5 15.5 11.5 15.5 C10.4 15.5 9.5 14.6 9.5 13.5 C9.5 11.5 12 10 16 9 Z"/>
 </svg>

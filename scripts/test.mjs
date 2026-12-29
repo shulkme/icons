@@ -287,14 +287,32 @@ test('宝石和地球的内部切割线与线框重合', () => {
   }
 })
 
+test('扫描框沿用全屏图标的拐角，鼠标指针只省略右下角', () => {
+  const paths = (name) =>
+    inspect(name, read('icons/' + name + '.svg')).shapes.flatMap(
+      ([, { d }]) => d?.split(/\s+(?=M)/) ?? [],
+    )
+  const corners = paths('fullscreen')
+  assert.equal(corners.length, 4)
+  for (const name of ['scan', 'scan-face', 'fit-screen', 'pasted-text']) {
+    assert.deepEqual(paths(name).slice(0, 4), corners, name)
+  }
+  assert.deepEqual(paths('scan-mouse-pointer').slice(1), [
+    corners[0],
+    corners[1],
+    corners[3],
+  ])
+})
+
 test('橡皮擦的分割不影响底线', () => {
   const get = (name) => items.find((i) => i.name === name)
   assert.match(get('clear').filledSvg, /<\/g><path d="M11 20 H21"/)
 })
 
 test('所有 off 图标的切口贯穿描边，斜杠独立绘制', () => {
-  const offIcons = items.filter(({ name }) => name.endsWith('-off'))
+  const offIcons = items.filter(({ name }) => /-off(?:-\d+)?$/.test(name))
   assert(offIcons.some(({ name }) => name === 'eye-off'))
+  assert(offIcons.some(({ name }) => name === 'pin-off-2'))
   for (const { name, svg, filledSvg } of offIcons) {
     assert.match(
       filledSvg,
@@ -304,6 +322,21 @@ test('所有 off 图标的切口贯穿描边，斜杠独立绘制', () => {
     assert.match(filledSvg, /<\/g><path d="M3 3 L21 21"><\/path><\/svg>$/, name)
     const edge = [...svg.matchAll(/<path d="([^"]+)"/g)][1][1]
     assert(filledSvg.includes('d="' + edge + ' Z"'), name)
+  }
+})
+
+test('Wi-Fi 三段弧线等距，底部扇形在两种变体中均为实心', () => {
+  const { svg, filledSvg } = items.find((item) => item.name === 'wifi')
+  assert.equal(svg, filledSvg)
+  const arcs = [...read('icons/wifi.svg').matchAll(/M([\d.]+) ([\d.]+) C/g)]
+    .map(([, x, y]) => Math.hypot(x - 12, y - 18.5))
+  assert.equal(arcs.length, 3)
+  assert(Math.abs(arcs[0] - 2 * arcs[1] + arcs[2]) < 0.002)
+  for (const variant of ['outline', 'filled']) {
+    const html = renderToStaticMarkup(
+      createElement(icons.WifiIcon, { variant, color: '#345', strokeWidth: 1 }),
+    )
+    assert.match(html, /<path d="[^"]+ Z" fill="#345" stroke="none"/)
   }
 })
 

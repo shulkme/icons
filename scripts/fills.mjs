@@ -10,12 +10,30 @@ function paint(names, fill, cut = [], area = '', options = {}) {
   }
 }
 paint(
-  'archive archive-restore bell bell-ring bookmark circle copy database heart layers message-square mic moon mouse-pointer mouse-pointer-click pin puzzle shield square square-mouse-pointer star sun zap',
+  'archive archive-restore bell bell-ring bookmark circle copy database heart layers message-square mic moon mouse-pointer mouse-pointer-click pin pin-2 puzzle shield square square-mouse-pointer star sun zap',
   [0],
 )
-paint('home camera eye', [0], [1])
+paint('home camera eye logs mouse', [0], [1])
+paint('accessibility', [0])
+paint('crosshair', [1])
+paint('picture-in-picture picture-in-picture-exit', [0])
+paint('divide percent', [1, 2])
+paint('network', [0, 1, 2])
+// Cut into the side steps so the center column keeps its full outer edges.
+paint('rank', [0], [1, 2, 3], '', {
+  split: true,
+  cuts: { 1: 'M6 8 V24', 2: 'M18 11 V24' },
+})
+paint('debug', [0], [1, 2], '', {
+  split: true,
+  cuts: { 1: 'M5.5 8.5 H18.5', 2: 'M12 13 V24' },
+})
 // Split cuts pass through the outer stroke as well as the interior.
 paint('edit wand', [0], [1], '', { split: true })
+paint('pen-tool', [0], [1, 2, 3], '', {
+  split: true,
+  cuts: { 1: 'M9 4 L20 15', 2: 'M1 23 L10.5 13.5' },
+})
 paint('send', [0], [1], '', { split: true, cuts: { 1: 'M9 15 L16 8' } })
 // Slice through both paint and stroke. Redraw the slash above the gap.
 const off = {
@@ -25,7 +43,7 @@ const off = {
   holes: 'M0 0 H4.5 L24 19.5 V24 Z',
 }
 paint('eye-off', [1, 2], [3], '', { ...off, close: [1, 3] })
-paint('pin-off bell-off volume-off mic-off phone-off', [1, 2], [], '', off)
+paint('pin-off pin-off-2 bell-off volume-off mic-off phone-off star-off', [1, 2], [], '', off)
 paint('video-off', [1, 2, 3], [], '', off)
 // Keep the original meridians and facets. Only extend the cuts across the rim.
 paint('globe', [0], [1, 2, 3], '', {
@@ -53,9 +71,10 @@ paint('brain', [0, 1], [2, 3, 4, 5, 6], '', {
 paint('building', [0], [1, 2, 3, 4, 5, 6])
 paint('calendar-clock', [0], [5])
 paint('compass square-pen video', [1])
+paint('target', [3])
 paint('check-circle clock minus-circle shield-check', [0], [1])
 paint(
-  'circle-help message message-square-plus pause shield-alert x-circle',
+  'circle-help message message-square-plus shield-alert x-circle',
   [0],
   [1, 2],
 )
@@ -70,7 +89,7 @@ paint('pencil', [0], [1, 2], '', { split: true })
 paint('file file-code', [0], [1, 2, 3])
 paint('file-text', [0], [1, 2, 3, 4])
 paint('folder', [0])
-paint('folder-kanban', [0], [1, 2, 3])
+paint('folder-kanban kanban', [0], [1, 2, 3])
 paint('git-branch settings-2 share', [0, 1, 2])
 paint('grid', [0, 3])
 paint('grip-horizontal grip-vertical', [0, 1, 2, 3, 4, 5])
@@ -82,7 +101,7 @@ paint(
   [],
   'M3 17 L8 13 L12 16 L17 10 L21 14 V18 Q21 21 18 21 H6 Q3 21 3 18 Z',
 )
-paint('keyboard', [0], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+paint('keyboard', [0], [1, 2, 3, 4, 5, 6, 7, 8])
 paint('layout-dashboard', [1, 2])
 paint('layout-grid', [], [], 'M3 12 V6 Q3 3 6 3 H12 V12 Z')
 paint('layout-template', [0])
@@ -93,17 +112,25 @@ paint('mail-open', [], [], 'M3 9 L12 3 L21 9 L12 15 Z')
 paint('more-horizontal more-vertical', [0, 1, 2])
 paint('music', [0, 1], [], 'M9 5 L21 3 V7 L9 9 Z')
 const leftPanel = 'M9 3 V21 H6 Q3 21 3 18 V6 Q3 3 6 3 Z'
-paint('panel panel-left-open panel-left-close', [], [], leftPanel)
-paint('panel-left', [], [2], leftPanel)
-paint('panel-right-open', [], [], 'M15 3 V21 H18 Q21 21 21 18 V6 Q21 3 18 3 Z')
+const rightPanel = 'M15 3 V21 H18 Q21 21 21 18 V6 Q21 3 18 3 Z'
+paint('sidebar-left panel-left-open panel-left-close', [], [], leftPanel)
+paint('sidebar-right panel-right-open panel-right-close', [], [], rightPanel)
 paint('monitor', [0])
-paint('play', [0], [1])
+paint('play stop skip-back skip-forward playback-speed playlist volume-low live', [0])
+paint('pause rewind fast-forward', [0, 1])
+paint('record', [1])
+paint('video-player autoplay toggle-left toggle-right', [0], [1])
+paint('subtitles', [0], [1, 2, 3, 4])
+paint('captions', [0], [1, 2])
+paint('cast', [3])
+paint('wifi', [2], [], '', { always: true })
+paint('battery', [0])
 paint('plug', [3])
 paint('qr-code', [0, 1, 2], [], '', {
   holes:
     'M5.25 5.25 H7.75 V7.75 H5.25 Z M16.25 5.25 H18.75 V7.75 H16.25 Z M5.25 16.25 H7.75 V18.75 H5.25 Z',
 })
-paint('rocket', [0], [1])
+paint('rocket', [0, 2], [1])
 paint('save', [1])
 paint('sliders sparkles user-round', [0, 1])
 paint('thumbs-up thumbs-down', [0])
@@ -111,6 +138,7 @@ paint('user users', [0, 1], [], '', { close: [1] })
 paint('smartphone tablet', [0], [1])
 paint('trash', [1, 2], [3, 4])
 paint('trash-2', [0, 2], [3, 4])
+paint('trash-3', [0, 1])
 paint('atom', [2])
 paint('bar-chart', [0, 1, 2])
 paint('clear', [0], [1], '', { split: true, unmasked: [2] })
@@ -155,12 +183,7 @@ paint(
 )
 paint('flag focus shield-lock', [1])
 paint('info receipt', [0], [1, 2])
-paint('gauge', [0], [1, 2], '', {
-  split: true,
-  cuts: {
-    1: 'M9 21 V17 C9 15.343 10.343 14 12 14 C13.657 14 15 15.343 15 17 V21',
-  },
-})
+paint('gauge', [0], [1])
 paint('invoice', [0], [2, 3])
 paint('inpaint', [2, 3])
 paint('store', [0], [3, 4])
@@ -234,8 +257,6 @@ paint('connectors', [0, 1, 2, 3])
 paint('download-circle plus-circle upgrade', [0], [1, 2])
 paint('screen-position sidebar-floating-left sidebar-floating-right', [0], [1])
 paint('phone-missed phone-ring user-add', [0])
-paint('sidebar-left', [], [], 'M9.5 4 V20 H7 Q4 20 4 17 V7 Q4 4 7 4 Z')
-paint('sidebar-right', [], [], 'M14.5 4 V20 H17 Q20 20 20 17 V7 Q20 4 17 4 Z')
 paint('user-lock', [0, 2])
 paint('highlighter paragraph', [0])
 paint('paint-bucket', [3], [], 'M3 12 H19 L11.5 19.5 Q10 21 8.5 19.5 L3.5 14.5 Q2 13 3 12 Z')

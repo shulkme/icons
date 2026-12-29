@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-category="开发" data-keywords="调试 排错 缺陷 错误 虫子 甲虫 bug insect debugger">
+  <path d="M8.5 8.5 V8 C8.5 3.333 15.5 3.333 15.5 8 V8.5 Q17.5 8.5 17.5 11 V15.5 C17.5 18.538 15.038 21 12 21 C8.962 21 6.5 18.538 6.5 15.5 V11 Q6.5 8.5 8.5 8.5 Z"/>
+  <path d="M8.5 8.5 H15.5 M12 13 V21"/>
+  <path d="M8 3 L9.75 5.25 M16 3 L14.25 5.25"/>
+  <path d="M3 7.5 Q3 11 6.5 11 M21 7.5 Q21 11 17.5 11 M2.5 14.5 H6.5 M21.5 14.5 H17.5 M3 21 Q3 17.5 7 17.5 M21 21 Q21 17.5 17 17.5"/>
+</svg>

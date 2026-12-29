@@ -9,6 +9,7 @@ export const categoryNames: Record<string, string> = {
   全部图标: 'All icons',
   我的收藏: 'Favorites',
   通用: 'General',
+  箭头: 'Arrows',
   操作: 'Actions',
   导航: 'Navigation',
   布局: 'Layout',
