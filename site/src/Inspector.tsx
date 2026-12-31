@@ -1,9 +1,9 @@
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import {
   CopyIcon,
   DownloadIcon,
-  BorderAllIcon,
-  HeartIcon,
+  ChevronDownIcon,
+  type GridIcon,
   PlusIcon,
   type IconVariant,
   type StrokeMode,
@@ -11,17 +11,16 @@ import {
 import { strokeUnits } from '../../dist/runtime.js'
 import catalog from '../../dist/catalog.json'
 import { name as pkg } from '../../package.json'
-import { ScrollRegion, useStored, usePixelGrid } from './ui'
+import { useStored, usePixelGrid } from './ui'
+import { categoryNames, iconTitle } from './language'
 type Props = {
   t: (english: string, chinese: string) => string
   item: (typeof catalog)[number]
-  Glyph: typeof BorderAllIcon
+  Glyph: typeof GridIcon
   variant: IconVariant
   weight: number
   strokeMode: StrokeMode
   minimum: number
-  fav: boolean
-  toggleFavorite: () => void
   copy: (text: string, label?: string) => Promise<void>
 }
 const palette = [
@@ -41,12 +40,9 @@ export function Inspector({
   weight,
   strokeMode,
   minimum,
-  fav,
-  toggleFavorite,
   copy,
 }: Props) {
   const sizeLabel = useId()
-  const [guides, setGuides] = useStored('guides', true)
   const [overlay, setOverlay] = useState(false)
   const [size, setSize] = useStored('exportSize', 24)
   const [color, setColor] = useStored('color', 'currentColor')
@@ -64,11 +60,47 @@ export function Inspector({
       fixed ? '<$1 vector-effect="non-scaling-stroke" ' : '$&',
     )
     .replace('width="24" height="24"', `width="${size}" height="${size}"`)
-  const strokeProps =
-    ` strokeWidth={${weight}} strokeMode="${strokeMode}"` +
-    (strokeMode === 'adaptive' ? ` minStrokeWidth={${minimum}}` : '')
-  const code = `import { ${item.component} } from '${pkg}'\n\n<${item.component} variant="${variant}" size={${size}}${strokeProps} color="${color}" />`
-  const copyLabel = t('Copy component name ', '复制组件名 ') + item.component
+  const code = useRef<HTMLPreElement>(null)
+  const [columns, setColumns] = useState(0)
+  useLayoutEffect(() => {
+    const pre = code.current!
+    const context = document.createElement('canvas').getContext('2d')!
+    context.font = getComputedStyle(pre).font
+    const charWidth = context.measureText('0').width
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0)
+        setColumns(Math.floor(entry.contentRect.width / charWidth))
+    })
+    observer.observe(pre)
+    return () => observer.disconnect()
+  }, [])
+  const wrapImport = `import { ${item.component} } from '${pkg}'`.length > columns
+  const props = [
+    `variant="${variant}"`,
+    `size={${size}}`,
+    `strokeWidth={${weight}}`,
+    `strokeMode="${strokeMode}"`,
+  ]
+  if (strokeMode === 'adaptive') props.push(`minStrokeWidth={${minimum}}`)
+  props.push(`color="${color}"`)
+  function copyCode() {
+    return copy(code.current!.textContent!, item.component)
+  }
+  const category = t(categoryNames[item.category] ?? item.category, item.category)
+  function copyField(action: string, value: string) {
+    const hint = action + ' ' + value
+    return (
+      <button
+        className="copy-field"
+        title={hint}
+        aria-label={hint}
+        onClick={() => copy(value)}
+      >
+        <span className="wrap-anywhere">{value}</span>
+        <CopyIcon size={13} className="shrink-0" />
+      </button>
+    )
+  }
   function save() {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
@@ -78,54 +110,18 @@ export function Inspector({
   }
   return (
     <div className="inspector">
-      <div className="toolbar flex justify-between items-center px-5 border-b">
-        <h2 className="min-w-0 font-medium text-base">
-          <button
-            title={copyLabel}
-            aria-label={copyLabel}
-            onClick={() => copy(item.component)}
-            className="group flex items-center gap-2 max-w-full py-2 pr-2 hover:text-accent"
-          >
-            <span className="truncate">{item.component}</span>
-            <CopyIcon
-              size={15}
-              className="shrink-0 text-muted group-hover:text-accent"
-            />
-          </button>
-        </h2>
-        <button
-          aria-label={t('Favorite', '收藏')}
-          aria-pressed={fav}
-          className="hover:text-accent aria-pressed:text-accent"
-          onClick={toggleFavorite}
-        >
-          <HeartIcon size={19} variant={fav ? 'filled' : 'outline'} />
-        </button>
-      </div>
-      <div
-        className={`stage border-b relative grid place-items-center ${guides ? 'guides' : ''}`}
-      >
-        {guides && (
-          <span className="absolute left-4 top-4 text-xs text-muted font-mono">
-            24 × 24
-          </span>
-        )}
+      <div className="stage border-b relative grid place-items-center">
+        <span className="absolute left-4 top-4 text-xs text-muted font-mono">
+          24 × 24
+        </span>
         <button
           type="button"
-          className="absolute left-3 bottom-3 z-10 text-xs px-2 py-1 text-muted aria-pressed:text-accent"
+          className="absolute left-3 bottom-3 z-10 text-xs px-2 py-1 text-muted aria-pressed:text-emphasis"
           aria-pressed={overlay}
           title={t('Cyan outline and orange fill', '青色为线框，橙色为填充')}
           onClick={() => setOverlay(!overlay)}
         >
           {t('Overlay', '叠加')}
-        </button>
-        <button
-          title={t('Show guides', '辅助网格')}
-          className="absolute right-4 top-4 text-muted aria-pressed:text-accent"
-          aria-pressed={guides}
-          onClick={() => setGuides(!guides)}
-        >
-          <BorderAllIcon size={17} />
         </button>
         <div className="drawing">
           <Glyph
@@ -145,6 +141,16 @@ export function Inspector({
               strokeWidth={fixed ? (weight * 24) / size : units(size)}
             />
           )}
+        </div>
+      </div>
+      <div className="icon-info border-b">
+        <div className="identity">
+          <h3 lang="en">{iconTitle(item.name)}</h3>
+          <span className="icon-tag">{category}</span>
+        </div>
+        <div className="icon-names">
+          {copyField(t('Copy short name', '复制缩写'), item.name)}
+          {copyField(t('Copy component', '复制组件名'), item.component)}
         </div>
       </div>
       <div className="sizes-title">
@@ -183,93 +189,103 @@ export function Inspector({
               />
             </span>
             <span
-              className={`font-mono text-xs ${size === n ? 'text-accent' : 'text-muted'}`}
+              className={`font-mono text-xs ${size === n ? 'text-emphasis' : 'text-muted'}`}
             >
               {n}px
             </span>
           </button>
         ))}
       </div>
-      <div className="export-panel">
-        <section className="colors">
-          <h3>
-            {t('Color', '颜色')}
-            <small>{color}</small>
-          </h3>
-          <div className="palette flex justify-between">
-            {palette.map((c) => (
-              <button
-                key={c}
-                className="swatch"
-                onClick={() => setColor(c)}
-                title={c}
-                aria-pressed={color === c}
-                style={{ background: c }}
-              />
-            ))}
-            <label
-              className="swatch relative grid place-items-center border border-dashed border-muted!"
-              style={{ background: palette.includes(color) ? '' : color }}
-            >
-              <PlusIcon size={15} />
-              <input
-                type="color"
-                className="absolute inset-0 size-full opacity-0 cursor-pointer"
-                aria-label={t('Custom color', '自定义颜色')}
-                value={color === 'currentColor' ? '#ffffff' : color}
-                onChange={(e) => setColor(e.target.value)}
-              />
-            </label>
-          </div>
-        </section>
-        <details>
-          <summary>
-            {t('View code', '查看代码')}
-            <small>{format}</small>
-          </summary>
-          <div className="code">
-            <div className="flex gap-5 border-b">
-              {['React', 'SVG'].map((f) => (
-                <button
-                  key={f}
-                  aria-pressed={format === f}
-                  className="py-2 text-muted aria-pressed:text-accent border-b-2 border-transparent! aria-pressed:border-accent!"
-                  onClick={() => setFormat(f)}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
-            <ScrollRegion
-              className="bg-black/50 border border-t-0 h-28"
-              label={format}
-            >
-              <pre className="text-xs text-[#c4c4c4] leading-5 p-3 whitespace-pre-wrap wrap-anywhere">
-                {format === 'React' ? code : svg}
-              </pre>
-            </ScrollRegion>
-          </div>
-        </details>
-        <div className="export-actions">
-          <button
-            className="action bg-accent text-black hover:brightness-110"
-            onClick={() =>
-              copy(format === 'React' ? code : svg, item.component)
-            }
+      <section className="colors border-b">
+        <h3>
+          {t('Color', '颜色')}
+          <small>{color}</small>
+        </h3>
+        <div className="palette flex justify-between">
+          {palette.map((c) => (
+            <button
+              key={c}
+              className="swatch"
+              onClick={() => setColor(c)}
+              title={c}
+              aria-pressed={color === c}
+              style={{ background: c }}
+            />
+          ))}
+          <label
+            className="swatch relative grid place-items-center border border-dashed border-muted!"
+            style={{ background: palette.includes(color) ? '' : color }}
           >
-            <CopyIcon size={16} />
-            {format === 'React'
-              ? t('Copy React code', '复制 React 代码')
-              : t('Copy SVG', '复制 SVG')}
-          </button>
+            <PlusIcon size={15} />
+            <input
+              type="color"
+              className="absolute inset-0 size-full opacity-0 cursor-pointer"
+              aria-label={t('Custom color', '自定义颜色')}
+              value={color === 'currentColor' ? '#ffffff' : color}
+              onChange={(e) => setColor(e.target.value)}
+            />
+          </label>
+        </div>
+      </section>
+      <details className="code-panel border-b">
+        <summary>
+          {t('View code', '查看代码')}
+          <small>{format}</small>
+          <ChevronDownIcon size={15} />
+        </summary>
+        <div className="code-tabs">
+          {['React', 'SVG'].map((f) => (
+            <button
+              key={f}
+              aria-pressed={format === f}
+              onClick={() => setFormat(f)}
+            >
+              {f}
+            </button>
+          ))}
           <button
-            className="action px-3 border border-control hover:bg-white/10"
-            onClick={save}
+            className="ml-auto"
+            title={t('Copy code', '复制代码')}
+            onClick={copyCode}
           >
-            <DownloadIcon size={16} />
-            {t('Download SVG', '下载 SVG')}
+            <CopyIcon size={15} />
+            {t('Copy', '复制')}
           </button>
         </div>
+        <pre ref={code} className={format === 'React' ? 'react-code' : undefined}>
+          {format === 'React' ? (
+            <>
+              <b>import</b>
+              {wrapImport ? ' {\n  ' : ' { '}
+              <i>{item.component}</i>
+              {wrapImport ? '\n} ' : ' } '}
+              <b>from</b> <em>'{pkg}'</em>
+              {'\n\n<'}
+              <i>{item.component}</i>
+              {'\n  ' + props.join('\n  ') + '\n/>'}
+            </>
+          ) : (
+            svg
+          )}
+        </pre>
+      </details>
+      <div className="export-actions">
+        <button
+          className="action bg-accent text-on-accent hover:brightness-110"
+          onClick={copyCode}
+        >
+          <CopyIcon size={16} />
+          {format === 'React'
+            ? t('Copy React code', '复制 React 代码')
+            : t('Copy SVG', '复制 SVG')}
+        </button>
+        <button
+          className="action px-3 border border-control hover:bg-hover"
+          onClick={save}
+        >
+          <DownloadIcon size={16} />
+          {t('Download SVG', '下载 SVG')}
+        </button>
       </div>
     </div>
   )

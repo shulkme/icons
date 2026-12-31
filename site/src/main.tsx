@@ -103,8 +103,8 @@ function App() {
   const [selected, setSelected] = useState(catalog[0].name)
   const [panel, setPanel] = useState('')
   const filtersTitle = t('Filters and display', '筛选与显示')
-  const previewTitle = t('Icon preview', '图标预览')
-  const panelTitle = panel === 'filter' ? filtersTitle : previewTitle
+  const detailsTitle = t('Icon details', '图标详情')
+  const panelTitle = panel === 'filter' ? filtersTitle : detailsTitle
   const search = useRef<HTMLInputElement>(null)
   const grid = useRef<HTMLDivElement>(null)
   const pixels = usePixelGrid()
@@ -181,12 +181,10 @@ function App() {
         ),
   )
   const current = list.find((i) => i.name === selected) ?? list[0]
-  const fav = current && favorites.includes(current.name)
-  function toggleFavorite() {
+  function toggleFavorite(name: string) {
+    const fav = favorites.includes(name)
     setFavorites(
-      fav
-        ? favorites.filter((n) => n !== current.name)
-        : [...favorites, current.name],
+      fav ? favorites.filter((n) => n !== name) : [...favorites, name],
     )
     notify(
       fav
@@ -265,7 +263,7 @@ function App() {
         <div className="flex justify-between items-baseline">
           <h3 className="mb-0!">{t('Display', '显示设置')}</h3>
           <button
-            className="text-xs text-muted hover:text-accent"
+            className="text-xs text-muted hover:text-emphasis"
             onClick={() => {
               setScale(defaultScale)
               setLabels(true)
@@ -340,6 +338,33 @@ function App() {
       </div>
     </div>
   )
+  function favoriteButton(name: string, quick = false) {
+    const fav = favorites.includes(name)
+    return (
+      <button
+        aria-label={t('Favorite', '收藏') + (quick ? ' ' + name : '')}
+        aria-pressed={fav}
+        title={
+          fav
+            ? t('Remove from favorites', '取消收藏')
+            : t('Add to favorites', '加入收藏')
+        }
+        className={
+          quick ? 'tile-favorite' : 'hover:text-emphasis aria-pressed:text-emphasis'
+        }
+        onClick={() => toggleFavorite(name)}
+      >
+        <HeartIcon
+          size={quick ? 16 : 19}
+          variant={fav ? 'filled' : 'outline'}
+          strokeMode="adaptive"
+          strokeWidth={2}
+          minStrokeWidth={1.5}
+        />
+      </button>
+    )
+  }
+  const currentFavorite = current && favoriteButton(current.name)
   const inspector = current ? (
     <Inspector
       t={t}
@@ -349,8 +374,6 @@ function App() {
       weight={weight}
       strokeMode={strokeMode}
       minimum={minimum}
-      fav={fav}
-      toggleFavorite={toggleFavorite}
       copy={copy}
     />
   ) : (
@@ -420,63 +443,28 @@ function App() {
                 >
                   {list.map((i) => {
                     const Glyph = icons[i.component]
-                    const copyLabel = t('Copy name ', '复制名称 ') + i.name
                     const isSelected = current.name === i.name
                     return (
-                      <div
-                        className="cell"
-                        key={i.name}
-                        onMouseEnter={({ currentTarget: cell }) => {
-                          const viewport = grid.current
-                          if (!viewport) return
-                          const box = cell.getBoundingClientRect()
-                          const bounds = viewport.getBoundingClientRect()
-                          const room = (n: number, max: number) =>
-                            -Math.min(max, Math.max(0, Math.floor(n))) + 'px'
-                          cell.style.setProperty(
-                            '--lift',
-                            [
-                              room(box.top - bounds.top, 8),
-                              room(
-                                bounds.left + viewport.clientWidth - box.right,
-                                5,
-                              ),
-                              room(bounds.bottom - box.bottom, 2),
-                              room(box.left - bounds.left, 5),
-                            ].join(' '),
-                          )
-                        }}
-                      >
-                        <div className="tile" data-selected={isSelected}>
-                          <button
-                            className="tile-preview icon-frame"
-                            aria-label={i.name}
-                            aria-pressed={isSelected}
-                            onClick={() => {
-                              setSelected(i.name)
-                              if (innerWidth < 960) setPanel('preview')
-                            }}
-                          >
+                      <div className="cell" key={i.name}>
+                        <button
+                          className="tile"
+                          aria-label={i.name}
+                          aria-pressed={isSelected}
+                          onClick={() => {
+                            setSelected(i.name)
+                            if (innerWidth < 960) setPanel('details')
+                          }}
+                        >
+                          <span className="icon-frame">
                             <Glyph className="snap-icon" />
-                          </button>
+                          </span>
                           {labels && (
-                            <button
-                              className="tile-name text-[12px] truncate"
-                              title={copyLabel}
-                              aria-label={copyLabel}
-                              onClick={() => copy(i.name)}
-                            >
+                            <span className="tile-name text-[12px] truncate">
                               {i.name}
-                            </button>
+                            </span>
                           )}
-                          {favorites.includes(i.name) && (
-                            <HeartIcon
-                              size={12}
-                              variant="filled"
-                              className="pointer-events-none absolute top-2 left-2 text-accent"
-                            />
-                          )}
-                        </div>
+                        </button>
+                        {favoriteButton(i.name, true)}
                       </div>
                     )
                   })}
@@ -487,7 +475,10 @@ function App() {
                 {category === '我的收藏' && !favorites.length
                   ? t('No favorites yet', '还没有收藏的图标')
                   : t('No matching icons', '没有匹配的图标')}
-                <button className="text-accent" onClick={reset}>
+                <button
+                  className="text-emphasis underline decoration-accent decoration-2"
+                  onClick={reset}
+                >
                   {t('View all icons', '查看全部图标')}
                 </button>
               </div>
@@ -495,8 +486,14 @@ function App() {
           </ScrollRegion>
         </section>
         <aside className="desktop border-l">
-          <ScrollRegion className="panel-scroll" label={previewTitle}>
-            {inspector}
+          <ScrollRegion className="panel-scroll" label={detailsTitle}>
+            <div className="flex flex-col">
+              <div className="toolbar flex justify-between items-center px-5 border-b">
+                <h2 className="font-medium text-base">{detailsTitle}</h2>
+                {currentFavorite}
+              </div>
+              {inspector}
+            </div>
           </ScrollRegion>
         </aside>
       </main>
@@ -513,8 +510,9 @@ function App() {
           >
             <ScrollRegion className="h-full" label={panelTitle}>
               <div className="px-5 h-13 border-b flex items-center justify-between">
-                <Dialog.Title>{panelTitle}</Dialog.Title>
-                <Dialog.Close aria-label={t('Close', '关闭')}>
+                <Dialog.Title className="mr-auto">{panelTitle}</Dialog.Title>
+                {panel !== 'filter' && currentFavorite}
+                <Dialog.Close className="ml-5" aria-label={t('Close', '关闭')}>
                   <CloseIcon size={20} />
                 </Dialog.Close>
               </div>
@@ -526,7 +524,7 @@ function App() {
       {message && (
         <div
           role="status"
-          className="pointer-events-none fixed z-60 bottom-6 bg-accent px-4 py-2 text-black left-1/2 -translate-x-1/2"
+          className="pointer-events-none fixed z-60 bottom-6 bg-accent px-4 py-2 text-on-accent left-1/2 -translate-x-1/2"
         >
           {message}
         </div>

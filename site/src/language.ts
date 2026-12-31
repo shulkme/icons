@@ -24,3 +24,16 @@ export const categoryNames: Record<string, string> = {
   安全: 'Security',
   货币: 'Currency',
 }
+
+const acronyms = new Set(['ccw', 'cw', 'mcp', 'qr', 'rss', 'tv'])
+
+export function iconTitle(name: string) {
+  return name
+    .split('-')
+    .map((word) =>
+      acronyms.has(word)
+        ? word.toUpperCase()
+        : word[0].toUpperCase() + word.slice(1),
+    )
+    .join(' ')
+}
