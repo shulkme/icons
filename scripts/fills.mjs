@@ -119,6 +119,20 @@ const leftPanel = 'M9 3 V21 H6 Q3 21 3 18 V6 Q3 3 6 3 Z'
 const rightPanel = 'M15 3 V21 H18 Q21 21 21 18 V6 Q21 3 18 3 Z'
 paint('sidebar-left panel-left-open panel-left-close', [], [], leftPanel)
 paint('sidebar-right panel-right-open panel-right-close', [], [], rightPanel)
+paint(
+  'sidebar-floating-left',
+  [],
+  [],
+  'M8 7 H10.5 Q12.5 7 12.5 9 V15 Q12.5 17 10.5 17 H8 Q6 17 6 15 V9 Q6 7 8 7 Z',
+  { omit: [1] },
+)
+paint(
+  'sidebar-floating-right',
+  [],
+  [],
+  'M13.5 7 H16 Q18 7 18 9 V15 Q18 17 16 17 H13.5 Q11.5 17 11.5 15 V9 Q11.5 7 13.5 7 Z',
+  { omit: [1] },
+)
 paint('monitor', [0])
 paint('monitor-smartphone', [3], [4])
 paint('tablet-smartphone', [2], [3])
@@ -265,7 +279,7 @@ paint('dice', [0], [1, 2, 3, 4, 5])
 paint('connect-apps', [0, 1, 2])
 paint('connectors', [0, 1, 2, 3])
 paint('download-circle plus-circle upgrade', [0], [1, 2])
-paint('screen-position sidebar-floating-left sidebar-floating-right', [0], [1])
+paint('screen-position', [0], [1])
 paint('phone-missed phone-ring user-add', [0])
 paint('user-lock', [0, 2])
 paint('highlighter paragraph', [0])

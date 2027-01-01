@@ -1,5 +1,9 @@
 # 更新记录
 
+## 0.2.8
+
+- 调整 `sidebar-floating-left` 和 `sidebar-floating-right` 的 Filled 样式。保留外框描边，用悬浮的实心圆角侧栏表示展开状态。Outline 样式不变。
+
 ## 0.2.7
 
 - 新增 43 个图标，全库共 491 个。预览站略微调亮了面板和网格的边框。
