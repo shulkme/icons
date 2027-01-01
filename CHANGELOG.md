@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.2.9
+
+- 加高 `sidebar-floating-left` 和 `sidebar-floating-right` 的外框，与 `sidebar-left` 等高。加粗线框版的内部竖线，改善小尺寸下的辨识度。
+- 填充版的内侧边缘对齐图标中线，内外相邻的圆角共用圆心。
+
 ## 0.2.8
 
 - 调整 `sidebar-floating-left` 和 `sidebar-floating-right` 的 Filled 样式。保留外框描边，用悬浮的实心圆角侧栏表示展开状态。Outline 样式不变。
